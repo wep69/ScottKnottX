@@ -1,6 +1,6 @@
 name: Phase-C-validation
 
-"on":
+on:
   workflow_dispatch:
     inputs:
       nrep:
@@ -39,15 +39,15 @@ jobs:
           r-version: "release"
           use-public-rspm: true
 
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          extra-packages: |
-            local::.
-            any::geepack
-            any::betareg
-            any::ordinal
-            any::mgcv
-          needs: check
+      - name: Install pak
+        run: install.packages("pak", repos = "https://r-lib.github.io/p/pak/dev/")
+        shell: Rscript {0}
+
+      - name: Install dependencies with pak
+        run: |
+          pak::local_install_dev_deps(upgrade = FALSE, ask = FALSE)
+          pak::pak(c("any::geepack", "any::betareg", "any::ordinal", "any::mgcv"), ask = FALSE)
+        shell: Rscript {0}
 
       - name: Run frozen Phase C validation battery
         shell: Rscript {0}

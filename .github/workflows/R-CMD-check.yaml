@@ -1,6 +1,6 @@
 name: R-CMD-check
 
-"on":
+on:
   push:
     branches: [main, master]
   pull_request:
@@ -16,10 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - {os: ubuntu-latest, r: 'release'}
-          - {os: windows-latest, r: 'release'}
-          - {os: macos-latest, r: 'release'}
-          - {os: ubuntu-latest, r: 'devel'}
+          - {os: windows-latest, r: 'release', args: 'c("--no-manual", "--as-cran", "--no-build-vignettes")'}
+          - {os: macos-latest, r: 'release', args: 'c("--no-manual", "--as-cran", "--no-build-vignettes")'}
+          - {os: ubuntu-latest, r: 'devel', args: 'c("--no-manual", "--as-cran", "--no-build-vignettes")'}
+          - {os: ubuntu-latest, r: 'release', args: 'c("--no-manual", "--as-cran")'}
 
     steps:
       - uses: actions/checkout@v4
@@ -29,11 +29,19 @@ jobs:
           r-version: ${{ matrix.config.r }}
           use-public-rspm: true
 
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          extra-packages: any::rcmdcheck
-          needs: check
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - name: Install pak
+        run: install.packages("pak", repos = "https://r-lib.github.io/p/pak/dev/")
+        shell: Rscript {0}
+
+      - name: Install dependencies with pak
+        run: |
+          pak::local_install_dev_deps(upgrade = FALSE, ask = FALSE)
+          pak::pak("any::rcmdcheck", ask = FALSE)
+        shell: Rscript {0}
 
       - uses: r-lib/actions/check-r-package@v2
         with:
-          error-on: 'error'
+          args: ${{ matrix.config.args }}
+          upload-snapshots: true
