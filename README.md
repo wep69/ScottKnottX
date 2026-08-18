@@ -1,6 +1,6 @@
 # ScottKnottX
 
-**ScottKnottX 0.2.0.9000** is an independent, GitHub-oriented extension of the
+**ScottKnottX 0.2.0** is an independent, GitHub-oriented extension of the
 Scott-Knott grouping workflow to model-based estimated marginal means and
 other distributional targets. It was derived from the public **ScottKnott
 1.4-0** CRAN code base and preserves the historical ANOVA/MSE engine through
@@ -10,6 +10,53 @@ other distributional targets. It was derived from the public **ScottKnott
 `ScottKnott`. The separate name and `0.x` development version are intentional:
 they distinguish this research extension from the upstream package and avoid
 implying that version 1.5 would be an upstream continuation.
+
+## Installation
+
+### From GitHub (recommended)
+
+**Quick install** — fast, no vignettes reconstructed:
+
+```r
+# pak (recommended: fast binary installs)
+pak::pak("wep69/ScottKnottX")
+
+# remotes
+remotes::install_github("wep69/ScottKnottX")
+```
+
+**Full install** — rebuilds all 10 vignettes (slower, requires pandoc):
+
+```r
+# pak
+pak::pak("wep69/ScottKnottX", dependencies = TRUE)
+# Then rebuild vignettes manually:
+vignettes <- list.files(system.file("vignettes", package = "ScottKnottX"),
+                        pattern = "\\.Rmd$", full.names = TRUE)
+for (v in vignettes) rmarkdown::render(v, output_dir = tempdir())
+
+# remotes
+remotes::install_github("wep69/ScottKnottX", build_vignettes = TRUE)
+```
+
+### From CRAN (when available)
+
+```r
+install.packages("ScottKnottX")
+```
+
+### Local tarball
+
+```r
+# pak
+pak::local_install("path/to/ScottKnottX_0.2.0.tar.gz")
+
+# remotes
+remotes::install_local("path/to/ScottKnottX_0.2.0.tar.gz")
+
+# base R
+install.packages("path/to/ScottKnottX_0.2.0.tar.gz", repos = NULL, type = "source")
+```
 
 ## What is new
 
