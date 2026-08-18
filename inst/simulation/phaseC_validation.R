@@ -17,6 +17,7 @@ dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 required <- c("ScottKnottX", "geepack", "betareg", "ordinal", "mgcv")
 missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing)) stop("Install required package(s): ", paste(missing, collapse = ", "))
+for (pkg in required) library(pkg, character.only = TRUE)
 
 ari <- function(a, b) {
   tab <- table(a, b)
