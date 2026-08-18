@@ -1,0 +1,157 @@
+---
+title: "State of the Art, Provenance and Development Roadmap"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{State of the Art, Provenance and Development Roadmap}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(ScottKnottX)
+```
+
+## Provenance
+
+`ScottKnottX` is an independent GitHub-oriented research package derived from
+the public `ScottKnott` **1.4-0** code base. The upstream package implements the
+Scott-Knott clustering algorithm in the ANOVA context and accepts `formula`,
+`aov`, `lm`, `aovlist`, and `lmerMod` inputs [@ScottKnott1974;
+@Jelihovschi2014; @ScottKnottCRAN2026]. The separate package name and `0.x`
+version line are deliberate: they avoid implying that this project is an
+upstream `ScottKnott` 1.5 release.
+
+The historical authors remain credited for the derived legacy code in
+`DESCRIPTION`, `inst/PROVENANCE.md`, and `citation("ScottKnottX")`. Scientific
+work that uses the legacy engine should cite the original package/method as well
+as this extension.
+
+## What is implemented in 0.2.0.9000
+
+| Area | Implemented behavior |
+|---|---|
+| Classical compatibility | Original MSE-based pathway retained as `engine = "legacy"` for compatible Gaussian fits |
+| GLM | Explicit `SK.glm()` dispatch; Poisson, binomial, Gamma and other `glm` families through EMMs |
+| Negative binomial | `MASS::glm.nb` adapter |
+| Gaussian LMM | Generalized EMM/VCOV engine plus Kenward-Roger, Satterthwaite and asymptotic EMM options |
+| GLMM | `glmerMod` MVN calibration and constrained parametric bootstrap |
+| `glmmTMB` | `cond`, `zi`, `disp`, `response`, `cmean` component metadata and MVN grouping |
+| GAMLSS | `mu`, `sigma`, `nu`, `tau` parameter grouping plus mean, median, quantile, variance and exceedance targets |
+| GEE | `geeglm` adapter with selectable sandwich/model-based/jackknife covariance estimators and covariance-sensitivity comparisons |
+| Beta regression | `betareg` adapter for mean, precision, variance, quantile and link targets, including extended-support models fitted by `betareg` |
+| Ordinal models | `clm` and `clmm` adapters for latent, linear-predictor, cumulative, exceedance, category-probability and mean-class targets |
+| GAM | `mgcv::gam` adapter for **factor EMMs adjusted for smooth terms**; direct grouping of smooth functions is intentionally excluded |
+| Estimands | Explicit averaging, inference and display scales; reference-grid metadata persisted |
+| Multiplicity | `node`, `stratum`, `analysis`, `global` scopes with none/Bonferroni/Sidak allocation |
+| Monte Carlo | Adaptive simulation with `B.used` and MCSE |
+| Model checks | `SK_preflight()` |
+| Sensitivity | `SK_sensitivity()` for LMM finite-sample methods, GLMM MVN/bootstrap comparison, and GEE covariance-estimator stability |
+| Interactions | `simple`, `simple = "each"`, lists and explicit `| by` conditioning |
+| Graphics | Editable `ggplot2`, raw-data safeguards, letters/bands/brackets/none, vector and 600-dpi export |
+
+## Relationship to established methods
+
+The package combines several established ideas, but the resulting recursive
+procedure is a new research extension and should not be described as already
+validated solely because each component is familiar.
+
+* Scott-Knott recursive partitioning provides mutually exclusive groups
+  [@ScottKnott1974].
+* EMMs and reference-grid averaging define the model-based targets
+  [@Searle1980; @emmeans2026].
+* LMM support uses established finite-sample EMM options
+  [@KenwardRoger1997; @Satterthwaite1946].
+* `glmmTMB` and GAMLSS provide flexible multi-parameter model structures
+  [@Brooks2017; @RigbyStasinopoulos2005; @StasinopoulosRigby2007].
+* Parametric bootstrap and simultaneous-inference literature motivate the
+  calibration and multiplicity design [@DavisonHinkley1997; @Hothorn2008;
+  @WestfallYoung1993].
+
+The package does **not** claim that its recursive MVN procedure has proven strong
+FWER control over an arbitrary whole tree. Its current `family.scope` feature is
+a transparent conservative allocation around the locally calibrated split
+procedure.
+
+## What changed from the earlier prototype
+
+The first generalized prototype separated `analysis.scale` and `display.scale`
+but did not distinguish the scale at which marginalization occurred. Version
+0.2.0.9000 retains and extends the explicit separation of:
+
+1. `averaging.scale`;
+2. `inference.scale`;
+3. `display.scale`.
+
+It also replaces level-collapsing bootstrap nulls with EMM linear constraints,
+adds model pre-flight checks, adaptive Monte Carlo precision, explicit family
+scope, finite-sample LMM options, mixed-model sensitivity, distributional GAMLSS
+functionals, global multiplicity across interaction lists, and alternative group
+displays.
+
+## Known methodological limitations
+
+### Global error control is conservative, not optimal
+
+Bonferroni and Sidak allocation provide transparent family budgets but can be
+conservative. A dependence-aware step-down maxT implementation is a logical
+future research target, but it should be added only together with simulation
+and a clearly defined hypothesis family.
+
+### GAMLSS functional covariance is approximate
+
+Derived functionals currently combine parameter-specific covariance blocks and
+assume zero cross-parameter covariance. This approximation is recorded in every
+result. A future adapter should use a stable joint parameter covariance whenever
+one can be mapped consistently to the EMM grid.
+
+### `glmmTMB` constrained bootstrap is disabled
+
+The package does not inject constrained coefficients into different
+`glmmTMB` components because doing so safely requires component-aware parameter
+mapping. MVN grouping is available; bootstrap support should not be added by
+silently modifying the wrong parameter vector.
+
+### Model validity remains external to the grouping algorithm
+
+`SK_preflight()` catches selected numerical and structural warning signs, not
+every form of misspecification. Appropriate diagnostics remain specific to the
+scientific design and model family.
+
+## Priority roadmap after 0.2.0.9000
+
+The next priorities should focus on validating and consolidating the enlarged
+adapter set before adding further model families:
+
+1. execute the frozen-seed Phase C Monte Carlo battery in
+   `inst/simulation/phaseC_validation.R`, including complete-null, partial-null,
+   small-cluster and boundary-response scenarios;
+2. complete direct adapter audits against `emmeans` for `geeglm`, `betareg`,
+   `clm`, `clmm`, and factor effects in `gam` objects;
+3. develop and validate dependence-aware global max-statistic/step-down control;
+4. quantify the finite-cluster behavior of GEE covariance estimators and GLMM
+   calibration choices;
+5. obtain joint GAMLSS parameter covariance for derived functionals when
+   technically defensible;
+6. add stable component-aware `glmmTMB` constrained bootstrap;
+7. benchmark computation and parallelize independent simulation/bootstrap
+   work without changing random-number reproducibility;
+8. only after those gates, evaluate additional classes such as survey-weighted,
+   quantile-regression, Bayesian, or functional-smooth models.
+
+## Naming recommendation
+
+For a GitHub-only project, retaining `ScottKnottX` is preferable to publishing a
+package named `ScottKnott` version 1.5. The independent name communicates both
+continuity and distinction. The repository description should state near the
+top:
+
+> Independent extension derived from CRAN `ScottKnott` 1.4-0; not an official
+> release of the upstream package.
+
+This wording should remain in the README, package description, provenance file,
+and website if a `pkgdown` site is later generated.
+
+## References

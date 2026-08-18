@@ -1,0 +1,402 @@
+TY  - JOUR
+ID  - ScottKnott1974
+TI  - A cluster analysis method for grouping means in the analysis of variance
+AU  - Scott, A. J.
+AU  - Knott, M.
+T2  - Biometrics
+VL  - 30
+IS  - 3
+SP  - 507
+EP  - 512
+PY  - 1974
+DO  - 10.2307/2529204
+ER  -
+
+TY  - JOUR
+ID  - Jelihovschi2014
+TI  - ScottKnott: A package for performing the scott-knott clustering algorithm in R
+AU  - Jelihovschi, Enio G.
+AU  - Faria, José Cláudio
+AU  - Allaman, Ivan Bezerra
+T2  - Trends in Computational and Applied Mathematics
+VL  - 15
+IS  - 1
+SP  - 3
+EP  - 17
+PY  - 2014
+DO  - 10.5540/tema.2014.015.01.0003
+ER  -
+
+TY  - JOUR
+ID  - Conrado2017
+TI  - Adjusting the scott-knott cluster analyses for unbalanced designs
+AU  - Conrado, Thiago V.
+AU  - Ferreira, Daniel F.
+AU  - Scapim, Carlos A.
+AU  - Maluf, Wilson R.
+T2  - Crop Breeding and Applied Biotechnology
+VL  - 17
+IS  - 1
+SP  - 1
+EP  - 9
+PY  - 2017
+DO  - 10.1590/1984-70332017v17n1a1
+ER  -
+
+TY  - JOUR
+ID  - Searle1980
+TI  - Population marginal means in the linear model: An alternative to least squares means
+AU  - Searle, S. R.
+AU  - Speed, F. M.
+AU  - Milliken, G. A.
+T2  - The American Statistician
+VL  - 34
+IS  - 4
+SP  - 216
+EP  - 221
+PY  - 1980
+DO  - 10.1080/00031305.1980.10483031
+ER  -
+
+TY  - JOUR
+ID  - NelderWedderburn1972
+TI  - Generalized linear models
+AU  - Nelder, J. A.
+AU  - Wedderburn, R. W. M.
+T2  - Journal of the Royal Statistical Society. Series A (General)
+VL  - 135
+IS  - 3
+SP  - 370
+EP  - 384
+PY  - 1972
+DO  - 10.2307/2344614
+ER  -
+
+TY  - JOUR
+ID  - Bates2015
+TI  - Fitting linear mixed-effects models using lme4
+AU  - Bates, Douglas
+AU  - Mächler, Martin
+AU  - Bolker, Ben
+AU  - Walker, Steve
+T2  - Journal of Statistical Software
+VL  - 67
+IS  - 1
+SP  - 1
+EP  - 48
+PY  - 2015
+DO  - 10.18637/jss.v067.i01
+ER  -
+
+TY  - JOUR
+ID  - Brooks2017
+TI  - glmmTMB balances speed and flexibility among packages for zero-inflated generalized linear mixed modeling
+AU  - Brooks, Mollie E.
+AU  - Kristensen, Kasper
+AU  - Benthem, Koen J.
+AU  - Magnusson, Arni
+AU  - Berg, Casper W.
+AU  - Nielsen, Anders
+AU  - Skaug, Hans J.
+AU  - Mächler, Martin
+AU  - Bolker, Benjamin M.
+T2  - The R Journal
+VL  - 9
+IS  - 2
+SP  - 378
+EP  - 400
+PY  - 2017
+DO  - 10.32614/RJ-2017-066
+ER  -
+
+TY  - JOUR
+ID  - RigbyStasinopoulos2005
+TI  - Generalized additive models for location, scale and shape
+AU  - Rigby, R. A.
+AU  - Stasinopoulos, D. M.
+T2  - Journal of the Royal Statistical Society: Series C (Applied Statistics)
+VL  - 54
+IS  - 3
+SP  - 507
+EP  - 554
+PY  - 2005
+DO  - 10.1111/j.1467-9876.2005.00510.x
+ER  -
+
+TY  - JOUR
+ID  - StasinopoulosRigby2007
+TI  - Generalized additive models for location scale and shape (GAMLSS) in R
+AU  - Stasinopoulos, D. Mikis
+AU  - Rigby, Robert A.
+T2  - Journal of Statistical Software
+VL  - 23
+IS  - 7
+SP  - 1
+EP  - 46
+PY  - 2007
+DO  - 10.18637/jss.v023.i07
+ER  -
+
+TY  - JOUR
+ID  - Hothorn2008
+TI  - Simultaneous inference in general parametric models
+AU  - Hothorn, Torsten
+AU  - Bretz, Frank
+AU  - Westfall, Peter
+T2  - Biometrical Journal
+VL  - 50
+IS  - 3
+SP  - 346
+EP  - 363
+PY  - 2008
+DO  - 10.1002/bimj.200810425
+ER  -
+
+TY  - JOUR
+ID  - Piepho2004
+TI  - An algorithm for a letter-based representation of all-pairwise comparisons
+AU  - Piepho, Hans-Peter
+T2  - Journal of Computational and Graphical Statistics
+VL  - 13
+IS  - 2
+SP  - 456
+EP  - 466
+PY  - 2004
+DO  - 10.1198/1061860043515
+ER  -
+
+TY  - COMP
+ID  - emmeans2026
+TI  - emmeans: Estimated marginal means, aka least-squares means
+AU  - Lenth, Russell V.
+AU  - Piaskowski, Julia
+PY  - 2026
+DO  - 10.32614/CRAN.package.emmeans
+N1  - R package version 2.0.4; CRAN release 2026-07-15
+ER  -
+
+TY  - COMP
+ID  - ScottKnottCRAN2026
+TI  - ScottKnott: The ScottKnott clustering algorithm
+AU  - Faria, J. C.
+AU  - Jelihovschi, E. G.
+AU  - Allaman, I. B.
+PY  - 2026
+DO  - 10.32614/CRAN.package.ScottKnott
+N1  - R package version 1.4-0; CRAN release 2026-05-24
+ER  -
+
+TY  - COMP
+ID  - lme4CRAN2026
+TI  - lme4: Linear mixed-effects models using eigen and S4
+AU  - Bates, Douglas
+AU  - Mächler, Martin
+AU  - Bolker, Ben
+AU  - Walker, Steve
+PY  - 2026
+DO  - 10.32614/CRAN.package.lme4
+N1  - R package version 2.0-6; CRAN release 2026-07-16
+ER  -
+
+TY  - COMP
+ID  - glmmTMBCRAN2026
+TI  - glmmTMB: Generalized linear mixed models using template model builder
+AU  - Brooks, Mollie E.
+AU  - Bolker, Ben
+AU  - Kristensen, Kasper
+PY  - 2026
+DO  - 10.32614/CRAN.package.glmmTMB
+N1  - R package version 1.1.14; CRAN release 2026-01-15
+ER  -
+
+TY  - COMP
+ID  - gamlssCRAN2025
+TI  - gamlss: Generalized additive models for location scale and shape
+AU  - Stasinopoulos, Mikis
+AU  - Rigby, Robert
+PY  - 2025
+DO  - 10.32614/CRAN.package.gamlss
+N1  - R package version 5.5-0; CRAN release 2025-08-19
+ER  -
+
+TY  - JOUR
+ID  - KenwardRoger1997
+TI  - Small sample inference for fixed effects from restricted maximum likelihood
+AU  - Kenward, Michael G.
+AU  - Roger, James H.
+T2  - Biometrics
+VL  - 53
+IS  - 3
+SP  - 983
+EP  - 997
+PY  - 1997
+DO  - 10.2307/2533558
+ER  -
+
+TY  - JOUR
+ID  - Satterthwaite1946
+TI  - An approximate distribution of estimates of variance components
+AU  - Satterthwaite, Franklin E.
+T2  - Biometrics Bulletin
+VL  - 2
+IS  - 6
+SP  - 110
+EP  - 114
+PY  - 1946
+DO  - 10.2307/3002019
+ER  -
+
+TY  - BOOK
+ID  - DavisonHinkley1997
+TI  - Bootstrap methods and their application
+AU  - Davison, Anthony C.
+AU  - Hinkley, David V.
+PB  - Cambridge University Press
+PY  - 1997
+DO  - 10.1017/CBO9780511802843
+SN  - 9780511802843
+ER  -
+
+TY  - BOOK
+ID  - WestfallYoung1993
+TI  - Resampling-based multiple testing: Examples and methods for p-value adjustment
+AU  - Westfall, Peter H.
+AU  - Young, S. Stanley
+PB  - John Wiley & Sons
+PY  - 1993
+SN  - 9780471557616
+ER  -
+
+TY  - JOUR
+ID  - LiangZeger1986
+TI  - Longitudinal data analysis using generalized linear models
+AU  - Liang, Kung-Yee
+AU  - Zeger, Scott L.
+T2  - Biometrika
+VL  - 73
+IS  - 1
+SP  - 13
+EP  - 22
+PY  - 1986
+DO  - 10.1093/biomet/73.1.13
+ER  -
+
+TY  - JOUR
+ID  - HojsgardHalekohYan2005
+TI  - The R package geepack for generalized estimating equations
+AU  - Højsgaard, Søren
+AU  - Halekoh, Ulrich
+AU  - Yan, Jun
+T2  - Journal of Statistical Software
+VL  - 15
+IS  - 2
+SP  - 1
+EP  - 11
+PY  - 2005
+DO  - 10.18637/jss.v015.i02
+ER  -
+
+TY  - JOUR
+ID  - CribariNetoZeileis2010
+TI  - Beta regression in R
+AU  - Cribari-Neto, Francisco
+AU  - Zeileis, Achim
+T2  - Journal of Statistical Software
+VL  - 34
+IS  - 2
+SP  - 1
+EP  - 24
+PY  - 2010
+DO  - 10.18637/jss.v034.i02
+ER  -
+
+TY  - JOUR
+ID  - KosmidisZeileis2026
+TI  - Extended-support beta regression for [0, 1] responses
+AU  - Kosmidis, Ioannis
+AU  - Zeileis, Achim
+T2  - Journal of the Royal Statistical Society Series C: Applied Statistics
+VL  - 75
+IS  - 1
+SP  - 139
+EP  - 157
+PY  - 2026
+DO  - 10.1093/jrsssc/qlaf039
+ER  -
+
+TY  - JOUR
+ID  - McCullagh1980
+TI  - Regression models for ordinal data
+AU  - McCullagh, Peter
+T2  - Journal of the Royal Statistical Society: Series B (Methodological)
+VL  - 42
+IS  - 2
+SP  - 109
+EP  - 127
+PY  - 1980
+DO  - 10.1111/j.2517-6161.1980.tb01109.x
+ER  -
+
+TY  - BOOK
+ID  - Wood2017
+TI  - Generalized additive models: An introduction with R
+AU  - Wood, Simon N.
+PB  - Chapman and Hall/CRC
+PY  - 2017
+DO  - 10.1201/9781315370279
+ER  -
+
+TY  - JOUR
+ID  - Wood2020
+TI  - Inference and computation with generalized additive models and their extensions
+AU  - Wood, Simon N.
+T2  - TEST
+VL  - 29
+IS  - 2
+SP  - 307
+EP  - 339
+PY  - 2020
+DO  - 10.1007/s11749-020-00711-5
+ER  -
+
+TY  - COMP
+ID  - geepackCRAN2025
+TI  - geepack: Generalized estimating equation package
+AU  - Højsgaard, Søren
+AU  - Halekoh, Ulrich
+AU  - Yan, Jun
+AU  - Ekstrøm, Claus Thorn
+PY  - 2025
+DO  - 10.32614/CRAN.package.geepack
+N1  - R package version 1.3.13; CRAN release 2025-10-14
+ER  -
+
+TY  - COMP
+ID  - betaregCRAN2026
+TI  - betareg: Beta regression
+AU  - Zeileis, Achim
+AU  - Cribari-Neto, Francisco
+AU  - Grün, Bettina
+AU  - Kosmidis, Ioannis
+PY  - 2026
+DO  - 10.32614/CRAN.package.betareg
+N1  - R package version 3.2-5; CRAN release 2026-07-12
+ER  -
+
+TY  - COMP
+ID  - ordinalCRAN2026
+TI  - ordinal: Regression models for ordinal data
+AU  - Christensen, Rune Haubo Bojesen
+PY  - 2026
+DO  - 10.32614/CRAN.package.ordinal
+N1  - R package version 2026.7-26; CRAN release 2026-07-27
+ER  -
+
+TY  - COMP
+ID  - mgcvCRAN2025
+TI  - mgcv: Mixed GAM computation vehicle with automatic smoothness estimation
+AU  - Wood, Simon N.
+PY  - 2025
+DO  - 10.32614/CRAN.package.mgcv
+N1  - R package version 1.9-4; CRAN release 2025-11-07
+ER  -

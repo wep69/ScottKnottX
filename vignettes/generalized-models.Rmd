@@ -1,0 +1,248 @@
+---
+title: "Generalized Scott-KnottX: GLM, LMM and GLMM Workflows"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Generalized Scott-KnottX: GLM, LMM and GLMM Workflows}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## Scope
+
+`ScottKnottX` is an independent derivative of the CRAN package `ScottKnott`
+1.4-0. The historical package implements Scott-Knott grouping in the ANOVA
+setting [@ScottKnott1974; @Jelihovschi2014] and includes adjustments for
+unbalanced designs [@Conrado2017]. `ScottKnottX` preserves that implementation
+through `engine = "legacy"` for compatible Gaussian models, while adding a
+separate covariance-aware engine for model-based estimated marginal means
+(EMMs).
+
+The generalized layer is designed for fitted `lm`, `glm`, `MASS::glm.nb`,
+`lmerMod`, `glmerMod`, `glmmTMB`, and `gamlss` objects. EMM construction follows
+the reference-grid framework of `emmeans` [@Searle1980; @emmeans2026].
+
+## Why the classical residual-MSE formula cannot simply be reused
+
+For a Gaussian ANOVA with a common residual variance, a standard error can be
+written in terms of a residual mean square and replication. That representation
+does not carry over directly to GLMs, GLMMs or distributional models. In the
+generalized engine, the ordered model-based estimands are
+
+$$
+\hat{\boldsymbol\theta}=(\hat\theta_1,\ldots,\hat\theta_g)^\top
+$$
+
+with covariance matrix
+
+$$
+\widehat{\mathbf V}=\operatorname{Var}(\hat{\boldsymbol\theta}).
+$$
+
+For each contiguous candidate split, `ScottKnottX` constructs a contrast vector
+$\mathbf c$ and computes
+
+$$
+W = \frac{(\mathbf c^\top\hat{\boldsymbol\theta})^2}
+         {\mathbf c^\top\widehat{\mathbf V}\mathbf c}.
+$$
+
+The full covariance matrix therefore contributes to every split. This is the
+central methodological difference between the generalized engine and applying
+the original MSE calculation to non-Gaussian models.
+
+## GLM example
+
+```{r glm-example, eval=FALSE}
+library(ScottKnottX)
+
+set.seed(101)
+d <- expand.grid(trt = factor(LETTERS[1:5]), rep = 1:20)
+d$y <- rpois(nrow(d), c(3, 3.2, 6.5, 9, 13)[d$trt])
+m <- glm(y ~ trt, family = poisson(), data = d)
+
+sk <- SK(
+  m,
+  which = "trt",
+  engine = "mvnorm",
+  averaging.scale = "model",
+  inference.scale = "model",
+  display.scale = "response",
+  family.scope = "analysis",
+  multiplicity = "sidak",
+  mc.control = list(min.B = 999, max.B = 19999,
+                    batch = 1000, target.mcse = 0.002),
+  seed = 101
+)
+
+SK_table(sk)
+SK_diagnostics(sk)
+```
+
+The analysis is performed on the model scale and displayed on the response
+scale. These choices are persisted in `sk$estimand`, together with weighting,
+`at`, conditioning variables, model component/target information, and a compact
+record of the EMM reference grid.
+
+## Adaptive MVN calibration
+
+The partition itself is selected from the data, so a fixed $\chi^2_1$
+reference distribution does not reproduce the selection step. The default
+research engine therefore simulates
+
+$$
+\tilde{\boldsymbol\theta}\sim N(\mathbf 0,\widehat{\mathbf V})
+$$
+
+and, in every draw, repeats both ordering and best-split selection. Monte Carlo
+sampling is adaptive: the procedure reports the number of accepted draws
+(`B.used`) and the Monte Carlo standard error (`MCSE`) and can stop after
+`min.B` when the target precision and decision-stability criteria are met.
+
+A fixed simulation size is still available by supplying `B`. For example,
+`B = 4999` is equivalent to setting `min.B = max.B = 4999`.
+
+## Constrained parametric bootstrap
+
+For `lm`, `glm`, `glm.nb`, `lmerMod`, and `glmerMod`, `engine = "bootstrap"`
+uses an explicit EMM-constraint null rather than collapsing treatment levels.
+For a node with EMM linear-function matrix $L$, equality within that node is
+written as
+
+$$
+A\boldsymbol\beta=0,
+$$
+
+where rows of $A$ are differences between rows of $L$. The fitted fixed-effect
+vector is projected onto this null using its estimated covariance matrix, data
+are simulated from the constrained model, the original model structure is
+refitted, and the entire ordering/best-split search is repeated. This is a
+model-based parametric-bootstrap strategy [@DavisonHinkley1997].
+
+```{r bootstrap-example, eval=FALSE}
+sk_boot <- SK(
+  m,
+  which = "trt",
+  engine = "bootstrap",
+  averaging.scale = "model",
+  inference.scale = "model",
+  mc.control = list(min.B = 499, max.B = 9999,
+                    batch = 250, target.mcse = 0.003),
+  seed = 2026
+)
+```
+
+The constrained bootstrap is intentionally disabled for `glmmTMB` and GAMLSS
+until stable component-aware or multi-parameter coefficient injection can be
+guaranteed. The package fails explicitly rather than silently substituting a
+different null model.
+
+## Gaussian mixed models and finite-sample degrees of freedom
+
+For Gaussian `lmerMod` fits, `df.method` exposes the finite-sample options
+supported by `emmeans`: `"kenward-roger"`, `"satterthwaite"`, and
+`"asymptotic"`. Kenward-Roger adjusts the covariance matrix and degrees of
+freedom [@KenwardRoger1997], whereas the Satterthwaite family of approximations
+uses effective degrees of freedom [@Satterthwaite1946].
+
+```{r lmer-example, eval=FALSE}
+library(lme4)
+m_lmm <- lmer(yield ~ cultivar + (1 | block), data = trial)
+
+sk_kr <- SK(m_lmm, which = "cultivar", engine = "mvnorm",
+            df.method = "kenward-roger")
+sk_sa <- SK(m_lmm, which = "cultivar", engine = "mvnorm",
+            df.method = "satterthwaite")
+```
+
+When cluster counts are small, use `SK_preflight()` and examine sensitivity
+rather than selecting a degrees-of-freedom method only because it gives a
+preferred grouping.
+
+```{r sensitivity-lmm, eval=FALSE}
+sens_lmm <- SK_sensitivity(
+  m_lmm,
+  which = "cultivar",
+  methods = c("kenward-roger", "satterthwaite", "asymptotic")
+)
+sens_lmm
+```
+
+## GLMM sensitivity
+
+GLMM inference is generally asymptotic, and few independent clusters can make
+that approximation fragile. `SK_sensitivity()` compares covariance-aware MVN
+calibration with the constrained parametric bootstrap for `glmerMod` fits.
+
+```{r sensitivity-glmm, eval=FALSE}
+m_glmm <- glmer(count ~ treatment + (1 | block), poisson(), data = insects)
+
+sens_glmm <- SK_sensitivity(
+  m_glmm,
+  which = "treatment",
+  methods = c("mvnorm", "bootstrap"),
+  mc.control = list(min.B = 999, max.B = 19999,
+                    target.mcse = 0.002)
+)
+```
+
+The returned matrices compare exact partition equality and pairwise
+co-membership decisions. Sensitivity analysis is not a substitute for a
+simulation study, but it makes finite-sample uncertainty visible in a fitted
+analysis.
+
+## Practical-effect gating
+
+A statistically detectable split can be scientifically negligible. The
+partition can therefore require a minimum effect:
+
+```{r practical-effect, eval=FALSE}
+sk_practical <- SK(
+  m,
+  which = "trt",
+  criterion = "both",
+  min.effect = 0.10,
+  effect.scale = "relative",
+  inference.scale = "response",
+  averaging.scale = "response"
+)
+```
+
+`criterion = "both"` requires both the inferential and practical-effect
+conditions. The threshold should be chosen before inspecting the final groups
+and justified on the scale on which it is applied.
+
+## Pre-flight before grouping
+
+`SK_preflight()` checks model conditions that can invalidate or weaken a
+post-model grouping interpretation: convergence, singular mixed fits, very few
+clusters, extreme binomial probabilities, a Pearson overdispersion indicator,
+`glmmTMB` Hessian problems, and GAMLSS convergence. Optional DHARMa checks can
+be requested for supported GLMM classes.
+
+```{r preflight, eval=FALSE}
+pf <- SK_preflight(m_glmm, simulate = TRUE, nsim = 500)
+pf
+```
+
+A publication-ready table or figure does not repair a poorly fitted model.
+Resolve material model problems before interpreting the partition.
+
+## Legacy compatibility
+
+For analyses that must reproduce the historical package behavior:
+
+```{r legacy, eval=FALSE}
+m_lm <- lm(yield ~ treatment + block, data = trial)
+sk_old <- SK(m_lm, which = "treatment", engine = "legacy")
+```
+
+The generalized and legacy engines answer related but not identical inferential
+questions. Reports should state which engine was used.
+
+## References

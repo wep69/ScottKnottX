@@ -1,0 +1,21 @@
+test_that("glm dispatch is generalized and covariance aware", {
+  set.seed(1)
+  d <- expand.grid(trt = factor(LETTERS[1:4]), rep = 1:15)
+  d$y <- rpois(nrow(d), c(3, 3.2, 7, 11)[d$trt])
+  m <- glm(y ~ trt, poisson(), data = d)
+  z <- SK(m, which = "trt", engine = "mvnorm", B = 199, seed = 8)
+  expect_s3_class(z, "SK.generalized")
+  expect_false(is.null(z$vcov))
+  expect_equal(nrow(SK_table(z)), 4)
+  expect_true(all(c("Group", "SK.numeric.group") %in% names(SK_table(z))))
+})
+
+test_that("conditional glm returns SK.by", {
+  set.seed(2)
+  d <- expand.grid(trt = factor(LETTERS[1:3]), env = factor(c("E1", "E2")), rep = 1:12)
+  d$y <- rpois(nrow(d), exp(0.3 + .5 * as.numeric(d$trt) + .4 * (d$env == "E2")))
+  m <- glm(y ~ trt * env, poisson(), data = d)
+  z <- SK(m, which = "trt", by = "env", B = 199, seed = 9)
+  expect_s3_class(z, "SK.by")
+  expect_length(z$strata, 2)
+})

@@ -1,0 +1,100 @@
+Package: ScottKnottX
+Type: Package
+Version: 0.2.0.9000
+Date: 2026-08-16
+Title: Covariance-Aware Scott-Knott Partitioning for Statistical Models
+Authors@R: c(
+    person("Walter Esfrain", "Pereira", role = c("aut", "cre", "cph"),
+           email = "walterufpb@yahoo.com.br",
+           comment = c(ORCID = "0000-0003-1085-0191")),
+    person("Magali Haidee", "Pereira Martinez", role = "aut",
+           comment = c(ORCID = "0009-0009-5419-959X")),
+    person("J. C.", "Faria", role = "ctb",
+           comment = "Author of the ScottKnott 1.4-0 code base from which legacy code was derived"),
+    person("E. G.", "Jelihovschi", role = "ctb",
+           comment = "Author of the ScottKnott 1.4-0 code base from which legacy code was derived"),
+    person("I. B.", "Allaman", role = "ctb",
+           comment = "Author of the ScottKnott 1.4-0 code base from which legacy code was derived")
+    )
+Depends: R (>= 4.1.0)
+Imports:
+    emmeans (>= 2.0.0),
+    ggplot2 (>= 3.5.0),
+    methods,
+    rlang,
+    xtable
+Suggests:
+    betareg,
+    DHARMa,
+    geepack,
+    gamlss,
+    gamlss.dist,
+    glmmTMB,
+    knitr,
+    lme4,
+    lmerTest,
+    MASS,
+    mgcv,
+    ordinal,
+    pbkrtest,
+    rmarkdown,
+    svglite,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+Description: Extends Scott-Knott recursive partitioning from classical
+    analysis-of-variance settings to covariance-aware estimated marginal means
+    from linear models, generalized linear models, Gaussian and generalized
+    linear mixed models, generalized estimating equations ('geepack'), beta
+    regression ('betareg'), cumulative-link and cumulative-link mixed models
+    ('ordinal'), factor effects adjusted by generalized additive models ('mgcv'),
+    'glmmTMB', and 'gamlss' distributional models. The
+    generalized engine uses full covariance matrices, adaptive Monte Carlo
+    calibration, conservative family-scope multiplicity controls, explicit
+    estimand metadata, model pre-flight diagnostics, constrained parametric
+    bootstrap for supported model classes, emmeans-inspired simple-effect
+    decomposition, and editable publication-ready 'ggplot2' graphics. The
+    package is an independent GitHub-oriented derivative of the CRAN package
+    'ScottKnott' version 1.4-0 and preserves its historical MSE-based engine for
+    backward-compatible analyses. The original package and its authors should
+    be cited when legacy code or methodology is used. Unbalanced-design
+    adjustment in the original implementation follows
+    <doi:10.1590/1984-70332017v17n1a1>.
+License: GPL (>= 2)
+Encoding: UTF-8
+NeedsCompilation: no
+Collate:
+    'MaxValue.R'
+    'm.infos.aovlist.R'
+    'm.infos.lm.R'
+    'm.infos.lmerMod.R'
+    'm.infos.nest.aovlist.R'
+    'm.infos.nest.lm.R'
+    'm.infos.nest.lmerMod.R'
+    'SK.R'
+    'SK.default.R'
+    'SK.aovlist.R'
+    'SK.formula.R'
+    'SK.lm.R'
+    'SK.lmerMod.R'
+    'SK.nest.aovlist.R'
+    'SK.nest.lm.R'
+    'SK.nest.lmerMod.R'
+    'print.SK.R'
+    'summary.SK.R'
+    'plot.SK.R'
+    'boxplot.SK.R'
+    'xtable.SK.R'
+    'generalized-core.R'
+    'generalized-methods.R'
+    'interaction-tools.R'
+    'ggplot-tools.R'
+    'gamlss-functionals.R'
+    'preflight.R'
+    'model-extensions.R'
+    'estimand-sensitivity.R'
+    'generalized-engine.R'
+    'generalized-dispatch.R'
+    'interaction-engine.R'
+    'plot-engine.R'
+Config/roxygen2/version: 8.1.0

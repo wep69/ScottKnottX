@@ -1,0 +1,228 @@
+---
+title: "Validation, Multiplicity and Simulation"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Validation, Multiplicity and Simulation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(ScottKnottX)
+```
+
+## Validation has three levels
+
+A model-based grouping method should be evaluated at three different levels:
+
+1. **software validity**: does the implementation reproduce its documented
+   estimand, covariance matrix, split search, and random seed behavior?
+2. **model validity**: is the fitted GLM, GLMM, GAMLSS, GEE, beta-regression, ordinal, or GAM model
+   scientifically and numerically adequate?
+3. **procedure validity**: what are the error rates, power, and partition
+   recovery of the recursive procedure under repeated sampling?
+
+Passing `R CMD check` addresses only part of the first level.
+
+## Node calibration versus family multiplicity
+
+The MVN engine repeats ordering and best-split selection inside each tested
+node. This calibrates the data-driven split **within that node**. It does not by
+itself prove strong FWER control over every potential node in the recursive
+tree, every `by` stratum, or every member of an interaction list. Simultaneous
+inference and resampling-based multiple testing require an explicitly defined
+family [@Hothorn2008; @WestfallYoung1993].
+
+`ScottKnottX` therefore separates split calibration from a transparent family
+allocation:
+
+```{r family-scope, eval=FALSE}
+sk <- SK(
+  fit,
+  which = "treatment",
+  family.scope = "analysis",
+  multiplicity = "sidak"
+)
+```
+
+Candidate-node family sizes are conservatively counted as all contiguous
+intervals containing at least two ordered levels. The implemented Bonferroni and
+Sidak allocations are intentionally conservative and are not advertised as a
+dependence-aware step-down maxT procedure.
+
+## Global scope for multiple simple-effect analyses
+
+```{r global-list, eval=FALSE}
+z <- SK_interaction(
+  fit,
+  ~ treatment * dose | environment,
+  simple = list(treatment = "treatment",
+                dose = "dose",
+                cells = c("treatment", "dose")),
+  family.scope = "global",
+  multiplicity = "sidak"
+)
+```
+
+A single candidate-node budget is computed across the requested analyses and
+strata, and the resulting effective alpha is stored in each constituent result.
+This gives a reproducible conservative policy for a complex reporting family.
+
+## Adaptive Monte Carlo precision
+
+Monte Carlo p-values have sampling error. `ScottKnottX` reports it rather than
+hiding it.
+
+```{r adaptive-mc, eval=FALSE}
+sk <- SK(
+  fit,
+  which = "treatment",
+  engine = "mvnorm",
+  mc.control = list(
+    min.B = 999,
+    max.B = 99999,
+    batch = 1000,
+    target.mcse = 0.001
+  ),
+  seed = 2026
+)
+
+SK_diagnostics(sk)$monte.carlo
+```
+
+Sampling continues until at least `min.B` valid draws have been obtained, the
+Monte Carlo standard error is below the requested target, and the estimated
+p-value is sufficiently separated from the current alpha boundary, or until
+`max.B` is reached. For exact reproducibility with a fixed simulation size, use
+`B`.
+
+## Parametric bootstrap nulls
+
+For supported fixed-effect parameterizations, the bootstrap uses linear EMM
+constraints rather than recoding treatment levels. It retains the fitted model
+structure and simulates under the constrained null [@DavisonHinkley1997]. This
+is especially useful as a sensitivity analysis for GLMMs with few clusters.
+
+Bootstrap and MVN results should not be expected to agree exactly in every small
+sample. Disagreement is itself scientifically useful information about
+finite-sample sensitivity.
+
+## Model pre-flight
+
+```{r preflight, eval=FALSE}
+pf <- SK_preflight(fit, simulate = TRUE, nsim = 500)
+pf
+```
+
+The pre-flight object distinguishes `ok`, `review`, and `fail` states. It checks
+only implemented diagnostics; an `ok` result is not proof that the model is
+correct. Domain-specific residual plots, influence assessment, structural-zero
+checks, temporal/spatial dependence, and design-based concerns may still be
+needed.
+
+## Mixed-model sensitivity
+
+For Gaussian LMMs:
+
+```{r lmm-sens, eval=FALSE}
+SK_sensitivity(
+  lmm,
+  which = "treatment",
+  methods = c("kenward-roger", "satterthwaite", "asymptotic")
+)
+```
+
+Kenward-Roger and Satterthwaite methods are motivated by finite-sample mixed
+model inference [@KenwardRoger1997; @Satterthwaite1946].
+
+For `glmerMod`:
+
+```{r glmm-sens, eval=FALSE}
+SK_sensitivity(
+  glmm,
+  which = "treatment",
+  methods = c("mvnorm", "bootstrap")
+)
+```
+
+The returned agreement matrices compare co-membership decisions and exact
+partitions.
+
+## Required simulation scenarios
+
+A release intended for scientific use should include frozen-seed simulation
+experiments covering at least:
+
+* complete nulls, where all treatments have the same target;
+* partial nulls, with two or more true groups;
+* weak and strong separations between true groups;
+* balanced and markedly unbalanced designs;
+* 3, 5, 10, 20, and larger treatment sets;
+* small and large numbers of independent clusters;
+* Poisson, negative-binomial, binomial, Gamma and Gaussian responses;
+* overdispersion and zero inflation;
+* random-intercept and random-slope structures;
+* GAMLSS variation in location and scale, followed by shape parameters;
+* GEE working-correlation structures, covariance estimators, Gaussian and
+  binomial responses, and small versus moderate cluster counts;
+* beta regression with constant/varying precision and boundary observations
+  fitted using extended-support models where appropriate;
+* ordinal models with 3, 5, and 7 categories, plus CLMMs with few and many
+  clusters;
+* GAMs in which treatment is a factor and nonlinear nuisance structure is
+  represented by smooth terms;
+* interaction scenarios with null and non-null simple effects.
+
+
+## Separate adapter validity from engine validity
+
+The generalized partition engine should be tested independently of every model
+class. If two adapters provide the same ordered target vector
+\(\hat{\boldsymbol\theta}\) and covariance matrix \(\widehat{\mathbf V}\),
+the partition engine must return the same split statistics and groups under the
+same controls and random seed. Separate tests then verify that each model adapter
+reproduces the requested `emmeans` target and covariance structure. This
+separation prevents a model-specific extraction error from being misdiagnosed as
+a failure of recursive partitioning.
+
+## Operating characteristics
+
+Report more than power and a single type-I error rate. Useful metrics include:
+
+* probability of at least one false split under the complete null;
+* false-split probability under structured partial-null scenarios;
+* per-node rejection rates;
+* exact recovery of the true partition;
+* over-segmentation and under-segmentation probabilities;
+* pairwise co-membership accuracy;
+* adjusted Rand index;
+* expected number of recovered groups;
+* Monte Carlo confidence intervals for every reported operating characteristic;
+* computation time and model-refit failure rates.
+
+Phase C provides an executable frozen-seed driver at
+`inst/simulation/phaseC_validation.R`. It separates adapter/software checks from
+operating-characteristic simulation and currently covers GEE, beta regression,
+CLM/CLMM, and factor EMMs from GAMs. The driver is a validation protocol, not a
+source of precomputed performance claims: its results must be generated in an R
+environment with the optional model packages installed.
+
+## Reproducibility checklist
+
+For every simulation or real-data analysis, preserve:
+
+* random seed;
+* package versions;
+* model formula and family;
+* estimand metadata;
+* reference-grid and weighting choices;
+* pre-flight result;
+* engine and Monte Carlo controls;
+* family scope and multiplicity method;
+* effective alpha;
+* all fit warnings and bootstrap-refit failures.
+
+## References

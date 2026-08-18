@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>State of the Art, Provenance and Development Roadmap</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+<style type="text/css">
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+}
+.hanging div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}
+</style>
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">State of the Art, Provenance and
+Development Roadmap</h1>
+
+
+
+<div id="provenance" class="section level2">
+<h2>Provenance</h2>
+<p><code>ScottKnottX</code> is an independent GitHub-oriented research
+package derived from the public <code>ScottKnott</code>
+<strong>1.4-0</strong> code base. The upstream package implements the
+Scott-Knott clustering algorithm in the ANOVA context and accepts
+<code>formula</code>, <code>aov</code>, <code>lm</code>,
+<code>aovlist</code>, and <code>lmerMod</code> inputs <span class="citation">(<a href="#ref-ScottKnott1974">Scott and Knott
+1974</a>; <a href="#ref-Jelihovschi2014">Jelihovschi et al. 2014</a>; <a href="#ref-ScottKnottCRAN2026">Faria et al. 2026</a>)</span>. The
+separate package name and <code>0.x</code> version line are deliberate:
+they avoid implying that this project is an upstream
+<code>ScottKnott</code> 1.5 release.</p>
+<p>The historical authors remain credited for the derived legacy code in
+<code>DESCRIPTION</code>, <code>inst/PROVENANCE.md</code>, and
+<code>citation(&quot;ScottKnottX&quot;)</code>. Scientific work that uses the
+legacy engine should cite the original package/method as well as this
+extension.</p>
+</div>
+<div id="what-is-implemented-in-0.2.0.9000" class="section level2">
+<h2>What is implemented in 0.2.0.9000</h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Implemented behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Classical compatibility</td>
+<td>Original MSE-based pathway retained as
+<code>engine = &quot;legacy&quot;</code> for compatible Gaussian fits</td>
+</tr>
+<tr class="even">
+<td>GLM</td>
+<td>Explicit <code>SK.glm()</code> dispatch; Poisson, binomial, Gamma
+and other <code>glm</code> families through EMMs</td>
+</tr>
+<tr class="odd">
+<td>Negative binomial</td>
+<td><code>MASS::glm.nb</code> adapter</td>
+</tr>
+<tr class="even">
+<td>Gaussian LMM</td>
+<td>Generalized EMM/VCOV engine plus Kenward-Roger, Satterthwaite and
+asymptotic EMM options</td>
+</tr>
+<tr class="odd">
+<td>GLMM</td>
+<td><code>glmerMod</code> MVN calibration and constrained parametric
+bootstrap</td>
+</tr>
+<tr class="even">
+<td><code>glmmTMB</code></td>
+<td><code>cond</code>, <code>zi</code>, <code>disp</code>,
+<code>response</code>, <code>cmean</code> component metadata and MVN
+grouping</td>
+</tr>
+<tr class="odd">
+<td>GAMLSS</td>
+<td><code>mu</code>, <code>sigma</code>, <code>nu</code>,
+<code>tau</code> parameter grouping plus mean, median, quantile,
+variance and exceedance targets</td>
+</tr>
+<tr class="even">
+<td>GEE</td>
+<td><code>geeglm</code> adapter with selectable
+sandwich/model-based/jackknife covariance estimators and
+covariance-sensitivity comparisons</td>
+</tr>
+<tr class="odd">
+<td>Beta regression</td>
+<td><code>betareg</code> adapter for mean, precision, variance, quantile
+and link targets, including extended-support models fitted by
+<code>betareg</code></td>
+</tr>
+<tr class="even">
+<td>Ordinal models</td>
+<td><code>clm</code> and <code>clmm</code> adapters for latent,
+linear-predictor, cumulative, exceedance, category-probability and
+mean-class targets</td>
+</tr>
+<tr class="odd">
+<td>GAM</td>
+<td><code>mgcv::gam</code> adapter for <strong>factor EMMs adjusted for
+smooth terms</strong>; direct grouping of smooth functions is
+intentionally excluded</td>
+</tr>
+<tr class="even">
+<td>Estimands</td>
+<td>Explicit averaging, inference and display scales; reference-grid
+metadata persisted</td>
+</tr>
+<tr class="odd">
+<td>Multiplicity</td>
+<td><code>node</code>, <code>stratum</code>, <code>analysis</code>,
+<code>global</code> scopes with none/Bonferroni/Sidak allocation</td>
+</tr>
+<tr class="even">
+<td>Monte Carlo</td>
+<td>Adaptive simulation with <code>B.used</code> and MCSE</td>
+</tr>
+<tr class="odd">
+<td>Model checks</td>
+<td><code>SK_preflight()</code></td>
+</tr>
+<tr class="even">
+<td>Sensitivity</td>
+<td><code>SK_sensitivity()</code> for LMM finite-sample methods, GLMM
+MVN/bootstrap comparison, and GEE covariance-estimator stability</td>
+</tr>
+<tr class="odd">
+<td>Interactions</td>
+<td><code>simple</code>, <code>simple = &quot;each&quot;</code>, lists and
+explicit <code>| by</code> conditioning</td>
+</tr>
+<tr class="even">
+<td>Graphics</td>
+<td>Editable <code>ggplot2</code>, raw-data safeguards,
+letters/bands/brackets/none, vector and 600-dpi export</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="relationship-to-established-methods" class="section level2">
+<h2>Relationship to established methods</h2>
+<p>The package combines several established ideas, but the resulting
+recursive procedure is a new research extension and should not be
+described as already validated solely because each component is
+familiar.</p>
+<ul>
+<li>Scott-Knott recursive partitioning provides mutually exclusive
+groups <span class="citation">(<a href="#ref-ScottKnott1974">Scott and
+Knott 1974</a>)</span>.</li>
+<li>EMMs and reference-grid averaging define the model-based targets
+<span class="citation">(<a href="#ref-Searle1980">Searle et al.
+1980</a>; <a href="#ref-emmeans2026">Lenth and Piaskowski
+2026</a>)</span>.</li>
+<li>LMM support uses established finite-sample EMM options <span class="citation">(<a href="#ref-KenwardRoger1997">Kenward and Roger
+1997</a>; <a href="#ref-Satterthwaite1946">Satterthwaite
+1946</a>)</span>.</li>
+<li><code>glmmTMB</code> and GAMLSS provide flexible multi-parameter
+model structures <span class="citation">(<a href="#ref-Brooks2017">Brooks et al. 2017</a>; <a href="#ref-RigbyStasinopoulos2005">Rigby and Stasinopoulos 2005</a>; <a href="#ref-StasinopoulosRigby2007">Stasinopoulos and Rigby
+2007</a>)</span>.</li>
+<li>Parametric bootstrap and simultaneous-inference literature motivate
+the calibration and multiplicity design <span class="citation">(<a href="#ref-DavisonHinkley1997">Davison and Hinkley 1997</a>; <a href="#ref-Hothorn2008">Hothorn et al. 2008</a>; <a href="#ref-WestfallYoung1993">Westfall and Young 1993</a>)</span>.</li>
+</ul>
+<p>The package does <strong>not</strong> claim that its recursive MVN
+procedure has proven strong FWER control over an arbitrary whole tree.
+Its current <code>family.scope</code> feature is a transparent
+conservative allocation around the locally calibrated split
+procedure.</p>
+</div>
+<div id="what-changed-from-the-earlier-prototype" class="section level2">
+<h2>What changed from the earlier prototype</h2>
+<p>The first generalized prototype separated <code>analysis.scale</code>
+and <code>display.scale</code> but did not distinguish the scale at
+which marginalization occurred. Version 0.2.0.9000 retains and extends
+the explicit separation of:</p>
+<ol style="list-style-type: decimal">
+<li><code>averaging.scale</code>;</li>
+<li><code>inference.scale</code>;</li>
+<li><code>display.scale</code>.</li>
+</ol>
+<p>It also replaces level-collapsing bootstrap nulls with EMM linear
+constraints, adds model pre-flight checks, adaptive Monte Carlo
+precision, explicit family scope, finite-sample LMM options, mixed-model
+sensitivity, distributional GAMLSS functionals, global multiplicity
+across interaction lists, and alternative group displays.</p>
+</div>
+<div id="known-methodological-limitations" class="section level2">
+<h2>Known methodological limitations</h2>
+<div id="global-error-control-is-conservative-not-optimal" class="section level3">
+<h3>Global error control is conservative, not optimal</h3>
+<p>Bonferroni and Sidak allocation provide transparent family budgets
+but can be conservative. A dependence-aware step-down maxT
+implementation is a logical future research target, but it should be
+added only together with simulation and a clearly defined hypothesis
+family.</p>
+</div>
+<div id="gamlss-functional-covariance-is-approximate" class="section level3">
+<h3>GAMLSS functional covariance is approximate</h3>
+<p>Derived functionals currently combine parameter-specific covariance
+blocks and assume zero cross-parameter covariance. This approximation is
+recorded in every result. A future adapter should use a stable joint
+parameter covariance whenever one can be mapped consistently to the EMM
+grid.</p>
+</div>
+<div id="glmmtmb-constrained-bootstrap-is-disabled" class="section level3">
+<h3><code>glmmTMB</code> constrained bootstrap is disabled</h3>
+<p>The package does not inject constrained coefficients into different
+<code>glmmTMB</code> components because doing so safely requires
+component-aware parameter mapping. MVN grouping is available; bootstrap
+support should not be added by silently modifying the wrong parameter
+vector.</p>
+</div>
+<div id="model-validity-remains-external-to-the-grouping-algorithm" class="section level3">
+<h3>Model validity remains external to the grouping algorithm</h3>
+<p><code>SK_preflight()</code> catches selected numerical and structural
+warning signs, not every form of misspecification. Appropriate
+diagnostics remain specific to the scientific design and model
+family.</p>
+</div>
+</div>
+<div id="priority-roadmap-after-0.2.0.9000" class="section level2">
+<h2>Priority roadmap after 0.2.0.9000</h2>
+<p>The next priorities should focus on validating and consolidating the
+enlarged adapter set before adding further model families:</p>
+<ol style="list-style-type: decimal">
+<li>execute the frozen-seed Phase C Monte Carlo battery in
+<code>inst/simulation/phaseC_validation.R</code>, including
+complete-null, partial-null, small-cluster and boundary-response
+scenarios;</li>
+<li>complete direct adapter audits against <code>emmeans</code> for
+<code>geeglm</code>, <code>betareg</code>, <code>clm</code>,
+<code>clmm</code>, and factor effects in <code>gam</code> objects;</li>
+<li>develop and validate dependence-aware global max-statistic/step-down
+control;</li>
+<li>quantify the finite-cluster behavior of GEE covariance estimators
+and GLMM calibration choices;</li>
+<li>obtain joint GAMLSS parameter covariance for derived functionals
+when technically defensible;</li>
+<li>add stable component-aware <code>glmmTMB</code> constrained
+bootstrap;</li>
+<li>benchmark computation and parallelize independent
+simulation/bootstrap work without changing random-number
+reproducibility;</li>
+<li>only after those gates, evaluate additional classes such as
+survey-weighted, quantile-regression, Bayesian, or functional-smooth
+models.</li>
+</ol>
+</div>
+<div id="naming-recommendation" class="section level2">
+<h2>Naming recommendation</h2>
+<p>For a GitHub-only project, retaining <code>ScottKnottX</code> is
+preferable to publishing a package named <code>ScottKnott</code> version
+1.5. The independent name communicates both continuity and distinction.
+The repository description should state near the top:</p>
+<blockquote>
+<p>Independent extension derived from CRAN <code>ScottKnott</code>
+1.4-0; not an official release of the upstream package.</p>
+</blockquote>
+<p>This wording should remain in the README, package description,
+provenance file, and website if a <code>pkgdown</code> site is later
+generated.</p>
+</div>
+<div id="references" class="section level2 unnumbered">
+<h2 class="unnumbered">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-Brooks2017" class="csl-entry">
+Brooks, Mollie E., Kasper Kristensen, Koen J. van Benthem, et al. 2017.
+<span>“<span class="nocase">glmmTMB</span> Balances Speed and
+Flexibility Among Packages for Zero-Inflated Generalized Linear Mixed
+Modeling.”</span> <em>The R Journal</em> 9 (2): 378–400. <a href="https://doi.org/10.32614/RJ-2017-066">https://doi.org/10.32614/RJ-2017-066</a>.
+</div>
+<div id="ref-DavisonHinkley1997" class="csl-entry">
+Davison, Anthony C., and David V. Hinkley. 1997. <em>Bootstrap Methods
+and Their Application</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511802843">https://doi.org/10.1017/CBO9780511802843</a>.
+</div>
+<div id="ref-ScottKnottCRAN2026" class="csl-entry">
+Faria, J. C., E. G. Jelihovschi, and I. B. Allaman. 2026.
+<em><span>ScottKnott</span>: The ScottKnott Clustering Algorithm</em>.
+<a href="https://doi.org/10.32614/CRAN.package.ScottKnott">https://doi.org/10.32614/CRAN.package.ScottKnott</a>.
+</div>
+<div id="ref-Hothorn2008" class="csl-entry">
+Hothorn, Torsten, Frank Bretz, and Peter Westfall. 2008.
+<span>“Simultaneous Inference in General Parametric Models.”</span>
+<em>Biometrical Journal</em> 50 (3): 346–63. <a href="https://doi.org/10.1002/bimj.200810425">https://doi.org/10.1002/bimj.200810425</a>.
+</div>
+<div id="ref-Jelihovschi2014" class="csl-entry">
+Jelihovschi, Enio G., José Cláudio Faria, and Ivan Bezerra Allaman.
+2014. <span>“<span>ScottKnott</span>: A Package for Performing the
+Scott-Knott Clustering Algorithm in <span>R</span>.”</span> <em>Trends
+in Computational and Applied Mathematics</em> 15 (1): 3–17. <a href="https://doi.org/10.5540/tema.2014.015.01.0003">https://doi.org/10.5540/tema.2014.015.01.0003</a>.
+</div>
+<div id="ref-KenwardRoger1997" class="csl-entry">
+Kenward, Michael G., and James H. Roger. 1997. <span>“Small Sample
+Inference for Fixed Effects from Restricted Maximum Likelihood.”</span>
+<em>Biometrics</em> 53 (3): 983–97. <a href="https://doi.org/10.2307/2533558">https://doi.org/10.2307/2533558</a>.
+</div>
+<div id="ref-emmeans2026" class="csl-entry">
+Lenth, Russell V., and Julia Piaskowski. 2026. <em><span class="nocase">emmeans</span>: Estimated Marginal Means, Aka
+Least-Squares Means</em>. <a href="https://doi.org/10.32614/CRAN.package.emmeans">https://doi.org/10.32614/CRAN.package.emmeans</a>.
+</div>
+<div id="ref-RigbyStasinopoulos2005" class="csl-entry">
+Rigby, R. A., and D. M. Stasinopoulos. 2005. <span>“Generalized Additive
+Models for Location, Scale and Shape.”</span> <em>Journal of the Royal
+Statistical Society: Series C (Applied Statistics)</em> 54 (3): 507–54.
+<a href="https://doi.org/10.1111/j.1467-9876.2005.00510.x">https://doi.org/10.1111/j.1467-9876.2005.00510.x</a>.
+</div>
+<div id="ref-Satterthwaite1946" class="csl-entry">
+Satterthwaite, Franklin E. 1946. <span>“An Approximate Distribution of
+Estimates of Variance Components.”</span> <em>Biometrics Bulletin</em> 2
+(6): 110–14. <a href="https://doi.org/10.2307/3002019">https://doi.org/10.2307/3002019</a>.
+</div>
+<div id="ref-ScottKnott1974" class="csl-entry">
+Scott, A. J., and M. Knott. 1974. <span>“A Cluster Analysis Method for
+Grouping Means in the Analysis of Variance.”</span> <em>Biometrics</em>
+30 (3): 507–12. <a href="https://doi.org/10.2307/2529204">https://doi.org/10.2307/2529204</a>.
+</div>
+<div id="ref-Searle1980" class="csl-entry">
+Searle, S. R., F. M. Speed, and G. A. Milliken. 1980. <span>“Population
+Marginal Means in the Linear Model: An Alternative to Least Squares
+Means.”</span> <em>The American Statistician</em> 34 (4): 216–21. <a href="https://doi.org/10.1080/00031305.1980.10483031">https://doi.org/10.1080/00031305.1980.10483031</a>.
+</div>
+<div id="ref-StasinopoulosRigby2007" class="csl-entry">
+Stasinopoulos, D. Mikis, and Robert A. Rigby. 2007. <span>“Generalized
+Additive Models for Location Scale and Shape (<span>GAMLSS</span>) in
+<span>R</span>.”</span> <em>Journal of Statistical Software</em> 23 (7):
+1–46. <a href="https://doi.org/10.18637/jss.v023.i07">https://doi.org/10.18637/jss.v023.i07</a>.
+</div>
+<div id="ref-WestfallYoung1993" class="csl-entry">
+Westfall, Peter H., and S. Stanley Young. 1993. <em>Resampling-Based
+Multiple Testing: Examples and Methods for p-Value Adjustment</em>. John
+Wiley &amp; Sons.
+</div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

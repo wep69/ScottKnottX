@@ -1,0 +1,37 @@
+c(
+  bibentry(
+    bibtype = "Manual",
+    title = "ScottKnottX: Covariance-Aware Scott-Knott Partitioning for Statistical Models",
+    author = c(
+      person("Walter Esfrain", "Pereira"),
+      person("Magali Haidee", "Pereira Martinez")
+    ),
+    year = "2026",
+    note = "R package version 0.2.0.9000; independent GitHub-oriented derivative of ScottKnott 1.4-0",
+    textVersion = paste(
+      "Pereira WE, Pereira Martinez MH (2026).",
+      "ScottKnottX: Covariance-Aware Scott-Knott Partitioning for Statistical Models.",
+      "R package version 0.2.0.9000."
+    )
+  ),
+  bibentry(
+    bibtype = "Article",
+    title = "ScottKnott: A Package for Performing the Scott-Knott Clustering Algorithm in R.",
+    author = c(
+      person("E. G.", "Jelihovschi"),
+      person("J. C.", "Faria"),
+      person("I. B.", "Allaman")
+    ),
+    journal = "Trends in Applied and Computational Mathematics",
+    year = "2014",
+    volume = "15",
+    number = "1",
+    pages = "3-17",
+    url = "https://tema.sbmac.org.br/tema/article/view/646/643",
+    textVersion = paste(
+      "Jelihovschi EG, Faria JC, Allaman IB (2014).",
+      "ScottKnott: A Package for Performing the Scott-Knott Clustering Algorithm in R.",
+      "Trends in Applied and Computational Mathematics, 15(1), 3-17."
+    )
+  )
+)

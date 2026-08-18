@@ -1,0 +1,63 @@
+name: Phase-C-validation
+
+"on":
+  workflow_dispatch:
+    inputs:
+      nrep:
+        description: "Monte Carlo replicates per scenario"
+        required: true
+        default: "250"
+        type: string
+      B:
+        description: "MVN calibration draws per ScottKnottX analysis"
+        required: true
+        default: "999"
+        type: string
+      cores:
+        description: "Parallel cores on Linux"
+        required: true
+        default: "2"
+        type: string
+
+permissions: read-all
+
+jobs:
+  phase-c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      SKX_NREP: ${{ inputs.nrep }}
+      SKX_B: ${{ inputs.B }}
+      SKX_CORES: ${{ inputs.cores }}
+      SKX_OUTDIR: phase-c-results
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "release"
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: |
+            local::.
+            any::geepack
+            any::betareg
+            any::ordinal
+            any::mgcv
+          needs: check
+
+      - name: Run frozen Phase C validation battery
+        shell: Rscript {0}
+        run: |
+          source("inst/simulation/phaseC_validation.R", echo = TRUE)
+
+      - name: Upload Phase C results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-c-${{ inputs.nrep }}-B${{ inputs.B }}
+          path: phase-c-results/
+          if-no-files-found: warn
