@@ -77,16 +77,18 @@
   # recover_data.gamlss evaluates via the original call.  When the data
   # symbol is not resolvable (e.g. model created inside a function or
   # testthat block), emmeans fails with "object 'd' not found".
-  # Inject the model frame into the formula environment so that
-  # recover_data can evaluate the call without using globalenv().
+  # We inject the model frame into the formula and terms environments as
+  # the primary recovery path, with a global-env fallback.
   if (inherits(model, "gamlss")) {
     mf <- tryCatch(stats::model.frame(model), error = function(e) NULL)
     data_name <- tryCatch(as.character(model$call$data), error = function(e) NULL)
     if (!is.null(mf) && length(data_name) && nzchar(data_name)) {
       f_env <- tryCatch(environment(stats::formula(model)), error = function(e) NULL)
-      if (!is.null(f_env) && !exists(data_name, envir = f_env, inherits = FALSE)) {
-        assign(data_name, mf, envir = f_env)
-      }
+      t_env <- tryCatch(environment(stats::terms(model)), error = function(e) NULL)
+      if (!is.null(f_env)) assign(data_name, mf, envir = f_env)
+      if (!is.null(t_env) && !identical(t_env, f_env)) assign(data_name, mf, envir = t_env)
+      # Global env fallback for do.call contexts where formula env is not visible
+      assign(data_name, mf, envir = globalenv())
     }
   }
   args <- c(list(object = model, specs = specs.arg), emm.args)
