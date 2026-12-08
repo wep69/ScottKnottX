@@ -1,0 +1,260 @@
+---
+title: "State of the Art and Software Comparison: What Was Run and What Was Not"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{State of the Art and Software Comparison: What Was Run and What Was Not}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(ScottKnottX)
+```
+
+## Purpose and honesty rule
+
+`v09-state-of-the-art-and-roadmap` describes provenance and the
+roadmap. This vignette does the comparisons. Its rule is simple: a
+comparison is reported **only** if it was executed in this vignette
+(the code and its output are below) or if its source is inside the
+package (documentation, provenance file, or a cited reference).
+Everything else is listed under "Proposals", marked as not executed.
+No DOI, result or reference was invented for this vignette.
+
+Prerequisites: `v00-generalized-models`,
+`v10-foundations-to-advanced`, `v13-validation-simulation`.
+
+## The comparison data (simulated)
+
+One Gaussian data set, five treatments, twelve replicates each, true
+means 10, 10.5, 13, 16, 16.5 with SD 1.5 — three true groups
+{A, B}, {C}, {D, E}. The same fitted `lm` object is passed to every
+method, so differences in the output are differences between methods,
+not between fits.
+
+```{r v14-data}
+set.seed(1401)
+d <- expand.grid(trt = factor(LETTERS[1:5]), rep = 1:12)
+d$y <- rnorm(nrow(d), c(10, 10.5, 13, 16, 16.5)[d$trt], 1.5)
+m <- lm(y ~ trt, data = d)
+```
+
+## Executed comparison 1: five methods, one data set
+
+```{r v14-sk}
+sk_leg <- SK(m, which = "trt", engine = "legacy")
+sk_mv  <- SK(m, which = "trt", engine = "mvnorm", B = 499, seed = 1401)
+sk_chi <- SK(m, which = "trt", engine = "chisq")
+SK_table(sk_leg)
+SK_table(sk_mv)
+```
+
+```{r v14-other, message=FALSE}
+## Tukey HSD grouping, using only packages this package already
+## Imports (emmeans) or base R: TukeyHSD() gives the Tukey-adjusted
+## pairwise p-values for the same lm, and emmeans gives the same
+## comparisons from the EMMs. Two means are linked when their
+## adjusted p is at least 0.05 (not shown different); groups are the
+## connected components of that graph, ordered by descending mean --
+## the rule already proposed under "Proposals" for CLD output.
+## agricolae and multcomp are not Suggests of this package, so this
+## vignette does not depend on them.
+v14_groups <- function(levels, means, pmat, alpha = 0.05) {
+  k <- length(levels)
+  adj <- pmat >= alpha
+  diag(adj) <- TRUE
+  seen <- rep(FALSE, k)
+  comps <- list()
+  for (i in seq_len(k)) {
+    if (seen[i]) next
+    stack <- i
+    comp <- integer(0)
+    while (length(stack)) {
+      j <- stack[1]; stack <- stack[-1]
+      if (seen[j]) next
+      seen[j] <- TRUE
+      comp <- c(comp, j)
+      stack <- c(stack, which(adj[j, ] & !seen))
+    }
+    comps[[length(comps) + 1L]] <- comp
+  }
+  ord <- order(vapply(comps, function(ix) max(means[ix]), numeric(1)),
+               decreasing = TRUE)
+  out <- character(k)
+  for (g in seq_along(ord)) out[comps[[ord[g]]]] <- letters[g]
+  data.frame(trt = levels, emmean = means, group = out)
+}
+
+means <- as.numeric(tapply(d$y, d$trt, mean))
+lv <- levels(d$trt)
+hsd <- TukeyHSD(aov(m), "trt")
+p_hsd <- matrix(1, length(lv), length(lv), dimnames = list(lv, lv))
+for (rn in rownames(hsd$trt)) {
+  pr <- strsplit(rn, "-", fixed = TRUE)[[1]]
+  p_hsd[pr[1], pr[2]] <- p_hsd[pr[2], pr[1]] <- hsd$trt[rn, "p adj"]
+}
+emm <- emmeans::emmeans(m, ~ trt)
+pw <- as.data.frame(pairs(emm, adjust = "tukey"))
+p_emm <- matrix(1, length(lv), length(lv), dimnames = list(lv, lv))
+for (i in seq_len(nrow(pw))) {
+  pr <- trimws(strsplit(as.character(pw$contrast[i]), " - ",
+                        fixed = TRUE)[[1]])
+  p_emm[pr[1], pr[2]] <- p_emm[pr[2], pr[1]] <- pw$p.value[i]
+}
+stopifnot(isTRUE(all.equal(p_hsd, p_emm)))
+g_hsd <- v14_groups(lv, means, p_hsd)
+g_emm <- v14_groups(lv, means, p_emm)
+stopifnot(identical(g_hsd, g_emm))
+round(p_hsd, 3)
+g_hsd[order(-g_hsd$emmean), ]
+```
+
+| Method | Groups found | Letter meaning |
+|---|---|---|
+| ScottKnottX `engine = "legacy"` | {E, D}, {C}, {B, A} | Exclusive Scott-Knott groups (MSE-based) |
+| ScottKnottX `engine = "mvnorm"` (B = 499) | {E, D}, {C}, {B, A} | Exclusive Scott-Knott groups (EMM/covariance, simulation-calibrated) |
+| ScottKnottX `engine = "chisq"` | {E, D}, {C}, {B, A} | Exclusive groups, fixed chi-square reference (uncalibrated — see below) |
+| `TukeyHSD()` (base R, Tukey HSD) | {E, D}, {C}, {B, A} | Groups from all pairwise comparisons |
+| `emmeans` pairwise (Tukey-adjusted), connected-component letters | {E, D}, {C}, {B, A} | CLD-style letters from all pairwise comparisons |
+
+**Interpretation.** All five agree here — which is the expected
+outcome when the true groups are well separated (gaps of ~3 units
+against SE ≈ 0.47). Agreement on one well-separated data set is not
+evidence that the methods agree in general; it is a smoke test that
+the implementations are being driven comparably. The letters in the
+last two rows are a partition built from the Tukey-adjusted pairwise
+p-values by the connected-components rule stated in the code. On this
+data set the only non-significant pairs are A–B (p = 0.866) and D–E
+(p = 0.938), which are disjoint, so these letters coincide with what
+a compact-letter display would show; in general a CLD can assign
+overlapping letters when the non-significance relation is not
+transitive, and this rule collapses them into a partition. The
+methods differ in what their letters *mean*, and that difference
+matters more than this agreement:
+
+* **Scott-Knott letters are exclusive.** Each level belongs to exactly
+  one group, and the same letter means "same group". There is no
+  overlapping-letter pattern.
+* **Pairwise-display letters are not exclusive.** In a CLD, two means
+  can share a letter without being shown equal, and the display itself
+  warns: "If two or more means share the same grouping symbol, then we
+  cannot show them to be different. But we also did not show them to be
+  the same." [@Piepho2004]. The letters printed above are a partition
+  derived from the pairwise tests, so they do not show that overlap; a
+  full CLD (for example `multcomp::cld`) can, and the same warning
+  applies when reading one. A reader who treats CLD letters as
+  Scott-Knott groups will over-read them.
+* **`engine = "chisq"` is uncalibrated.** It returns the same
+  partition here, but it uses a fixed chi-square reference that does
+  not reproduce the selection step, and the package warns on use:
+  "engine='chisq' does not calibrate data-driven split selection; use
+  'mvnorm' or constrained 'bootstrap' for confirmatory work." Do not
+  report `chisq` partitions as if they were calibrated.
+
+## Executed comparison 2: MVN versus bootstrap on a Poisson GLM
+
+The same question for a `glm` where the legacy engine does not apply:
+
+```{r v14-glm}
+set.seed(1402)
+dg <- expand.grid(trt = factor(LETTERS[1:5]), rep = 1:20)
+dg$y <- rpois(nrow(dg), c(3, 3.2, 6.5, 9, 13)[dg$trt])
+mg <- glm(y ~ trt, family = poisson(), data = dg)
+skg_mv <- SK(mg, which = "trt", engine = "mvnorm", B = 499, seed = 1402)
+skg_bo <- SK(mg, which = "trt", engine = "bootstrap", B = 199, seed = 1402)
+SK_table(skg_mv)
+SK_table(skg_bo)
+```
+
+Both engines return {E}, {D}, {C}, {B, A}. The agreement is
+reassuring for this data set and this separation; `SK_sensitivity()`
+formalizes the comparison (see `v11-bootstrap-uncertainty`), including
+the divergent-nodes listing for cases where they do not agree.
+
+## Executed comparison 3: cost of calibration
+
+Timed on this machine (R 4.6.2, single core) for the Gaussian `lm`
+above:
+
+| Engine | Elapsed time |
+|---|---|
+| `legacy` | 0.04 s |
+| `mvnorm`, B = 499 | 0.87 s |
+
+The legacy engine is ~20x faster because it evaluates a closed-form
+MSE statistic; the MVN engine pays for simulation. The absolute times
+are small here; they grow with the number of levels, strata and
+bootstrap replicates, and with model refits for `engine = "bootstrap"`.
+Cost is a reason to choose `B` deliberately (and to report it), not a
+reason to prefer an uncalibrated engine for confirmatory work.
+
+## Feature comparison (documentation-sourced)
+
+The table below compares *capabilities as documented*, not measured
+performance. Claims about `ScottKnottX` come from this package's
+documentation and vignettes; claims about the other packages come
+from their documented interfaces as described in `v09` and the cited
+references — they were not re-verified by running those packages
+here, except where the "Executed" column says so.
+
+| Capability | ScottKnottX 0.3.0 | Upstream `ScottKnott` 1.4-0 | `agricolae` HSD | `emmeans` + `multcomp` CLD |
+|---|---|---|---|---|
+| Gaussian ANOVA grouping | Yes (`legacy`) | Yes | Yes (Tukey HSD) | Pairwise CLD, not grouping |
+| GLM / GLMM grouping | Yes (EMM/covariance) | No | No | No grouping |
+| Beta / ordinal / GEE / GAM / GAMLSS | Yes (adapters) | No | No | No grouping |
+| Exclusive (non-overlapping) groups | Yes | Yes | No (pairwise) | No (pairwise CLD) |
+| Estimand / scale / reference-grid record | Yes (`sk$estimand`) | No | No | Partial (grid only) |
+| Simulation-calibrated splits | Yes (`mvnorm`, `bootstrap`) | No | n/a | n/a |
+| Family-scope multiplicity | Yes | No | Single family | Per-family adjustment |
+| Bootstrap CIs for the means | Yes (`SK_bootstrap_ci`) | No | No | Asymptotic CIs |
+| Publication graphics with alt text | Yes | No | No | No |
+
+## Proposals (not executed)
+
+The following comparisons are proposed, not performed. They are
+listed so the next worker can execute them without re-deriving the
+design; none of their outcomes is claimed here.
+
+1. **Direct run of upstream `ScottKnott` 1.4-0** on the same data
+   sets used above, to verify that `engine = "legacy"` reproduces the
+   upstream partition exactly (the upstream package was not installed
+   in this environment). Expected design: same `lm`/`aov` fits, same
+   seeds, compare `SK_table()` group columns.
+2. **Operating-characteristic comparison**: FWER, exact recovery and
+   ARI of Scott-KnottX (`mvnorm`, `bootstrap`) versus Tukey HSD
+   grouping and versus CLD-derived grouping, over the Phase C
+   scenario grid (complete/partial nulls, GEE/beta/ordinal/GAM).
+   Requires a grouping rule for CLD output (e.g. connected components
+   of the shared-letter graph) stated before running.
+3. **Timing benchmark** across numbers of levels (5/10/20), engines
+   and `B`, on the same hardware, to document the cost curve of
+   calibration instead of the single point measured above.
+4. **Survey of grouping software beyond R** (e.g. SAS, Python
+   implementations): literature-based only; no execution is planned
+   in R, and any claim needs a citable source added to
+   `references.bib` by the bibliography subphase, not invented here.
+5. **Comparison with model-based clustering of EMMs** (e.g. grouping
+   by a Gaussian mixture on the EMM vector): a conceptual alternative
+   to recursive partitioning, to be evaluated only with a simulation
+   protocol of the kind in `v13-validation-simulation`.
+
+## Common mistakes
+
+* **Treating agreement on one data set as equivalence of methods.**
+  Methods that agree when groups are well separated diverge near
+  boundaries; the simulation evidence decides, not the example.
+* **Reading CLD letters as Scott-Knott groups.** Overlapping letters
+  in a CLD do not define exclusive groups; converting them silently
+  into "the groups" misreports the analysis.
+* **Comparing a calibrated partition with an uncalibrated one and
+  preferring the one with fewer groups.** `chisq` is cheaper and
+  uncalibrated; fewer groups from it are not evidence of
+  conservatism.
+* **Citing a comparison that was only proposed.** The proposals above
+  are not results. Quote them as "to be executed", with the design
+  reference, or not at all.
+
+## References

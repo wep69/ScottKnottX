@@ -1,13 +1,6 @@
 # Additional model adapters ----------------------------------------------------
 # GEE, beta regression, ordinal models, and GAM factor effects.
 
-.sk_merge_at <- function(at, name, value) {
-  if (is.null(value)) return(at)
-  if (is.null(at)) at <- list()
-  at[[name]] <- value
-  at
-}
-
 .sk_response_name <- function(model) {
   f <- tryCatch(stats::formula(model), error = function(e) NULL)
   if (is.null(f) || length(f) < 3L) return(NULL)
@@ -40,9 +33,17 @@
 #' @param which Factor or factor interaction to partition.
 #' @param by Optional conditioning variables.
 #' @param vcov.method Covariance estimator passed to `emmeans`; see the
-#'   `geeglm` support in `emmeans`.
+#'   `geeglm` support in `emmeans`. The jackknife estimators
+#'   `"vbeta.j1s"`/`"vbeta.fij"` are identically zero unless the model was
+#'   fitted with the matching `std.err`: `std.err = "j1s"` for `"vbeta.j1s"`,
+#'   `std.err = "fij"` for `"vbeta.fij"`. (`std.err = "jack"` makes
+#'   `summary()`/`vcov()` use jackknife standard errors but does not populate
+#'   the named slots `emmeans` reads.) With a zero covariance the analysis
+#'   stops with an informative error instead of partitioning.
 #' @param engine Inference engine; constrained bootstrap is not currently
-#'   enabled for GEE fits.
+#'   enabled for GEE fits: resampling whole clusters alone does not impose
+#'   the node null that split calibration requires, and no null-centred
+#'   cluster bootstrap is validated in this version.
 #' @inheritParams SK.glm
 #' @export
 SK.geeglm <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
@@ -62,6 +63,12 @@ SK.geeglm <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
                       preflight = c("warn", "stop", "none"), preflight.args = list(),
                       seed = NULL, ...) {
   if (is.character(vcov.method)) vcov.method <- match.arg(vcov.method)
+  if (length(engine) == 1L && identical(engine, "bootstrap"))
+    stop("Constraint-based bootstrap is not available for geeglm: resampling whole ",
+         "clusters alone does not impose the node null (equal EMMs) that split ",
+         "calibration requires, and no null-centred cluster bootstrap is validated ",
+         "in this version. Use engine='mvnorm' with a computed vcov.method ",
+         "(for example 'robust').", call. = FALSE)
   emm.args$vcov.method <- vcov.method
   dots <- list(...); if (length(dots)) emm.args <- utils::modifyList(emm.args, dots)
   .sk_call_generalized(x, which, by, sig.level, round, match.arg(engine), B,
@@ -84,9 +91,12 @@ SK.geeglm <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
 #' @param round Displayed decimal places.
 #' @param by Conditioning factors.
 #' @param target One of `"mean"`, `"precision"`, `"variance"`, `"quantile"`,
-#'   or `"link"`.
+#'   or `"link"`. `"quantile"` is refused: `emmeans` returns no standard errors
+#'   for betareg quantile EMMs, so no covariance matrix exists to calibrate
+#'   the partition.
 #' @param target.prob Quantile probability when `target = "quantile"`.
-#' @param engine Inference engine; MVN calibration is the default.
+#' @param engine Inference engine; MVN calibration is the default. Constrained
+#'   bootstrap is available only for `target = "link"`.
 #' @param B Optional fixed Monte Carlo size.
 #' @param mc.control List with `min.B`, `max.B`, `batch`, and `target.mcse`.
 #' @param averaging.scale Scale for averaging predictions.
@@ -110,7 +120,7 @@ SK.geeglm <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
 SK.betareg <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
                        target = c("mean", "precision", "variance", "quantile", "link"),
                        target.prob = 0.5,
-                       engine = c("mvnorm", "chisq"), B = NULL, mc.control = list(),
+                       engine = c("mvnorm", "bootstrap", "chisq"), B = NULL, mc.control = list(),
                        averaging.scale = c("model", "response"),
                        inference.scale = c("model", "response"), analysis.scale = NULL,
                        display.scale = c("response", "model", "link"),
@@ -124,6 +134,16 @@ SK.betareg <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
                        preflight = c("warn", "stop", "none"), preflight.args = list(),
                        seed = NULL, ...) {
   target <- match.arg(target)
+  if (target == "quantile")
+    stop("target='quantile' is not available for betareg: emmeans returns no standard ",
+         "errors (SE = NA) for betareg quantile EMMs, so no covariance matrix exists ",
+         "to calibrate the partition. Use target='mean', 'precision', 'variance' or ",
+         "'link' instead.", call. = FALSE)
+  if (length(engine) == 1L && identical(engine, "bootstrap") && target != "link")
+    stop("Constraint-based bootstrap for betareg is available only for target='link': ",
+         "only the link-scale EMMs are linear in the mean coefficients, while the ",
+         "mean/precision/variance/quantile targets use response-scale averaging. ",
+         "Use engine='mvnorm' for those targets.", call. = FALSE)
   mode <- switch(target, mean = "response", precision = "precision",
                  variance = "variance", quantile = "quantile", link = "link")
   emm.args$mode <- mode
@@ -166,8 +186,12 @@ SK.betareg <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
     pseudo <- "cut"; selected <- cut
   }
   if (!is.null(pseudo)) {
-    if (is.null(selected)) by <- unique(c(by, pseudo))
-    else at <- .sk_merge_at(at, pseudo, selected)
+    # Always route through the per-level grid (see .sk_ordinal_call()):
+    # in emmeans prob/cum.prob modes the response pseudo-factor is not a
+    # reference-grid factor, so `at = list(score = "5")` is silently
+    # ignored and every treatment returns the same marginal probability
+    # (1/nlevels) with a near-zero or NaN standard error.
+    by <- unique(c(by, pseudo))
   }
   list(target = target, mode = mode, by = by, at = at, emm.args = emm.args,
        pseudo.factor = pseudo, selected = selected)
@@ -190,6 +214,12 @@ SK.betareg <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
                              preflight = c("warn", "stop", "none"),
                              preflight.args = list(),
                              seed = NULL, call = NULL, ...) {
+  if (length(engine) == 1L && identical(engine, "bootstrap"))
+    stop("Constraint-based bootstrap is not available for clm/clmm: the 'ordinal' ",
+         "package provides no simulate() method for these objects, so responses ",
+         "cannot be simulated from the restricted (null) model, and the ",
+         "probability/mean-class targets are nonlinear functions of the ",
+         "coefficients. Use engine='mvnorm'.", call. = FALSE)
   cfg <- .sk_ordinal_target(x, target, category, cut, by, at, emm.args)
   # emmeans implies re-gridding for latent/probability modes. The scale mode
   # in clm retains its log-scale transformation and must not be forced through
@@ -198,15 +228,43 @@ SK.betareg <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
     averaging.scale <- "response"; inference.scale <- "response"; display.scale <- "response"
   }
   dots <- list(...); if (length(dots)) cfg$emm.args <- utils::modifyList(cfg$emm.args, dots)
-  .sk_call_generalized(x, which, cfg$by, sig.level, round, match.arg(engine), B,
+  res <- .sk_call_generalized(x, which, cfg$by, sig.level, round, match.arg(engine), B,
     mc.control, averaging.scale, inference.scale, analysis.scale, display.scale,
     split.criterion, criterion, min.effect, effect.scale, alpha.method, family.scope,
     multiplicity, target = cfg$target, at = cfg$at, weights = weights,
     emm.args = cfg$emm.args, preflight = preflight, preflight.args = preflight.args,
     seed = seed, call = call)
+  if (!is.null(cfg$selected)) res <- .sk_ordinal_select(res, cfg$pseudo.factor, cfg$selected)
+  res
+}
+
+# Keep only the strata for one requested ordinal category/cut. When no other
+# conditioning factor was given, the single remaining stratum is returned as
+# one SK.generalized object; otherwise the filtered SK.by object is kept.
+# Note the family budget: with family.scope "analysis"/"global" the alpha
+# allocation was computed over all categories, so the selected analysis
+# keeps that conservative budget.
+.sk_ordinal_select <- function(res, pseudo, selected) {
+  if (!inherits(res, "SK.by")) return(res)
+  wanted <- as.character(selected)
+  keep <- vapply(res$strata, function(s) {
+    vals <- unique(as.character(s$table[[pseudo]]))
+    length(vals) == 1L && identical(vals, wanted)
+  }, logical(1))
+  if (!any(keep))
+    stop("Requested ", pseudo, " level '", selected,
+         "' was not found in the ordinal analysis.", call. = FALSE)
+  res$strata <- res$strata[keep]
+  res$table <- do.call(rbind, lapply(res$strata, `[[`, "table"))
+  if (length(res$strata) == 1L && length(res$by) == 1L) return(res$strata[[1L]])
+  res
 }
 
 #' Scott-KnottX for cumulative link models
+#'
+#' Constrained bootstrap is not available for `clm`: the `ordinal` package
+#' provides no `simulate()` method, so responses cannot be simulated from the
+#' restricted (null) model.
 #' @param x A fitted `ordinal::clm` model.
 #' @param target Ordinal estimand: latent, linear predictor, cumulative/exceedance
 #'   probability, class probability, mean class, or scale.
@@ -242,6 +300,10 @@ SK.clm <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
 }
 
 #' Scott-KnottX for cumulative link mixed models
+#'
+#' Constrained bootstrap is not available for `clmm`: the `ordinal` package
+#' provides no `simulate()` method, so responses cannot be simulated from the
+#' restricted (null) model.
 #' @param x A fitted `ordinal::clmm` model.
 #' @inheritParams SK.clm
 #' @export
@@ -274,7 +336,10 @@ SK.clmm <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
 #'
 #' Partitions only factor levels represented in a fitted `mgcv::gam`; smooth
 #' functions are treated as adjustment terms. Clustering entire smooth curves is
-#' deliberately outside this method's scope.
+#' deliberately outside this method's scope. Constrained bootstrap is available:
+#' the EMM restrictions map to the full coefficient vector (including smooth
+#' coefficients) and the smoothing parameters are re-estimated on every
+#' bootstrap refit.
 #'
 #' @param x A fitted `mgcv::gam` model.
 #' @param freq,use.unconditional Arguments controlling the covariance calculation
@@ -286,7 +351,7 @@ SK.clmm <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
 #' @export
 SK.gam <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
                    freq = FALSE, use.unconditional = FALSE, what = NULL,
-                   engine = c("mvnorm", "chisq"), B = NULL, mc.control = list(),
+                   engine = c("mvnorm", "bootstrap", "chisq"), B = NULL, mc.control = list(),
                    averaging.scale = c("model", "response"),
                    inference.scale = c("model", "response"), analysis.scale = NULL,
                    display.scale = c("response", "model", "link"),

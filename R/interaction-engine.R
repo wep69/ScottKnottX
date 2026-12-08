@@ -81,7 +81,10 @@ SK_interaction <- function(model, specs, simple = "each", sig.level = .05,
   analyses.spec <- vector("list", length(items)); nm <- character(length(items))
   for (i in seq_along(items)) {
     svars <- items[[i]]; by.vars <- unique(c(info$by, setdiff(info$primary, svars)))
-    if (!is.null(ordinal.pseudo) && is.null(ordinal.selected)) by.vars <- unique(c(by.vars, ordinal.pseudo))
+    # The ordinal pseudo-factor is always part of the conditioning grid;
+    # a single requested category/cut is selected afterwards (see
+    # .sk_ordinal_select()), because `at` cannot select it in emmeans.
+    if (!is.null(ordinal.pseudo)) by.vars <- unique(c(by.vars, ordinal.pseudo))
     analyses.spec[[i]] <- list(which = paste(svars, collapse = ":"),
                                by = if (length(by.vars)) by.vars else NULL,
                                simple = svars)
@@ -121,6 +124,8 @@ SK_interaction <- function(model, specs, simple = "each", sig.level = .05,
       at = at, weights = weights, emm.args = emm.args,
       seed = if (is.null(seed)) NULL else seed + i - 1L, call = match.call()
     )
+    if (!is.null(ordinal.selected))
+      analyses[[i]] <- .sk_ordinal_select(analyses[[i]], ordinal.pseudo, ordinal.selected)
   }
 
   structure(list(analyses = analyses, specs = specs, primary = info$primary,

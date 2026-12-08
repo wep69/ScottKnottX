@@ -78,18 +78,18 @@ m <- glm(y ~ A * B * env, poisson(), data = d)
 
 ## Example 1: A within B and environment
 z1 <- SK_interaction(m, ~ A * B | env, simple = "A",
-                     B = 199, seed = 20)
+                     B = 99, seed = 20)
 SK_table(z1)
 
 ## Example 2: every simple main effect
 z2 <- SK_interaction(m, ~ A * B * env, simple = "each",
-                     B = 199, seed = 21)
+                     B = 99, seed = 21)
 length(z2$analyses)
 
 ## Example 3: multiple scientific questions with one global family budget
 z3 <- SK_interaction(m, ~ A * B | env,
   simple = list(A = "A", B = "B", cells = c("A", "B")),
   family.scope = "global", multiplicity = "sidak",
-  B = 199, seed = 22)
+  B = 99, seed = 22)
 z3$global.family.size
 }

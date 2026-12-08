@@ -1,0 +1,248 @@
+---
+title: "From Foundations to Advanced: A Complete ScottKnottX Workflow"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{From Foundations to Advanced: A Complete ScottKnottX Workflow}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(ScottKnottX)
+```
+
+## Purpose and roadmap
+
+This vignette is the integrative map of the package. It walks one analysis
+from raw data to a publication-ready figure, touching every layer of
+`ScottKnottX` once: the EMM/covariance engine, the estimand, the engines,
+multiplicity, bootstrap uncertainty, interactions, graphics and validation.
+Each section points to the specialized vignette that treats the topic in
+depth; nothing here replaces them.
+
+| Section | Question it answers | Specialized vignette |
+|---|---|---|
+| The engine in one paragraph | What is being partitioned, and with what uncertainty? | `v00-generalized-models` |
+| The estimand | Which means, on which scale, averaged how? | `v01-estimands-scales-reference-grids` |
+| Engines | MVN, constrained bootstrap, or chi-square? | `v00-generalized-models`, `v11-bootstrap-uncertainty` |
+| Multiplicity | Which family does the alpha budget cover? | `v08-validation-simulation` |
+| Bootstrap uncertainty | How uncertain are the means themselves? | `v11-bootstrap-uncertainty` |
+| Interactions | Do the groups change across a second factor? | `v02-interactions-publication-plots` |
+| Graphics | How is the partition shown and exported? | `v02-interactions-publication-plots` |
+| Validation | What has been checked, and what has not? | `v13-validation-simulation` |
+| Software context | How does this compare with other tools? | `v14-state-of-the-art-software-comparison` |
+
+Prerequisites: `v00-generalized-models` and
+`v01-estimands-scales-reference-grids`. Everything below runs with the
+package as installed; simulation sizes are deliberately small so the
+vignette renders in well under a minute.
+
+## The data
+
+A simulated fertilizer trial: five nitrogen rates, four blocks, counts of
+marketable ears per plot. The data are simulated, with a fixed seed, so the
+true structure is known: rates A and B are low, C is intermediate, D and E
+are high.
+
+```{r v10-data}
+set.seed(20261208)
+d <- expand.grid(dose = factor(LETTERS[1:5]), block = factor(1:4), rep = 1:3)
+d$y <- rpois(nrow(d), c(4, 4.5, 8, 12, 12.5)[d$dose])
+head(d)
+```
+
+## The engine in one paragraph
+
+`ScottKnottX` does not group raw means. It fits a model, extracts estimated
+marginal means (EMMs) $\hat{\boldsymbol\theta}$ and their covariance matrix
+$\widehat{\mathbf V}$, and recursively splits the ordered EMMs using the
+contrast statistic
+$W = (\mathbf c^\top\hat{\boldsymbol\theta})^2 /
+\mathbf c^\top\widehat{\mathbf V}\mathbf c$.
+Because the partition itself is selected from the data, the split is
+calibrated by simulation under the node null, not by a fixed chi-square
+reference. That is the whole engine; everything else in the package is a
+choice about what $\hat{\boldsymbol\theta}$ and $\widehat{\mathbf V}$ are,
+which null the simulation uses, and which family the error budget covers
+[@ScottKnott1974; @Searle1980; @emmeans2026].
+
+## The estimand: say what is being grouped before grouping it
+
+```{r v10-fit}
+m <- glm(y ~ dose + block, family = poisson(), data = d)
+```
+
+The call below states the estimand explicitly: EMMs averaged on the model
+(link) scale, inference on the model scale, display on the response scale,
+equal weights over blocks. These choices are persisted in
+`sk$estimand`, so a reader can audit them later instead of guessing.
+
+```{r v10-sk}
+sk <- SK(
+  m,
+  which = "dose",
+  engine = "mvnorm",
+  averaging.scale = "model",
+  inference.scale = "model",
+  display.scale = "response",
+  family.scope = "analysis",
+  multiplicity = "sidak",
+  B = 499,
+  seed = 2026
+)
+SK_table(sk)
+```
+
+**Interpretation.** The table is the result, not the figure: rates A and B
+form one group, C a second, D and E a third. Read the estimates and
+intervals, not only the letters: D and E are grouped together, but their
+point estimates still differ, and the interval overlap is what the grouping
+summarizes. The true simulated structure was A/B low, C intermediate,
+D/E high, so the partition recovers the truth here — but one simulated data
+set recovering the truth is anecdote, not validation; see
+`v13-validation-simulation` for what repeated sampling says.
+
+## Engines: MVN calibration and the constrained bootstrap
+
+The default research engine, `mvnorm`, simulates
+$\tilde{\boldsymbol\theta} \sim N(\mathbf 0, \widehat{\mathbf V})$ and
+repeats ordering and best-split selection inside every tested node. For
+`glm` fits, `engine = "bootstrap"` instead simulates new responses under
+an explicit EMM-constraint null ($A\boldsymbol\beta = 0$ for the node),
+refits, and repeats the search [@DavisonHinkley1997]. The two engines
+answer the same question with different finite-sample machinery, so
+disagreement between them is information, not a bug: run both and compare
+with `SK_sensitivity()`.
+
+```{r v10-sensitivity}
+sens <- SK_sensitivity(
+  m,
+  which = "dose",
+  methods = c("mvnorm", "bootstrap"),
+  B = 199,
+  seed = 2026
+)
+sens
+```
+
+**Interpretation.** If the sensitivity comparison reports identical
+partitions and high co-membership agreement, the grouping does not hinge
+on the calibration engine for this data set. If it reports divergent
+nodes, report both partitions and say so; do not silently pick the one
+with the preferred grouping. `v11-bootstrap-uncertainty` covers the
+bootstrap in depth, including the model classes where it is unavailable
+and why.
+
+## Multiplicity: name the family
+
+`family.scope = "analysis"` above allocates the alpha budget across all
+candidate nodes of this analysis, with Sidak allocation. The scopes are
+`node` (no allocation beyond node calibration), `stratum`, `analysis` and
+— for interaction lists — `global`. The allocation is a transparent
+conservative budget (Bonferroni/Sidak), not a dependence-aware maxT
+procedure [@Hothorn2008; @WestfallYoung1993]. State the scope and the
+method in the report; "alpha = 0.05" alone does not describe the
+procedure. The effective alpha is stored in the result:
+
+```{r v10-alpha}
+sk$multiplicity
+sk$family.size
+sk$out$Effective.alpha
+```
+
+## Bootstrap uncertainty for the means themselves
+
+A partition says which means are distinguishable; it does not say how
+precisely each mean is estimated. `SK_bootstrap_ci()` resamples under the
+*fitted* model (not under a null) and returns percentile, normal and BCa
+intervals for each EMM. In the package's own coverage simulation for a
+Gaussian `lm` (NREP = 400, B = 199, 95% level), the percentile and normal
+intervals covered the truth in 0.931 and 0.935 of replicates — slightly
+below nominal, consistent with first-order bootstrap under-coverage at
+n = 10 per group.
+
+```{r v10-bootci}
+ci <- SK_bootstrap_ci(m, which = "dose", B = 199, seed = 2026, bca = FALSE)
+ci
+```
+
+**Interpretation.** Use these intervals to describe the means, and the
+partition to describe the grouping; do not convert a confidence interval
+into a grouping by eye, and do not report a partition without any measure
+of the precision of the means behind it. Full coverage results, BCa
+details and the per-class limits of the bootstrap are in
+`v11-bootstrap-uncertainty`.
+
+## Interactions: unfold before averaging
+
+If the dose effect depended on, say, irrigation, marginal dose means
+would hide it. `SK_interaction()` partitions simple effects within the
+levels of the second factor instead:
+
+```{r v10-interaction, eval=FALSE}
+z <- SK_interaction(
+  m,
+  ~ dose * irrigation,
+  simple = "dose",
+  family.scope = "global",
+  multiplicity = "sidak",
+  engine = "mvnorm",
+  seed = 2026
+)
+```
+
+Use `family.scope = "global"` when the list of simple effects is one
+reporting family. The mechanics and the figure variants are in
+`v02-interactions-publication-plots`.
+
+## Graphics: one partition, four displays
+
+`SK_plot()` returns an ordinary `ggplot` object. The four displays show
+the same exclusive partition; switching display never changes the groups.
+
+```{r v10-plot, fig.width=7, fig.height=5, dpi=150}
+SK_plot(sk, group.display = "letters")
+```
+
+Export with `SK_save_plot()` (300 dpi minimum for raster, 600 dpi for
+line art; PDF/SVG are vector), and ship the `.alt.txt` sidecar it writes:
+the text version of the figure is `SK_table(sk)`. The complete
+publication checklist is in `v02-interactions-publication-plots`.
+
+## Validation: what has been checked, and what has not
+
+Before trusting a grouping, run the pre-flight check and read its
+verdict — `ok`, `review` or `fail` — as a property of the *model*, not of
+the partition:
+
+```{r v10-preflight}
+SK_preflight(m)
+```
+
+An `ok` pre-flight is not proof the model is correct. Procedure-level
+validity comes from simulation: the package's Phase C development run
+(NREP = 100, B = 499) found, for example, that GEE with 12 clusters is
+genuinely anti-conservative (FWER 0.24–0.33), so FWER control must not be
+claimed for GEE with few clusters. The protocol, the metrics
+(FWER, exact recovery, ARI, with Monte Carlo standard errors) and the
+still-pending confirmatory run (NREP = 1000) are documented in
+`v13-validation-simulation`.
+
+## Checklist for reporting this workflow
+
+1. Model, family, formula and design (blocks, replication).
+2. Estimand: scales, weights, conditioning, `at` values.
+3. Engine (`mvnorm`/`bootstrap`/`chisq`), `B`/`B.used`, seed, MCSE.
+4. Family scope, multiplicity method, effective alpha.
+5. Pre-flight verdict and any model diagnostics run.
+6. `SK_table()` (estimates, intervals, letters) — the auditable result.
+7. Bootstrap CIs for the means, where supported.
+8. Sensitivity comparison when two engines or covariance choices exist.
+9. Figure with display named, plus alt text / text version.
+10. What the simulation evidence does and does not support for this
+    model class and sample size.
+
+## References

@@ -24,11 +24,35 @@ boxplot.SK <- function(x,
                'SK'))
     stop("Use only with 'SK' objects!")
 
-  treat <- eval(getCall(x)$which)
+  ## Legacy lm/formula objects created by .sk_legacy_lm() store the model
+  ## frame in the object itself (E-01, Fase 6D): their stored call only
+  ## holds the symbols 'x'/'which'/'formula'/'data', so the data cannot
+  ## be recovered by evaluating it. Objects without the stored frame
+  ## (nested 'fl1'/'fl2' results, 'lmerMod' legacy results, or objects
+  ## created by an older version) cannot be drawn: fail with a clear
+  ## message instead of a cryptic eval error.
+  if (is.null(x$model) && (inherits(x, 'SK.lm') || inherits(x, 'SK.lmerMod')))
+    stop("boxplot() is not available for this legacy 'SK' object: the ",
+         "data used to fit the model are not stored in it. Only 'aovlist' ",
+         "results and 'lm'/formula results created with this version of ",
+         "ScottKnottX store the data needed for the boxplot; nested ",
+         "('fl1'/'fl2') results, 'lmerMod' legacy results and objects ",
+         "created by older versions do not. Re-run SK() and call ",
+         "boxplot() on the new object.", call. = FALSE)
+
+  ## The grouping factor: new legacy lm/formula objects store it (the
+  ## stored call only holds the symbol 'which'); otherwise read it from
+  ## the stored call, as before.
+  treat <- if (!is.null(x$which)) x$which else eval(getCall(x)$which)
 
   if(is.null(xlab)) xlab <- 'Levels'
 
-  if(inherits(x, 'SK.formula')){
+  if (is.data.frame(x$model) && !is.null(x$which) && !is.null(x$response)) {
+    ## Legacy lm/formula result (see .sk_legacy_lm): use the stored
+    ## model frame; the stored call cannot recover it.
+    aux3 <- x$model
+    response <- x$response
+  } else if(inherits(x, 'SK.formula')){
     aux2 <- eval(getCall(x)$formula)
     aux3 <- eval(getCall(x)$data)
     response <- as.character(formula(aux2)[[2]])

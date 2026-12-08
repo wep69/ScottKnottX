@@ -93,7 +93,7 @@ ID  - Brooks2017
 TI  - glmmTMB balances speed and flexibility among packages for zero-inflated generalized linear mixed modeling
 AU  - Brooks, Mollie E.
 AU  - Kristensen, Kasper
-AU  - Benthem, Koen J.
+AU  - van Benthem, Koen J.
 AU  - Magnusson, Arni
 AU  - Berg, Casper W.
 AU  - Nielsen, Anders
@@ -284,15 +284,15 @@ ER  -
 TY  - JOUR
 ID  - HojsgardHalekohYan2005
 TI  - The R package geepack for generalized estimating equations
-AU  - Højsgaard, Søren
 AU  - Halekoh, Ulrich
+AU  - Højsgaard, Søren
 AU  - Yan, Jun
 T2  - Journal of Statistical Software
 VL  - 15
 IS  - 2
 SP  - 1
 EP  - 11
-PY  - 2005
+PY  - 2006
 DO  - 10.18637/jss.v015.i02
 ER  -
 

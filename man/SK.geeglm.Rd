@@ -46,10 +46,18 @@
 \item{by}{Optional conditioning variables.}
 
 \item{vcov.method}{Covariance estimator passed to `emmeans`; see the
-`geeglm` support in `emmeans`.}
+`geeglm` support in `emmeans`. The jackknife estimators
+`"vbeta.j1s"`/`"vbeta.fij"` are identically zero unless the model was
+fitted with the matching `std.err`: `std.err = "j1s"` for `"vbeta.j1s"`,
+`std.err = "fij"` for `"vbeta.fij"`. (`std.err = "jack"` makes
+`summary()`/`vcov()` use jackknife standard errors but does not populate
+the named slots `emmeans` reads.) With a zero covariance the analysis
+stops with an informative error instead of partitioning.}
 
 \item{engine}{Inference engine; constrained bootstrap is not currently
-enabled for GEE fits.}
+enabled for GEE fits: resampling whole clusters alone does not impose
+the node null that split calibration requires, and no null-centred
+cluster bootstrap is validated in this version.}
 
 \item{B}{Optional fixed Monte Carlo size.}
 
@@ -94,4 +102,21 @@ enabled for GEE fits.}
 \description{
 Uses estimated marginal means with a selected GEE covariance estimator and
 the covariance-aware Scott-KnottX partitioning engine.
+}
+\value{
+An object of class \code{SK.generalized} with the partition, the
+means table, node statistics and estimand metadata; see
+\code{\link{SK_table}} and \code{\link{SK_diagnostics}}.
+}
+\examples{
+\dontrun{
+# Full worked examples are in vignette v05-gee-and-correlated-data.
+library(geepack)
+set.seed(606)
+d <- data.frame(id = factor(rep(1:20, each = 4)),
+  trt = factor(rep(LETTERS[1:4], 20)), y = rbinom(80, 1, 0.5))
+m <- geeglm(y ~ trt, id = id, family = binomial(), data = d)
+sk <- SK(m, which = "trt", B = 99, seed = 1)
+SK_table(sk)
+}
 }

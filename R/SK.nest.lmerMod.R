@@ -44,6 +44,11 @@ SK.nest.lmerMod <- function(x,
   nf3 <- unlist(strsplit(which,
                          split = ':'))[3] # nome do terceiro fator do which
 
+  ## 'fl1'/'fl2' index the levels of 'nf1'/'nf2'; accept level names too
+  ## and validate them (E-02, Fase 6D).
+  fl1 <- .sk_nest_level(fl1, levels(x@frame[[nf1]]), "fl1", nf1)
+  fl2 <- .sk_nest_level(fl2, levels(x@frame[[nf2]]), "fl2", nf2)
+
   if(is.null(fl2)) {
     # Interesse apenas na interacao dupla
 

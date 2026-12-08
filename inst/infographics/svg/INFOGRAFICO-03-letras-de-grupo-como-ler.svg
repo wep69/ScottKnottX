@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 03 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#0072B2" font-weight="bold" text-anchor="end">Fundamentos da particao</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Letras de grupo: como ler</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">A mesma letra, o mesmo grupo — dentro daquela particao</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#0072B2" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cada nivel recebe uma letra. Niveis com a mesma letra pertencem ao mesmo grupo; as letras seguem a</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">ordem (crescente ou decrescente) das medias estimadas.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">As letras sao uma exibicao da particao, nao um teste novo: elas resumem os splits que aconteceram</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">(ou nao) na arvore.</text>
+<rect x="48" y="390" width="1104" height="470" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="424" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">Medias e letras de grupo (esquematico)</text>
+<line x1="175" y1="772" x2="1025" y2="772" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="205" y="632" width="130" height="140" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="270" y="592" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#0072B2" font-weight="bold" text-anchor="middle">a</text>
+<text x="270" y="804" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">A</text>
+<rect x="425" y="617" width="130" height="155" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="490" y="577" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#0072B2" font-weight="bold" text-anchor="middle">a</text>
+<text x="490" y="804" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">B</text>
+<rect x="645" y="552" width="130" height="220" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="710" y="512" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#E69F00" font-weight="bold" text-anchor="middle">b</text>
+<text x="710" y="804" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">C</text>
+<rect x="865" y="522" width="130" height="250" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="930" y="482" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#D55E00" font-weight="bold" text-anchor="middle">c</text>
+<text x="930" y="804" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">D</text>
+<text x="600" y="844" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">mesma letra = mesmo grupo; letras seguem a ordem das medias</text>
+<rect x="48" y="862" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="882" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="910" r="5" fill="#0072B2"/>
+<text x="76" y="916" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">“a b” em dois niveis = grupos diferentes.</text>
+<circle cx="54" cy="945" r="5" fill="#0072B2"/>
+<text x="76" y="951" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Compare letras apenas dentro da mesma particao: cada estrato (by) tem a sua propria.</text>
+<circle cx="54" cy="980" r="5" fill="#0072B2"/>
+<text x="76" y="986" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A ordem das letras acompanha a ordem das medias, nao a ordem alfabetica dos niveis.</text>
+<rect x="48" y="1017" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="1037" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1045" width="70" height="40" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="83" y="1073" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK()</text>
+<rect x="132" y="1045" width="139" height="40" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="202" y="1073" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_table()</text>
+<rect x="285" y="1045" width="128" height="40" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="349" y="1073" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_plot()</text>
+<text x="48" y="1113" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 01, 18.</text>
+<rect x="48" y="1139" width="1104" height="92" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1173" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1173" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Letras de estratos ou de analises diferentes nao sao comparaveis entre si.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v00-generalized-models, v02-interactions-publication-plots</text>
+</svg>

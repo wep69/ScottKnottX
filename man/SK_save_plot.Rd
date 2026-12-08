@@ -11,6 +11,7 @@ SK_save_plot(
   height = 5,
   units = "in",
   dpi = 600,
+  alt.text = TRUE,
   ...
 )
 }
@@ -25,11 +26,52 @@ SK_save_plot(
 
 \item{dpi}{Raster resolution.}
 
+\item{alt.text}{Write the plot alt text to a sidecar `.alt.txt` file
+when the plot carries one.}
+
 \item{...}{Additional arguments passed to ggplot2::ggsave.}
 }
 \value{
 The filename invisibly.
 }
 \description{
-PDF and SVG are written as vector graphics. Raster formats default to 600 dpi.
+PDF and SVG are written as vector graphics (the \code{dpi} argument is
+ignored for them). Raster formats (PNG, TIFF, JPEG) default to 600 dpi;
+the requested resolution is written into the file metadata (PNG
+\code{pHYs} chunk, TIFF resolution tags), so a 7 x 5 in figure at
+600 dpi is stored as 4200 x 3000 px. JPEG files written by the R jpeg
+device carry no dpi metadata (only the pixel dimensions are exact), so
+prefer PNG or TIFF when the journal checks dpi from the file. The
+default PDF device uses the standard PDF base-14 fonts (Helvetica),
+which are not embedded; for fully embedded fonts pass
+\code{device = grDevices::cairo_pdf}. TIFF files can be compressed
+with \code{compression = "lzw"}. Recommended sizes follow the usual
+journal columns: 3.5 in (89 mm, single column) or 7 in (178 mm,
+double column) wide; see the v02-interactions-publication-plots vignette for a checklist.
+
+When the plot was made by \code{SK_plot()} it carries alt text (see
+\code{\link{SK_plot_alt_text}}); with \code{alt.text = TRUE} (the
+default) that text is written to a sidecar file next to the figure with
+the same base name and the suffix \code{.alt.txt} (e.g.
+\code{figure.png} -> \code{figure.alt.txt}), for submission alongside
+the figure or for screen-reader use. Vector formats do not embed alt
+text in the file itself; the sidecar is the accessible copy.
+}
+
+\examples{
+set.seed(607)
+d <- data.frame(trt = factor(rep(LETTERS[1:4], each = 10)),
+  y = c(rnorm(10, 3), rnorm(10, 3.2), rnorm(10, 6), rnorm(10, 9)))
+m <- lm(y ~ trt, data = d)
+sk <- SK(m, which = "trt", B = 99, seed = 1)
+p <- SK_plot(sk)
+
+## Example 1: raster export at 300 dpi, with the alt-text sidecar
+f <- file.path(tempdir(), "sk-figure.png")
+SK_save_plot(p, f, width = 7, height = 5, dpi = 300)
+file.exists(f)
+file.exists(paste0(tools::file_path_sans_ext(f), ".alt.txt"))
+
+## Example 2: vector export (dpi is ignored for PDF)
+SK_save_plot(p, file.path(tempdir(), "sk-figure.pdf"))
 }

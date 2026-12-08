@@ -13,7 +13,7 @@
   freq = FALSE,
   use.unconditional = FALSE,
   what = NULL,
-  engine = c("mvnorm", "chisq"),
+  engine = c("mvnorm", "bootstrap", "chisq"),
   B = NULL,
   mc.control = list(),
   averaging.scale = c("model", "response"),
@@ -54,7 +54,10 @@ used by `emmeans`/`mgcv`. `use.unconditional` corresponds to the
 \item{what}{Optional distributional component for supported `mgcv` families
 such as `gaulss`, `gevlss`, or `ziplss`.}
 
-\item{engine}{Inference engine.}
+\item{engine}{Inference engine. Constrained bootstrap is available: the EMM
+restrictions map to the full coefficient vector (including smooth
+coefficients) and the smoothing parameters are re-estimated on every
+bootstrap refit.}
 
 \item{B}{Optional fixed Monte Carlo size.}
 
@@ -99,5 +102,25 @@ such as `gaulss`, `gevlss`, or `ziplss`.}
 \description{
 Partitions only factor levels represented in a fitted `mgcv::gam`; smooth
 functions are treated as adjustment terms. Clustering entire smooth curves is
-deliberately outside this method's scope.
+deliberately outside this method's scope. Constrained bootstrap is available:
+the EMM restrictions map to the full coefficient vector (including smooth
+coefficients) and the smoothing parameters are re-estimated on every
+bootstrap refit.
+}
+\value{
+An object of class \code{SK.generalized} with the partition, the
+means table, node statistics and estimand metadata; see
+\code{\link{SK_table}} and \code{\link{SK_diagnostics}}.
+}
+\examples{
+\dontrun{
+# Full worked examples are in vignette v06-gam-and-nonlinear-adjustment.
+library(mgcv)
+set.seed(605)
+d <- data.frame(trt = factor(rep(LETTERS[1:3], each = 30)),
+  x = runif(90), y = rnorm(90))
+m <- gam(y ~ trt + s(x), data = d)
+sk <- SK(m, which = "trt", B = 99, seed = 1)
+SK_table(sk)
+}
 }

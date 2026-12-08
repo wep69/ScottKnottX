@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#F0E442" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#F0E442" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 23 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#7A6E00" font-weight="bold" text-anchor="end">Validacao e simulacao</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Potencia nao e o problema: recuperacao exata e</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Nesses alvos, o metodo nao inventa grupos — nao os detecta</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#F0E442" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#7A6E00" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#7A6E00" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Sob alternativa estruturada, a recuperacao exata da particao verdadeira e baixa em alguns alvos:</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">precisao beta (0,38), CLMM com 12 clusters (0,06), ordinal n40 (0,18), GEE binomial com 40</text>
+<text x="48" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">clusters (0,24).</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Mas o poder (qualquer split verdadeiro) nesses cenarios e de 0,98–1,00 e os falsos splits sao</text>
+<text x="48" y="366" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">baixos: o procedimento subsegmenta, nao inventa grupos.</text>
+<rect x="48" y="419" width="1104" height="500" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="453" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">Recuperacao exata da particao verdadeira (alternativa estruturada)</text>
+<text x="74" y="563" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">CLMM, 12 clusters</text>
+<rect x="378" y="543" width="40" height="26" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="430" y="563" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">0.06</text>
+<text x="74" y="622" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Ordinal, n40</text>
+<rect x="378" y="602" width="120" height="26" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="510" y="622" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">0.18</text>
+<text x="74" y="680" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">GEE binomial, 40 cl.</text>
+<rect x="378" y="660" width="159" height="26" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="549" y="680" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">0.24</text>
+<text x="74" y="738" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Beta precisao, n50</text>
+<rect x="378" y="718" width="252" height="26" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="642" y="738" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">0.38</text>
+<text x="74" y="796" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Beta media</text>
+<rect x="996" y="776" width="33" height="26" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="984" y="796" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="end">0.93–0.98</text>
+<text x="74" y="855" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">GAM</text>
+<rect x="1009" y="835" width="7" height="26" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="997" y="855" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="end">0.95–0.96</text>
+<text x="600" y="901" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="middle" font-style="italic">Poder (qualquer split verdadeiro) nesses cenarios: 0,98–1,00.</text>
+<rect x="48" y="921" width="10" height="24" rx="0" fill="#7A6E00" stroke="none" stroke-width="1"/>
+<text x="68" y="941" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#7A6E00" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="969" r="5" fill="#F0E442"/>
+<text x="76" y="975" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">E limitacao de potencia, nao de calibracao: nao documente como falha de controle de erro.</text>
+<circle cx="54" cy="1004" r="5" fill="#F0E442"/>
+<text x="76" y="1010" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Com amostras maiores, a recuperacao sobe (beta media: 0,93–0,98; GAM: 0,95–0,96).</text>
+<circle cx="54" cy="1039" r="5" fill="#F0E442"/>
+<text x="76" y="1045" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Falso split parcial na precisao beta: 0,38 — o alvo precisao separa niveis verdadeiramente</text>
+<text x="76" y="1074" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">iguais.</text>
+<rect x="48" y="1105" width="10" height="24" rx="0" fill="#7A6E00" stroke="none" stroke-width="1"/>
+<text x="68" y="1125" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#7A6E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1133" width="70" height="40" rx="8" fill="#EAF3FA" stroke="#F0E442" stroke-width="1.5"/>
+<text x="83" y="1161" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK()</text>
+<rect x="132" y="1133" width="208" height="40" rx="8" fill="#EAF3FA" stroke="#F0E442" stroke-width="1.5"/>
+<text x="236" y="1161" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_diagnostics()</text>
+<text x="48" y="1201" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 22.</text>
+<rect x="48" y="1227" width="1104" height="92" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1261" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1261" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nao confunda “nao recuperou a particao exata” com “particao errada”: subsegmentacao</text>
+<text x="218" y="1287" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">e conservadorismo parcial, nao falso positivo.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#000000" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Numeros de resultados registrados; ver fonte abaixo.</text>
+<text x="48" y="1636" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">Fonte: Fase C de desenvolvimento (FASE3-relatorio.md §6; working/phaseC-dev-100/phaseC_summary.csv): NREP=100, B=499, motor</text>
+<text x="48" y="1658" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">mvnorm. Rodada confirmatoria NREP=1000 nao executada.</text>
+<text x="48" y="1686" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v08-validation-simulation</text>
+</svg>

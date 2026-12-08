@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 18 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="end">Graficos de publicacao</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Letras, bandas e colchetes</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Tres jeitos de mostrar os mesmos grupos</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#000000" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">group.display controla como os grupos aparecem no grafico: “letters” (letras sobre os pontos),</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">“bands” (faixas coloridas por grupo) e “brackets” (colchetes ligando niveis do mesmo grupo);</text>
+<text x="48" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">“none” nao mostra.</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Os colchetes funcionam por traco/painel em interacoes e facetas (antes caiam para letras com</text>
+<text x="48" y="366" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">aviso).</text>
+<rect x="48" y="419" width="1104" height="500" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="453" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">group.display: tres jeitos de mostrar os grupos</text>
+<rect x="74" y="491" width="335" height="380" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="241" y="527" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">“letters”</text>
+<rect x="102" y="641" width="70" height="110" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="137" y="625" font-family="DejaVu Sans, sans-serif" font-size="28" fill="#0072B2" font-weight="bold" text-anchor="middle">a</text>
+<text x="137" y="781" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">A</text>
+<rect x="206" y="621" width="70" height="130" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="241" y="605" font-family="DejaVu Sans, sans-serif" font-size="28" fill="#0072B2" font-weight="bold" text-anchor="middle">a</text>
+<text x="241" y="781" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">B</text>
+<rect x="310" y="561" width="70" height="190" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="345" y="545" font-family="DejaVu Sans, sans-serif" font-size="28" fill="#E69F00" font-weight="bold" text-anchor="middle">b</text>
+<text x="345" y="781" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">C</text>
+<rect x="433" y="491" width="335" height="380" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="600" y="527" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">“bands”</text>
+<rect x="447" y="541" width="202" height="210" rx="4" fill="#DCEAF5" stroke="none" stroke-width="1"/>
+<rect x="655" y="541" width="98" height="210" rx="4" fill="#FCE8D5" stroke="none" stroke-width="1"/>
+<rect x="461" y="641" width="70" height="110" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="496" y="781" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">A</text>
+<rect x="565" y="621" width="70" height="130" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="600" y="781" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">B</text>
+<rect x="669" y="561" width="70" height="190" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="704" y="781" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">C</text>
+<rect x="791" y="491" width="335" height="380" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="959" y="527" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">“brackets”</text>
+<rect x="820" y="641" width="70" height="110" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="855" y="781" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">A</text>
+<rect x="924" y="621" width="70" height="130" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="959" y="781" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">B</text>
+<rect x="1028" y="561" width="70" height="190" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="1063" y="781" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">C</text>
+<line x1="820" y1="813" x2="994" y2="813" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="820" y1="813" x2="820" y2="801" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="994" y1="813" x2="994" y2="801" stroke="#1A1A1A" stroke-width="2"/>
+<text x="907" y="839" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#0072B2" font-weight="bold" text-anchor="middle">a</text>
+<text x="600" y="891" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">group.display = letters / bands / brackets / none</text>
+<rect x="48" y="921" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="941" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="969" r="5" fill="#000000"/>
+<text x="76" y="975" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Letras: compacto e padrao; bandas: grupos visiveis a distancia; colchetes: explicito sobre quem</text>
+<text x="76" y="1004" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">esta junto.</text>
+<circle cx="54" cy="1033" r="5" fill="#000000"/>
+<text x="76" y="1039" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A paleta das bandas e a Okabe-Ito: o grupo mantem a cor entre paineis e exibicoes.</text>
+<circle cx="54" cy="1068" r="5" fill="#000000"/>
+<text x="76" y="1074" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Escolha a exibicao pelo meio: banda em slide, letra em tabela impressa.</text>
+<rect x="48" y="1105" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="1125" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1133" width="346" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="221" y="1161" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_plot(group.display = ...)</text>
+<rect x="408" y="1133" width="185" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="500" y="1161" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_save_plot()</text>
+<text x="48" y="1201" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 19, 03.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v02-interactions-publication-plots</text>
+</svg>

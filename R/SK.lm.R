@@ -1,4 +1,6 @@
-SK.lm_legacy <- function(x,
+# Historical MSE-based engine for `lm` objects. Internal helper, not an S3
+# method: called directly by the dispatch layer; see SK.formula.R.
+.sk_legacy_lm <- function(x,
                   which     = NULL,
                   fl1       = NULL,
                   fl2       = NULL,
@@ -243,6 +245,14 @@ SK.lm_legacy <- function(x,
               clus = out_groups[[3]])
 
   res$call <- cl
+
+  ## boxplot.SK() needs the raw data, and the stored call only holds the
+  ## symbols 'x'/'which' (SK.lm calls this helper with symbols), so the
+  ## model frame and the grouping/response names are kept in the object
+  ## itself (E-01, Fase 6D). See boxplot.SK() for the matching reader.
+  res$model <- x$model
+  res$which <- which
+  res$response <- my
 
   class(res) <- c('SK.lm',
                   'SK',

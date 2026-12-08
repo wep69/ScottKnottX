@@ -1,0 +1,133 @@
+---
+title: "GAMs: Scott-Knott Partitions Adjusted for Nonlinear Covariate Effects"
+author: "ScottKnottX development team"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{GAM and Nonlinear Adjustment}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(ScottKnottX)
+has_gam <- requireNamespace("mgcv", quietly = TRUE)
+```
+
+## Scope of the GAM extension
+
+Generalized additive models estimate nonlinear covariate effects with smooth functions while retaining a regression-model framework [@Wood2017; @Wood2020]. `mgcv` is the principal R implementation used by ScottKnottX for this extension [@mgcvCRAN2025].
+
+The present `SK.gam()` method has a deliberately narrow inferential scope: **it partitions factor levels while smooth terms act as adjustment terms**. It does not cluster complete smooth curves. A curve-level Scott-Knott procedure would require a functional distance or simultaneous functional hypothesis and therefore constitutes a separate methodological development.
+
+## Agronomic example
+
+Suppose biomass depends nonlinearly on temperature, while the scientific objective remains the comparison of four treatments.
+
+```{r gam-fit, eval=has_gam}
+set.seed(4401)
+d <- expand.grid(trt = factor(LETTERS[1:4]), rep = 1:55)
+d$temp <- runif(nrow(d), 15, 35)
+d$biomass <- c(4, 4.25, 5.8, 7.2)[d$trt] +
+  1.2 * sin((d$temp - 15) / 20 * pi) + rnorm(nrow(d), 0, .6)
+
+m_gam <- mgcv::gam(
+  biomass ~ trt + s(temp, k = 8),
+  data = d,
+  method = "REML"
+)
+```
+
+ScottKnottX obtains treatment EMMs after adjustment for the smooth component:
+
+```{r gam-sk, eval=has_gam}
+sk_gam <- SK(
+  m_gam,
+  which = "trt",
+  engine = "mvnorm",
+  preflight = "warn"
+)
+SK_table(sk_gam)
+```
+
+The `emmeans` support for `mgcv::gam` can use Bayesian covariance by default and accepts `freq` and `unconditional` controls that correspond to covariance choices in `mgcv` [@emmeans2026]. ScottKnottX exposes these as:
+
+```{r gam-unc, eval=has_gam}
+sk_unc <- SK(
+  m_gam,
+  which = "trt",
+  freq = FALSE,
+  use.unconditional = TRUE
+)
+```
+
+## Publication-ready graph
+
+```{r gam-plot, eval=has_gam}
+SK_plot(sk_gam, group.display = "letters", show.data = "yes")
+```
+
+The plotted values are factor EMMs from the fitted GAM, not evaluations of the smooth curve itself.
+
+## Factor interactions with smooth adjustment
+
+```{r gam-interactions, eval=FALSE}
+m2 <- mgcv::gam(
+  yield ~ treatment * environment + s(day, k = 10),
+  data = dat,
+  method = "REML"
+)
+
+SK_interaction(
+  m2,
+  ~ treatment * environment,
+  simple = "treatment",
+  family.scope = "global",
+  multiplicity = "sidak"
+)
+```
+
+## What is intentionally rejected
+
+```{r gam-reject, eval=FALSE}
+SK(m_gam, which = "temp")
+```
+
+The call fails because `temp` is continuous. Likewise, a smooth term such as `s(temp)` is not a factor whose levels can be recursively partitioned. This safeguard prevents an attractive but undefined interpretation of letters attached to whole smooth functions.
+
+## Model diagnostics before grouping
+
+`SK_preflight()` checks GAM convergence, smoothing parameters, coefficient rank, and non-finite coefficients. These checks do not replace `mgcv` diagnostics such as residual assessment and basis-dimension checking. Group letters are post-model summaries and are meaningful only when the GAM specification is scientifically adequate.
+
+## Interpreting GAM partitions
+
+The letters describe factor levels after adjustment for the smooth
+term — they say nothing about the shape of the smooth itself. A
+treatment can be in the top group at every temperature in the
+reference grid and still have its advantage vary with temperature;
+that variation is a property of the smooth and the interaction, not of
+the partition. The Phase C development run found nominal FWER (0.03)
+and exact recovery of 0.95–0.96 for GAM factor EMMs at n = 35–80 —
+within the narrow scope of this adapter (see
+`v13-validation-simulation`).
+
+## Common mistakes
+
+* **Trying to group smooth curves.** `SK()` on a smooth term or a
+  continuous covariate fails by design; grouping curves needs a
+  functional distance, which is a different method.
+* **Plotting the smooth and calling it the grouping.** The figure
+  shows factor EMMs, not evaluations of `s(temp)`.
+* **Skipping basis-dimension checks.** `SK_preflight()` checks
+  convergence, rank and non-finite coefficients; it does not replace
+  `mgcv` diagnostics such as `gam.check()`.
+
+## Reporting checklist
+
+Smooth terms and their basis dimensions; `freq`/`unconditional`
+covariance choices; the reference value or averaging used for the
+smooth when computing factor EMMs; `mgcv` diagnostics run. Bootstrap
+limits for `gam` are in `v11-bootstrap-uncertainty`.
+
+## References

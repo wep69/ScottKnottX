@@ -74,24 +74,21 @@
     if (length(vars) > 1L) specs.arg <- vars
   }
   # GAMLSS models store data references (e.g. `data = d`) that emmeans'
-  # recover_data.gamlss evaluates via the original call.  When the data
-  # symbol is not resolvable (e.g. model created inside a function or
-  # testthat block), emmeans fails with "object 'd' not found".
-  # We inject the model frame into the formula and terms environments as
-  # the primary recovery path, with a global-env fallback.
-  if (inherits(model, "gamlss")) {
-    mf <- tryCatch(stats::model.frame(model), error = function(e) NULL)
-    data_name <- tryCatch(as.character(model$call$data), error = function(e) NULL)
-    if (!is.null(mf) && length(data_name) && nzchar(data_name)) {
-      f_env <- tryCatch(environment(stats::formula(model)), error = function(e) NULL)
-      t_env <- tryCatch(environment(stats::terms(model)), error = function(e) NULL)
-      if (!is.null(f_env)) assign(data_name, mf, envir = f_env)
-      if (!is.null(t_env) && !identical(t_env, f_env)) assign(data_name, mf, envir = t_env)
-      # Global env fallback for do.call contexts where formula env is not visible
-      assign(data_name, mf, envir = globalenv())
-    }
-  }
+  # recover_data() and gamlss' own vcov() resolve by name. vcov.gamlss()
+  # -> gen.likelihood() unconditionally calls get(<data symbol>) on the
+  # search path (the retrieved data are not otherwise used there), which
+  # fails for models fitted inside a function or a testthat block, where
+  # the symbol is not resolvable. The lookup is avoided by working on a
+  # local copy of the model whose call no longer names the data symbol
+  # (copy-on-modify: the user's model object is untouched), while the
+  # model frame is supplied explicitly as `data` to emmeans, whose
+  # ref_grid() forwards it to recover_data(). Nothing is assigned into
+  # any environment and nothing is attached to the search path.
+  gamlss.mf <- if (inherits(model, "gamlss"))
+    tryCatch(stats::model.frame(model), error = function(e) NULL) else NULL
+  if (!is.null(gamlss.mf)) model$call$data <- NULL
   args <- c(list(object = model, specs = specs.arg), emm.args)
+  if (!is.null(gamlss.mf) && is.null(args$data)) args$data <- gamlss.mf
   if (!is.null(by)) args$by <- by
   if (!is.null(component)) args$component <- component
   if (!is.null(what)) args$what <- what
@@ -186,16 +183,73 @@
     V <- as.matrix(stats::vcov(model))
     return(list(beta = as.numeric(b), names = names(b), V = V))
   }
-  stop("Constraint-based parametric bootstrap is currently supported for lm/glm/negbin/lmerMod/glmerMod models.")
+  # betareg: only the mean submodel enters the link-scale EMM linfct; the
+  # precision coefficients are nuisance parameters (see
+  # R/bootstrap-extensions.R). gam needs no branch: it inherits "glm".
+  if (inherits(model, "betareg")) return(.sk_betareg_mean_beta_vcov(model))
+  stop("Constraint-based parametric bootstrap is currently supported only for ",
+       "lm/glm/negbin/lmerMod/glmerMod/gam models and for betareg with ",
+       "target='link', not for class '",
+       paste(class(model), collapse = "/"),
+       "'. Use engine='mvnorm' (covariance-aware calibration) or ",
+       "engine='chisq' for diagnostics only.", call. = FALSE)
+}
+
+# Guard against degenerate EMM covariance matrices ---------------------------------
+# A (numerically) zero covariance matrix means no standard error is available:
+# split statistics would be infinite/undefined and the partition would be
+# noise. This happens in practice when the selected covariance estimator was
+# never computed by the model fit -- e.g. a 'geeglm' fit queried with
+# vcov.method = "vbeta.j1s"/"vbeta.fij", where m$geese$vbeta.j1s is
+# identically zero unless the model was fitted with std.err = "j1s" (for
+# vbeta.j1s) or "fij" (for vbeta.fij). Note std.err = "jack" does NOT
+# populate those matrices: it makes summary()/vcov() use jackknife standard
+# errors, but emmeans reads the named vbeta.j1s/vbeta.fij slots, which stay
+# zero. Fail loudly instead of partitioning.
+.sk_check_emm_vcov <- function(V, model = NULL, stratum = NULL, hint = NULL) {
+  where <- if (is.null(stratum) || identical(stratum, ".__all__")) "" else
+    paste0(" (stratum '", stratum, "')")
+  if (is.null(V) || !all(is.finite(V)))
+    stop("The EMM covariance matrix", where,
+         " contains non-finite values and could not be recovered. Check the ",
+         "covariance estimator selected for this model and the model fit. ",
+         "No partition was produced.", call. = FALSE)
+  if (max(abs(V)) == 0 || all(diag(V) <= 0)) {
+    cause <- if (!is.null(hint)) {
+      hint
+    } else if (inherits(model, "geeglm")) {
+      paste0("For a 'geeglm' fit this usually means the requested covariance ",
+             "estimator was never computed: the jackknife estimators ",
+             "'vbeta.j1s'/'vbeta.fij' are identically zero unless the model ",
+             "was fitted with std.err = \"j1s\" (for 'vbeta.j1s') or ",
+             "\"fij\" (for 'vbeta.fij'). Use a computed estimator ",
+             "such as vcov.method = \"robust\" (or refit with the matching ",
+             "std.err) instead.")
+    } else {
+      paste0("Check the covariance estimator selected for this model ",
+             "(for example the 'vcov.method' passed to emmeans) and ",
+             "whether that estimator was actually computed by the fit.")
+    }
+    stop("The EMM covariance matrix", where,
+         " is (numerically) zero, so no standard error is available and no ",
+         "split statistic can be computed. ", cause, " No partition was produced.",
+         call. = FALSE)
+  }
+  invisible(V)
 }
 
 .sk_constrained_beta <- function(model, node.emm) {
   bv <- .sk_fixed_beta_vcov(model)
   L <- tryCatch(methods::slot(node.emm, "linfct"), error = function(e) NULL)
   if (is.null(L) || nrow(L) < 2L)
-    stop("The EMM linear-function matrix required for constrained bootstrap is unavailable.")
+    stop("The EMM linear-function matrix required for constrained bootstrap is unavailable. ",
+         "The constrained bootstrap needs that matrix to express the node null ",
+         "hypothesis as linear restrictions on fixed-effect coefficients; ",
+         "use engine='mvnorm' instead.", call. = FALSE)
   if (ncol(L) != length(bv$beta))
-    stop("The EMM linear-function matrix does not align with the model fixed-effect coefficients; constrained bootstrap is unavailable for this model/grid.")
+    stop("The EMM linear-function matrix does not align with the model fixed-effect coefficients; ",
+         "constrained bootstrap is unavailable for this model/grid. ",
+         "Use engine='mvnorm' instead.", call. = FALSE)
   A <- L[-1L, , drop = FALSE] - matrix(L[1L, ], nrow = nrow(L) - 1L,
                                        ncol = ncol(L), byrow = TRUE)
   AVA <- A %*% bv$V %*% t(A)
@@ -210,6 +264,11 @@
     if (inherits(model, "lmerMod")) np$sigma <- stats::sigma(model)
     return(as.data.frame(stats::simulate(model, nsim = nsim, newparams = np)))
   }
+  # betareg: simulate.betareg() reads the mean from fitted.values, so the
+  # generic coefficient-only path would silently simulate from the fitted
+  # (unrestricted) model; see R/bootstrap-extensions.R.
+  if (inherits(model, "betareg"))
+    return(.sk_betareg_simulate_constrained(model, beta0, nsim))
   m0 <- model
   names(beta0) <- names(stats::coef(model))
   m0$coefficients <- beta0
@@ -231,18 +290,23 @@
                                      component, what, at, weights, emm.args,
                                      split.criterion, B) {
   if (inherits(model, c("glmmTMB", "gamlss")))
-    stop("Constraint-based bootstrap is not enabled for glmmTMB or GAMLSS in this version; use engine='mvnorm'.")
+    stop("Constraint-based bootstrap is not enabled for class '",
+         paste(class(model), collapse = "/"),
+         "' in this version; use engine='mvnorm'.", call. = FALSE)
   if (averaging.scale != "model" || inference.scale != "model")
-    stop("Constraint-based bootstrap currently requires averaging.scale='model' and inference.scale='model' so that linear EMM constraints map exactly to fixed-effect coefficients.")
+    stop("Constraint-based bootstrap currently requires averaging.scale='model' and inference.scale='model' so that linear EMM constraints map exactly to fixed-effect coefficients. ",
+         "Use engine='mvnorm' (or engine='chisq' for diagnostics only) for response-scale analyses.", call. = FALSE)
   beta0 <- .sk_constrained_beta(model, node.emm)
   sim <- .sk_simulate_constrained(model, beta0, B)
   form <- tryCatch(stats::formula(model), error = function(e) NULL)
   if (is.null(form) || !is.symbol(form[[2L]]))
-    stop("Constraint-based bootstrap currently requires a simple univariate response in the model formula.")
+    stop("Constraint-based bootstrap currently requires a simple univariate response in the model formula. ",
+         "Use engine='mvnorm' instead.", call. = FALSE)
   response <- as.character(form[[2L]])
   dat <- tryCatch(stats::model.frame(model), error = function(e) NULL)
   if (is.null(dat) || !response %in% names(dat))
-    stop("Could not reconstruct the model frame for constrained bootstrap.")
+    stop("Could not reconstruct the model frame for constrained bootstrap. ",
+         "Use engine='mvnorm' instead.", call. = FALSE)
 
   vals <- rep(NA_real_, ncol(sim))
   for (b in seq_len(ncol(sim))) {
@@ -305,6 +369,11 @@
   criterion <- match.arg(criterion); effect.scale <- match.arg(effect.scale)
   alpha.method <- match.arg(alpha.method); family.scope <- match.arg(family.scope)
   multiplicity <- match.arg(multiplicity)
+  # Defense in depth: never calibrate splits from a degenerate covariance,
+  # whichever caller supplied V (see .sk_check_emm_vcov() and the guard in
+  # .sk_build_result(), which also covers the linfct- and delta-method
+  # recovery paths that feed V here).
+  .sk_check_emm_vcov(V, model = model)
   if (engine == "chisq")
     warning("engine='chisq' does not calibrate data-driven split selection; use 'mvnorm' or constrained 'bootstrap' for confirmatory work.", call. = FALSE)
   mc <- if (engine %in% c("mvnorm", "bootstrap")) .sk_mc_control(engine, B, mc.control) else NULL
@@ -449,9 +518,20 @@
         V <- tryCatch(.sk_delta_vcov_from_model(model, esub, theta, which, by, component, what, emm.args),
                       error = function(e) NULL)
       }
-      if (is.null(V) || !all(is.finite(V)))
-        stop("The EMM covariance matrix contains non-finite values and could not be recovered.")
     }
+    # Whatever the source of V (direct emmeans vcov, linfct recovery, or the
+    # numerical delta method above), refuse a non-finite or (numerically)
+    # zero covariance instead of partitioning with undefined split
+    # statistics. The hint names the estimator when it is known.
+    .sk_check_emm_vcov(V, model = model, stratum = names(split.rows)[s],
+                       hint = if (!is.null(emm.args$vcov.method))
+                         paste0("The covariance estimator requested here was vcov.method = '",
+                                emm.args$vcov.method, "'. For a 'geeglm' fit the jackknife ",
+                                "estimators 'vbeta.j1s'/'vbeta.fij' are identically zero unless ",
+                                "the model was fitted with std.err = \"j1s\" (for 'vbeta.j1s') or ",
+                                "\"fij\" (for 'vbeta.fij'); use a computed ",
+                                "estimator such as vcov.method = \"robust\" (or refit with the matching ",
+                                "std.err) instead.") else NULL)
     labels <- .sk_make_labels(asum, which.vars)
     bootstrap.labels <- .sk_make_labels(asum, unique(c(which.vars, by.vars)))
     ord <- order(theta, decreasing = TRUE, na.last = NA)
@@ -594,6 +674,24 @@
     stop("inference.scale='model' is unavailable after response-scale regridding before averaging; use inference.scale='response'.")
   if (averaging.scale == "response" && display.scale == "model")
     stop("display.scale='model' is unavailable after response-scale regridding before averaging.")
+  # Fail fast for constrained bootstrap requests that cannot work, instead of
+  # failing lazily at the first tested node (or silently doing nothing when
+  # criterion = "effect_size" never calibrates). GAMLSS is left to its own
+  # branch below, which carries the more specific functional message.
+  if (engine == "bootstrap") {
+    if (averaging.scale != "model" || inference.scale != "model")
+      stop("engine='bootstrap' requires averaging.scale='model' and inference.scale='model' ",
+           "so that linear EMM constraints map exactly to fixed-effect coefficients. ",
+           "Use engine='mvnorm' (or engine='chisq' for diagnostics only) for ",
+           "response-scale analyses.", call. = FALSE)
+    if (!inherits(model, c("lm", "glm", "negbin", "lmerMod", "glmerMod", "gamlss", "betareg")))
+      stop("engine='bootstrap' is not supported for class '",
+           paste(class(model), collapse = "/"),
+           "'. Constrained bootstrap is currently supported only for ",
+           "lm/glm/negbin/lmerMod/glmerMod/gam models and for betareg with ",
+           "target='link'. Use engine='mvnorm' ",
+           "(or engine='chisq' for diagnostics only).", call. = FALSE)
+  }
   if (!is.null(component) && component %in% c("response", "cmean")) {
     averaging.scale <- "response"; inference.scale <- "response"; display.scale <- "response"
   }

@@ -135,7 +135,14 @@ SK.glmmTMB <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
                        seed = NULL, ...) {
   component <- match.arg(component)
   if (length(engine) == 1L && identical(engine, "bootstrap"))
-    stop("Constraint-based bootstrap for glmmTMB is intentionally disabled until a stable component-aware coefficient/parameter map is available. Use engine='mvnorm'.", call. = FALSE)
+    stop("Constraint-based bootstrap is not available for glmmTMB component '",
+         component, "': the emmeans linear-function matrix has no stable map to the ",
+         "model coefficients (the cond, zi and disp linfcts share bare coefficient ",
+         "names, so a linfct cannot be attributed to one component, and the ",
+         "response/cmean linfcts are identity regrids of a nonlinear function of ",
+         "the cond and zi coefficients), and glmmTMB::simulate() always simulates ",
+         "from the fitted parameters (it has no way to take restricted values). ",
+         "Use engine='mvnorm'.", call. = FALSE)
   engine <- match.arg(engine)
   dots <- list(...); if (length(dots)) emm.args <- utils::modifyList(emm.args, dots)
   .sk_call_generalized(x, which, by, sig.level, round, engine, B,
@@ -166,6 +173,11 @@ SK.gamlss <- function(x, which = NULL, sig.level = .05, round = 2, by = NULL,
                       preflight = c("warn", "stop", "none"), preflight.args = list(),
                       seed = NULL, ...) {
   what <- match.arg(what); target <- match.arg(target)
+  if (length(engine) == 1L && identical(engine, "bootstrap"))
+    stop("Constraint-based bootstrap is not available for GAMLSS: derived functionals ",
+         "use the block-diagonal covariance approximation with the mvnorm/chisq engines, ",
+         "and no constrained simulation is available for GAMLSS parameter grids. ",
+         "Use engine='mvnorm'.", call. = FALSE)
   dots <- list(...); if (length(dots)) emm.args <- utils::modifyList(emm.args, dots)
   .sk_call_generalized(x, which, by, sig.level, round, match.arg(engine), B,
     mc.control, match.arg(averaging.scale), match.arg(inference.scale), analysis.scale,
@@ -208,7 +220,7 @@ SK.lm <- function(x, which = NULL, fl1 = NULL, fl2 = NULL, error = NULL,
   engine <- match.arg(engine)
   if (engine == "legacy") {
     if (!is.null(by)) stop("'by' is available with generalized engines, not engine='legacy'.")
-    return(SK.lm_legacy(x = x, which = which, fl1 = fl1, fl2 = fl2, error = error,
+    return(.sk_legacy_lm(x = x, which = which, fl1 = fl1, fl2 = fl2, error = error,
                         sig.level = sig.level, round = round, ...))
   }
   if (!is.null(fl1) || !is.null(fl2) || !is.null(error))
@@ -242,7 +254,7 @@ SK.lmerMod <- function(x, which = NULL, fl1 = NULL, fl2 = NULL, error = NULL,
   engine <- match.arg(engine)
   if (engine == "legacy") {
     if (!is.null(by)) stop("'by' is available with generalized engines, not engine='legacy'.")
-    return(SK.lmerMod_legacy(x = x, which = which, fl1 = fl1, fl2 = fl2,
+    return(.sk_legacy_lmerMod(x = x, which = which, fl1 = fl1, fl2 = fl2,
                              error = error, sig.level = sig.level, round = round, ...))
   }
   if (!is.null(fl1) || !is.null(fl2) || !is.null(error))
@@ -263,7 +275,7 @@ SK.formula <- function(formula, data = NULL, which = NULL, fl1 = NULL, fl2 = NUL
                        model.args = list(), ...) {
   engine <- match.arg(engine)
   if (is.null(family) && engine == "legacy")
-    return(SK.formula_legacy(formula = formula, data = data, which = which,
+    return(.sk_legacy_formula(formula = formula, data = data, which = which,
       fl1 = fl1, fl2 = fl2, error = error, sig.level = sig.level, round = round, ...))
   if (grepl("Error\\s*\\(", paste(deparse(formula), collapse = "")))
     stop("Formula models containing Error() are supported only by engine='legacy'.")
@@ -287,6 +299,8 @@ print.SK.generalized <- function(x, digits = 4L, ...) {
   if (!is.null(x$component)) cat("glmmTMB component:", x$component, "\n")
   if (!is.null(x$what)) cat("GAMLSS parameter:", x$what, "\n")
   if (!is.null(x$target) && x$target != "parameter") cat("GAMLSS target:", x$target, "\n")
+  if (!is.null(x$estimand$covariance.approximation))
+    cat("Covariance approximation:", x$estimand$covariance.approximation, "\n")
   if (!is.null(x$preflight)) cat("Pre-flight:", toupper(x$preflight$status), "\n")
   cat("Nominal alpha:", x$out$Sig.level, " | effective alpha:", x$out$Effective.alpha, "\n\n")
   print(x$table, digits = digits, ...)

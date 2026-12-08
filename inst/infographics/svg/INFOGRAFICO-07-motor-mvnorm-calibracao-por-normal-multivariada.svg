@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 07 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="end">Motores: mvnorm / bootstrap / chisq</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Motor mvnorm: calibracao por normal multivariada</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">O motor padrao — e a referencia dos demais</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#009E73" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O motor padrao simula a estatistica de split sob o nulo a partir da normal multivariada com a</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">covariancia V das EMMs.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">E rapido e e a referencia contra a qual os outros motores sao comparados (ver SK_sensitivity()).</text>
+<rect x="48" y="361" width="1104" height="400" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="395" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">Motor mvnorm (esquematico)</text>
+<rect x="74" y="483" width="232" height="110" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="190" y="529" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="middle">V das EMMs</text>
+<text x="190" y="561" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">covariancia</text>
+<line x1="310" y1="538" x2="346" y2="538" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="346" y1="538" x2="336" y2="544" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="346" y1="538" x2="336" y2="532" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="346" y="483" width="232" height="110" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="462" y="529" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="middle">Normal multiv.</text>
+<text x="462" y="561" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">N(0, V) sob o nulo</text>
+<line x1="582" y1="538" x2="618" y2="538" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="618" y1="538" x2="608" y2="544" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="618" y1="538" x2="608" y2="532" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="618" y="483" width="232" height="110" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="734" y="529" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="middle">Simulacao</text>
+<text x="734" y="561" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">estatisticas de split</text>
+<line x1="854" y1="538" x2="890" y2="538" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="890" y1="538" x2="880" y2="544" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="890" y1="538" x2="880" y2="532" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="890" y="483" width="232" height="110" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="1006" y="529" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="middle">Valor critico</text>
+<text x="1006" y="561" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">quantil da nula</text>
+<text x="600" y="663" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="middle">Motor padrao: rapido e referencia para comparar os demais motores.</text>
+<text x="600" y="705" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle" font-style="italic">A calibracao depende de V inteira — ver infografico 05.</text>
+<rect x="48" y="763" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="783" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="811" r="5" fill="#009E73"/>
+<text x="76" y="817" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Use mvnorm quando V for confiavel: e o comportamento padrao de SK().</text>
+<circle cx="54" cy="846" r="5" fill="#009E73"/>
+<text x="76" y="852" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A calibracao herda as limitacoes de V — com poucos clusters (GEE), V e ruidosa (ver infografico</text>
+<text x="76" y="881" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">12).</text>
+<circle cx="54" cy="910" r="5" fill="#009E73"/>
+<text x="76" y="916" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Compare com o bootstrap quando desconfiar da aproximacao MVN.</text>
+<rect x="48" y="947" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="967" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="975" width="266" height="40" rx="8" fill="#EAF3FA" stroke="#009E73" stroke-width="1.5"/>
+<text x="181" y="1003" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK(engine = &quot;mvnorm&quot;)</text>
+<rect x="328" y="975" width="208" height="40" rx="8" fill="#EAF3FA" stroke="#009E73" stroke-width="1.5"/>
+<text x="432" y="1003" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_sensitivity()</text>
+<text x="48" y="1043" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 05, 08, 12.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v00-generalized-models, v08-validation-simulation</text>
+</svg>

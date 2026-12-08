@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 09 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="end">Motores: mvnorm / bootstrap / chisq</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Motor chisq e o criterio effect_size</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Quando a calibracao e aproximada — ou dispensada</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#009E73" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O motor “chisq” usa aproximacao qui-quadrado da estatistica de split. O criterio “effect_size”</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">dispensa a calibracao por p-valor e divide pelo tamanho de efeito pratico (min.effect).</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Com criterion = “effect_size” o motor nunca calibra: a decisao e so pelo efeito observado.</text>
+<rect x="48" y="361" width="1104" height="370" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="395" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">Tres motores, tres calibracoes (esquematico)</text>
+<rect x="74" y="433" width="335" height="210" rx="8" fill="#FFFFFF" stroke="#0072B2" stroke-width="2"/>
+<rect x="74" y="433" width="335" height="52" rx="8" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="241" y="469" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">mvnorm</text>
+<text x="241" y="523" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">Normal multivariada</text>
+<text x="241" y="555" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">com V das EMMs</text>
+<text x="241" y="587" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">Padrao; rapido</text>
+<rect x="433" y="433" width="335" height="210" rx="8" fill="#FFFFFF" stroke="#009E73" stroke-width="2"/>
+<rect x="433" y="433" width="335" height="52" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="600" y="469" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">bootstrap</text>
+<text x="600" y="523" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">Reamostragem sob o</text>
+<text x="600" y="555" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">nulo restrito do no</text>
+<text x="600" y="587" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">Custo maior; sem</text>
+<text x="600" y="619" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">aproximacao MVN</text>
+<rect x="791" y="433" width="335" height="210" rx="8" fill="#FFFFFF" stroke="#D55E00" stroke-width="2"/>
+<rect x="791" y="433" width="335" height="52" rx="8" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="959" y="469" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">chisq</text>
+<text x="959" y="523" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">Aproximacao</text>
+<text x="959" y="555" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">qui-quadrado</text>
+<text x="959" y="587" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">SO para diagnostico</text>
+<text x="600" y="693" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">engine = “chisq” nao calibra a selecao de splits orientada pelos dados:</text>
+<text x="600" y="725" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">nao usar para trabalho confirmatorio.</text>
+<rect x="48" y="733" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="753" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="781" r="5" fill="#009E73"/>
+<text x="76" y="787" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">chisq e so para diagnostico: nao calibra a selecao de splits orientada pelos dados.</text>
+<circle cx="54" cy="816" r="5" fill="#009E73"/>
+<text x="76" y="822" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">effect_size responde “o efeito e grande o bastante?”, nao “o efeito e significativo?”.</text>
+<circle cx="54" cy="851" r="5" fill="#009E73"/>
+<text x="76" y="857" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">criterion = significance / both / effect_size; split.criterion = wald / between.</text>
+<rect x="48" y="888" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="908" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="916" width="208" height="40" rx="8" fill="#EAF3FA" stroke="#009E73" stroke-width="1.5"/>
+<text x="152" y="944" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK(engine = ...)</text>
+<rect x="270" y="916" width="208" height="40" rx="8" fill="#EAF3FA" stroke="#009E73" stroke-width="1.5"/>
+<text x="374" y="944" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_sensitivity()</text>
+<text x="48" y="984" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 07, 08.</text>
+<rect x="48" y="1010" width="1104" height="92" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1044" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1044" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nao use engine = “chisq” para trabalho confirmatorio.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v00-generalized-models, v08-validation-simulation</text>
+</svg>

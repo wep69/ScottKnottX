@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#E69F00" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 12 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#8A6100" font-weight="bold" text-anchor="end">Multiplicidade por escopo de familia</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">FWER do GEE com poucos clusters</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Com 12 clusters, o FWER fica bem acima do nominal</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#E69F00" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#8A6100" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#8A6100" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Com poucos clusters, a covariancia sanduiche e ruidosa e a calibracao MVN subestima a</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">variabilidade real das EMMs: o FWER sob nulo completo fica entre 0,24 e 0,33 com 12 clusters,</text>
+<text x="48" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">contra 0,05 nominal.</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O FWER cai com o numero de clusters — 0,16 com 24 e 0,10 com 48 — mas continua acima de 0,05.</text>
+<rect x="48" y="390" width="1104" height="500" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="424" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">FWER sob nulo completo — GEE (cenarios da Fase C)</text>
+<text x="74" y="534" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">12 clusters — robust</text>
+<rect x="378" y="514" width="448" height="26" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="838" y="534" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">0.27</text>
+<text x="74" y="592" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">12 clusters — naive</text>
+<rect x="378" y="572" width="398" height="26" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="788" y="592" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">0.24</text>
+<text x="74" y="651" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">12 clusters — j1s</text>
+<rect x="378" y="631" width="548" height="26" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="938" y="651" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">0.33</text>
+<text x="74" y="709" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">12 clusters — fij</text>
+<rect x="378" y="689" width="548" height="26" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="938" y="709" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">0.33</text>
+<text x="74" y="768" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">24 clusters — AR(1)</text>
+<rect x="378" y="748" width="266" height="26" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="656" y="768" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">0.16</text>
+<text x="74" y="826" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">48 clusters — indep.</text>
+<rect x="378" y="806" width="166" height="26" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="556" y="826" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">0.10</text>
+<line x1="461" y1="490" x2="461" y2="840" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="600" y="872" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="middle" font-style="italic">MCSE 0,043–0,047 (12 clusters); 0,037 (24); 0,030 (48). Linha tracejada: nominal 0,05.</text>
+<rect x="48" y="892" width="10" height="24" rx="0" fill="#8A6100" stroke="none" stroke-width="1"/>
+<text x="68" y="912" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#8A6100" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="940" r="5" fill="#E69F00"/>
+<text x="76" y="946" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nao afirmar controle de FWER para GEE com poucos clusters.</text>
+<circle cx="54" cy="975" r="5" fill="#E69F00"/>
+<text x="76" y="981" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Caminhos: mais clusters, metodos de pequenas amostras, ou bootstrap por clusters nulo-centrado</text>
+<text x="76" y="1010" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">(ainda nao validado).</text>
+<circle cx="54" cy="1039" r="5" fill="#E69F00"/>
+<text x="76" y="1045" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Os quatro estimadores de covariancia (robust, naive, j1s, fij) concordam: nao e artefato de um</text>
+<text x="76" y="1074" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">deles.</text>
+<rect x="48" y="1105" width="10" height="24" rx="0" fill="#8A6100" stroke="none" stroke-width="1"/>
+<text x="68" y="1125" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#8A6100" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1133" width="358" height="40" rx="8" fill="#EAF3FA" stroke="#E69F00" stroke-width="1.5"/>
+<text x="227" y="1161" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK(geeglm, vcov.method = ...)</text>
+<rect x="420" y="1133" width="208" height="40" rx="8" fill="#EAF3FA" stroke="#E69F00" stroke-width="1.5"/>
+<text x="524" y="1161" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_sensitivity()</text>
+<rect x="642" y="1133" width="185" height="40" rx="8" fill="#EAF3FA" stroke="#E69F00" stroke-width="1.5"/>
+<text x="734" y="1161" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_preflight()</text>
+<text x="48" y="1201" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 22, 05.</text>
+<rect x="48" y="1227" width="1104" height="92" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1261" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1261" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">O FWER = 1,0 do piloto (NREP=20) era artefato de covariancia identicamente zero e</text>
+<text x="218" y="1287" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">NAO e apresentado aqui.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#000000" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Numeros de resultados registrados; ver fonte abaixo.</text>
+<text x="48" y="1636" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">Fonte: Fase C de desenvolvimento (FASE3-relatorio.md §6; working/phaseC-dev-100/phaseC_summary.csv): NREP=100, B=499, motor</text>
+<text x="48" y="1658" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">mvnorm. Rodada confirmatoria NREP=1000 nao executada.</text>
+<text x="48" y="1686" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v05-gee-correlated-data, v08-validation-simulation</text>
+</svg>

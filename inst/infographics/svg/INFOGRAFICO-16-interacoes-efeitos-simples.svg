@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 16 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1F6E9E" font-weight="bold" text-anchor="end">Interacoes</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Interacoes: efeitos simples</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Quando o efeito de A depende de B, particione A dentro de B</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#56B4E9" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#1F6E9E" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F6E9E" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Com interacao, a pergunta muda: em vez de medias marginais que misturam efeitos, particionam-se os</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">niveis de um fator dentro de cada nivel do outro (efeitos simples).</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">SK_interaction() organiza esses efeitos simples e a multiplicidade entre eles.</text>
+<rect x="48" y="361" width="1104" height="460" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="395" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">Interacao: efeitos simples (esquematico)</text>
+<line x1="178" y1="713" x2="878" y2="713" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="178" y1="713" x2="178" y2="473" stroke="#1A1A1A" stroke-width="2"/>
+<text x="358" y="747" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="middle">A1</text>
+<text x="698" y="747" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="middle">A2</text>
+<line x1="358" y1="653" x2="698" y2="513" stroke="#0072B2" stroke-width="3"/>
+<line x1="358" y1="523" x2="698" y2="643" stroke="#E69F00" stroke-width="3"/>
+<circle cx="358" cy="653" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="698" cy="513" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="358" cy="523" r="9" fill="#E69F00" stroke="none" stroke-width="1"/>
+<circle cx="698" cy="643" r="9" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="738" y="513" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#0072B2" font-weight="bold" text-anchor="start">B = b1</text>
+<text x="738" y="643" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#E69F00" font-weight="bold" text-anchor="start">B = b2</text>
+<text x="600" y="815" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">Efeito de A depende de B: particione A dentro de cada nivel de B.</text>
+<rect x="48" y="823" width="10" height="24" rx="0" fill="#1F6E9E" stroke="none" stroke-width="1"/>
+<text x="68" y="843" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F6E9E" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="871" r="5" fill="#56B4E9"/>
+<text x="76" y="877" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Leia o grafico de interacao antes das letras: linhas que se cruzam pedem efeitos simples.</text>
+<circle cx="54" cy="906" r="5" fill="#56B4E9"/>
+<text x="76" y="912" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cada painel tem sua propria particao e suas proprias letras.</text>
+<circle cx="54" cy="941" r="5" fill="#56B4E9"/>
+<text x="76" y="947" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Efeitos simples tambem valem para alvos de probabilidade (ordinal) e outros estimandos.</text>
+<rect x="48" y="978" width="10" height="24" rx="0" fill="#1F6E9E" stroke="none" stroke-width="1"/>
+<text x="68" y="998" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F6E9E" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1006" width="208" height="40" rx="8" fill="#EAF3FA" stroke="#56B4E9" stroke-width="1.5"/>
+<text x="152" y="1034" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_interaction()</text>
+<rect x="270" y="1006" width="70" height="40" rx="8" fill="#EAF3FA" stroke="#56B4E9" stroke-width="1.5"/>
+<text x="305" y="1034" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK()</text>
+<text x="48" y="1074" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 17, 02.</text>
+<rect x="48" y="1100" width="1104" height="92" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1134" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1134" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Medias marginais com interacao forte podem esconder efeitos reais — ou inventar</text>
+<text x="218" y="1160" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">efeitos que nao existem em nenhum nivel.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v02-interactions-publication-plots</text>
+</svg>

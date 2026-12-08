@@ -1,0 +1,129 @@
+---
+title: "Beta Regression: Means, Precision, Variance, and Quantiles"
+author: "ScottKnottX development team"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Beta Regression}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(ScottKnottX)
+has_beta <- requireNamespace("betareg", quietly = TRUE)
+```
+
+## Distribution-aware grouping for proportions
+
+Beta regression models responses in the open unit interval using a mean/precision parameterization and can allow predictors in both components [@CribariNetoZeileis2010]. Current `betareg` releases also contain extended-support methods for boundary observations at 0 or 1 [@KosmidisZeileis2026; @betaregCRAN2026]. ScottKnottX uses the model-based marginal estimand rather than applying ANOVA to raw or transformed proportions.
+
+The `emmeans` adapter for `betareg` exposes response means, precision, variance, and distributional quantiles. Variance and quantile modes imply regridding, so they represent response-scale functionals rather than linear-predictor averages [@emmeans2026]. Note that `emmeans` returns no standard errors for betareg quantile EMMs, so ScottKnottX cannot calibrate a partition for `target = "quantile"` and refuses it with an informative error (see below).
+
+## Example with treatment-dependent precision
+
+```{r beta-fit, eval=has_beta}
+set.seed(4201)
+d <- expand.grid(trt = factor(LETTERS[1:4]), rep = 1:45)
+mu <- c(.22, .27, .54, .78)[d$trt]
+phi <- c(18, 35, 14, 45)[d$trt]
+d$prop <- rbeta(nrow(d), mu * phi, (1 - mu) * phi)
+
+m_beta <- betareg::betareg(prop ~ trt | trt, data = d)
+```
+
+### Group treatments by mean proportion
+
+```{r beta-mean, eval=has_beta}
+sk_mean <- SK(m_beta, which = "trt", target = "mean")
+SK_table(sk_mean)
+```
+
+### Group treatments by precision
+
+```{r beta-precision, eval=has_beta}
+sk_phi <- SK(m_beta, which = "trt", target = "precision")
+SK_table(sk_phi)
+```
+
+The second analysis asks a different scientific question. Similar treatment means do not imply similar response heterogeneity.
+
+### Group treatments by variance
+
+```{r beta-variance, eval=has_beta}
+sk_var <- SK(m_beta, which = "trt", target = "variance")
+```
+
+### Upper quantiles are not partitionable
+
+Quantile grouping would be relevant when the objective concerns high-response performance, upper-risk levels, or distributional heterogeneity. It is currently unavailable: `emmeans` returns `SE = NA` for betareg quantile EMMs, so no covariance matrix exists to calibrate the split, and `SK()` refuses the request instead of partitioning silently.
+
+```{r beta-quantile, eval=FALSE}
+SK(m_beta, which = "trt", target = "quantile", target.prob = .90)
+# Error: target='quantile' is not available for betareg ...
+```
+
+## Interaction decomposition
+
+```{r beta-interaction, eval=FALSE}
+m2 <- betareg::betareg(prop ~ treatment * salinity | treatment, data = dat)
+SK_interaction(
+  m2,
+  ~ treatment * salinity,
+  simple = "treatment",
+  target = "mean",
+  family.scope = "global",
+  multiplicity = "sidak"
+)
+```
+
+The same interface can use `target = "precision"` or `"variance"` when that functional has biological meaning.
+
+## Boundary observations
+
+Classical beta regression assumes values strictly between zero and one. The current `betareg` package documents extended-support beta regression for data containing boundary observations [@betaregCRAN2026; @KosmidisZeileis2026]. ScottKnottX delegates estimation to the fitted model and therefore does not silently transform zeros or ones. The model must be scientifically and computationally adequate before grouping is attempted.
+
+## Graphs
+
+```{r beta-plot, eval=has_beta}
+p <- SK_plot(sk_mean, group.display = "letters", show.data = "yes")
+p
+```
+
+For precision and variance targets, raw observations are not automatically overlaid when they are not directly comparable to the plotted estimand.
+
+## Interpreting mean, precision and variance partitions
+
+Each target is a different scientific question about the same fitted
+model. Treatments can group identically by mean and differently by
+precision — that is a finding about heterogeneity, not an inconsistency.
+In the example above, the mean partition separates the four treatments
+by their proportions while the precision partition asks whether the
+spread around those means also differs. Report which target each set of
+letters belongs to; a figure captioned only "beta regression groups"
+is uninterpretable.
+
+## Common mistakes
+
+* **Asking for quantile groups.** `target = "quantile"` is refused
+  because `emmeans` returns no standard errors for betareg quantile
+  EMMs; there is no covariance matrix to calibrate a split with. Do
+  not work around the refusal by grouping raw sample quantiles.
+* **Silently transforming boundary observations.** Zeros and ones are
+  handled by the extended-support model fitted in `betareg`, not by
+  squeezing the data into (0, 1) before fitting.
+* **Reading a precision grouping as a mean grouping.** Similar means
+  do not imply similar heterogeneity, and the Phase C development run
+  found precision grouping to be low-powered (exact recovery 0.38 at
+  NREP = 100) — see `v13-validation-simulation`.
+
+## Reporting checklist
+
+Target (`mean`/`precision`/`variance`/`link`) per analysis; whether
+the precision model varies by treatment; boundary observations and how
+the model handles them; the quantile refusal, if a quantile question
+was considered and set aside. Bootstrap limits for betareg are in
+`v11-bootstrap-uncertainty`.
+
+## References

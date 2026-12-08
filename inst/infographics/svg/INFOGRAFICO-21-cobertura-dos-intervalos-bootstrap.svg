@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#F0E442" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#F0E442" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 21 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#7A6E00" font-weight="bold" text-anchor="end">Validacao e simulacao</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Cobertura dos intervalos bootstrap</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">SK_bootstrap_ci(): 0,931 (percentil) e 0,935 (normal) no nivel 0,95</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#F0E442" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#7A6E00" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#7A6E00" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">SK_bootstrap_ci() gera intervalos por reamostragem parametrica sob o modelo ajustado (distinto do</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">motor bootstrap de particao, que reamostra sob o nulo do no).</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Na validacao com lm gaussiano, a cobertura global ficou em 0,931 (percentil) e 0,935 (normal) no</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">nivel 0,95 — cerca de 1,5 MCSE abaixo do nominal.</text>
+<rect x="48" y="390" width="1104" height="500" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="424" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">Cobertura dos ICs bootstrap — lm gaussiano, nivel 0,95</text>
+<line x1="198" y1="762" x2="1032" y2="762" stroke="#CCCCCC" stroke-width="1"/>
+<text x="138" y="768" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="middle">0,85</text>
+<line x1="198" y1="669" x2="1032" y2="669" stroke="#CCCCCC" stroke-width="1"/>
+<text x="138" y="675" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="middle">0,90</text>
+<line x1="198" y1="575" x2="1032" y2="575" stroke="#CCCCCC" stroke-width="1"/>
+<text x="138" y="581" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="middle">0,95</text>
+<line x1="198" y1="482" x2="1032" y2="482" stroke="#CCCCCC" stroke-width="1"/>
+<text x="138" y="488" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="middle">1,00</text>
+<line x1="198" y1="575" x2="1032" y2="575" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="1022" y="563" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#D55E00" font-weight="bold" text-anchor="end">nominal 0,95</text>
+<rect x="378" y="611" width="180" height="151" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="468" y1="587" x2="468" y2="635" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="446" y1="587" x2="490" y2="587" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="446" y1="635" x2="490" y2="635" stroke="#1A1A1A" stroke-width="2"/>
+<text x="468" y="573" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0,931</text>
+<text x="468" y="794" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="middle">percentil</text>
+<rect x="708" y="603" width="180" height="159" rx="4" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<line x1="798" y1="581" x2="798" y2="626" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="776" y1="581" x2="820" y2="581" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="776" y1="626" x2="820" y2="626" stroke="#1A1A1A" stroke-width="2"/>
+<text x="798" y="567" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0,935</text>
+<text x="798" y="794" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="middle">normal</text>
+<text x="600" y="882" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="middle" font-style="italic">Barras de erro: ±1 MCSE. NREP = 400; n = 10/nivel; B = 199; bca = FALSE.</text>
+<rect x="48" y="892" width="10" height="24" rx="0" fill="#7A6E00" stroke="none" stroke-width="1"/>
+<text x="68" y="912" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#7A6E00" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="940" r="5" fill="#F0E442"/>
+<text x="76" y="946" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Leve subcobertura de primeira ordem do bootstrap percentil com n = 10 por grupo: esperada, nao</text>
+<text x="76" y="975" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">um defeito.</text>
+<circle cx="54" cy="1004" r="5" fill="#F0E442"/>
+<text x="76" y="1010" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A rodada principal (NREP=100) deu 0,945 / 0,953; a confirmacao (NREP=400) colocou todos os</text>
+<text x="76" y="1039" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">niveis em [0,90; 0,98].</text>
+<circle cx="54" cy="1068" r="5" fill="#F0E442"/>
+<text x="76" y="1074" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">BCa nao foi incluido na validacao de cobertura (custo do jackknife); e validado unitariamente.</text>
+<rect x="48" y="1105" width="10" height="24" rx="0" fill="#7A6E00" stroke="none" stroke-width="1"/>
+<text x="68" y="1125" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#7A6E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1133" width="220" height="40" rx="8" fill="#EAF3FA" stroke="#F0E442" stroke-width="1.5"/>
+<text x="158" y="1161" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_bootstrap_ci()</text>
+<text x="48" y="1201" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 08.</text>
+<rect x="48" y="1227" width="1104" height="92" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1261" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1261" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cobertura validada so para lm gaussiano. BCa, glm e glmerMod ficam para trabalho</text>
+<text x="218" y="1287" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">futuro.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#000000" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Numeros de resultados registrados; ver fonte abaixo.</text>
+<text x="48" y="1636" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE3-relatorio.md §2; logs/23f-bootstrap-ci-coverage-400.R: lm gaussiano, medias 2/2/5/8, sigma=1, n=10/nivel,</text>
+<text x="48" y="1658" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">B=199, bca=FALSE, nivel 0,95, NREP=400.</text>
+<text x="48" y="1686" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v00-generalized-models, v08-validation-simulation</text>
+</svg>

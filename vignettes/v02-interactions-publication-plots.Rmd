@@ -1,0 +1,311 @@
+---
+title: "Interactions, Simple Effects and Publication-Ready Graphics"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Interactions, Simple Effects and Publication-Ready Graphics}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(ScottKnottX)
+```
+
+## Why interactions should be unfolded explicitly
+
+Marginal treatment means can be misleading when the treatment participates in
+an interaction. `ScottKnottX` therefore uses an `emmeans`-inspired interface for
+simple effects. The syntax mirrors the familiar ideas of `specs`, conditioning,
+`simple = "each"`, and lists of simple effects documented by `emmeans`
+[@emmeans2026]. The resulting letters, however, remain **exclusive
+Scott-Knott groups**, not compact-letter displays from all pairwise comparisons
+[@Piepho2004].
+
+## One simple effect
+
+```{r simple-one, eval=FALSE}
+z <- SK_interaction(
+  fit,
+  ~ cultivar * salinity,
+  simple = "cultivar"
+)
+```
+
+This partitions cultivars separately within each salinity level.
+
+With an explicit conditioning factor:
+
+```{r conditioned, eval=FALSE}
+z <- SK_interaction(
+  fit,
+  ~ cultivar * salinity | environment,
+  simple = "cultivar"
+)
+```
+
+The analysis now occurs within the relevant salinity-by-environment strata.
+
+## `simple = "each"`
+
+```{r each, eval=FALSE}
+z_each <- SK_interaction(
+  fit,
+  ~ cultivar * salinity * environment,
+  simple = "each"
+)
+```
+
+Each main effect is unfolded within combinations of the remaining factors. The
+return value is an `SK.list`, so each requested scientific question can be
+inspected or plotted separately.
+
+## A list of simple effects
+
+```{r simple-list, eval=FALSE}
+z_list <- SK_interaction(
+  fit,
+  ~ cultivar * salinity | environment,
+  simple = list(
+    cultivar = "cultivar",
+    salinity = "salinity",
+    cells = c("cultivar", "salinity")
+  )
+)
+```
+
+The third analysis treats cultivar-by-salinity cells as the units to be
+partitioned within environment.
+
+## Multiplicity across a list
+
+A list of simple effects creates more than one inferential family. `ScottKnottX`
+therefore exposes `family.scope`:
+
+* `"node"`: no additional family allocation beyond node calibration;
+* `"stratum"`: allocate alpha across all candidate nodes in the current `by`
+  stratum;
+* `"analysis"`: allocate across candidate nodes in all strata of one requested
+  analysis;
+* `"global"`: for `SK_interaction()`, allocate across all requested analyses and
+  strata in the list.
+
+`multiplicity = "bonferroni"` or `"sidak"` provides a transparent conservative
+allocation. These are not described as a dependence-aware maxT procedure;
+resampling-based simultaneous inference remains conceptually distinct
+[@Hothorn2008; @WestfallYoung1993].
+
+```{r global, eval=FALSE}
+z_global <- SK_interaction(
+  fit,
+  ~ cultivar * salinity | environment,
+  simple = list(cultivar = "cultivar",
+                salinity = "salinity",
+                cells = c("cultivar", "salinity")),
+  family.scope = "global",
+  multiplicity = "sidak",
+  engine = "mvnorm",
+  seed = 2026
+)
+
+z_global$global.family.size
+```
+
+The common family size and effective alpha are stored in the results.
+
+## Publication-ready graphics
+
+`SK_plot()` returns a standard `ggplot` object. Nothing about the figure is
+locked: labels, scales, themes and additional geoms can be changed after the
+plot is created.
+
+```{r editable, eval=FALSE}
+p <- SK_plot(z, analysis = 1, group.display = "letters")
+
+p +
+  ggplot2::labs(x = "Salinity", y = "Expected response") +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+When the result is on a scale directly comparable with observations, raw data
+can be shown behind model estimates. Raw overlays are disabled for quantities
+such as GAMLSS scale/shape parameters, dispersion, zero-inflation components,
+or link-scale estimands, where overlaying the response would compare different
+quantities.
+
+## Choosing a group display
+
+The four displays show the same exclusive Scott-Knott partition; they
+differ in ink, space and what a reader can recover from the figure
+alone. Use this guide:
+
+| Display | Use when | Watch out for |
+|---|---|---|
+| `letters` | Default. Compact, familiar, and the only display that names the group of every level in the figure itself. | With many levels the letters crowd; angle the x labels or switch to bands. |
+| `bands` | Many treatment levels, or a low-ink figure. The strip sits below the data, never on top of the observed responses. | The group of a level is read from the strip colour, not from a label; turn `group.legend = TRUE` on when the figure must stand alone. |
+| `brackets` | You want the grouping to be readable without colour: one bracket per contiguous run of a group, one bracket set per trace level in interaction plots and one set per panel in faceted plots, each at that panel's own height. A single-cell group gets a minimum-width bracket. | Brackets need vertical headroom above the intervals; a group that is not contiguous in display order is drawn as one bracket per run, with the same label repeated. |
+| `none` | The partition is reported in a table and the figure should show only estimates and uncertainty. | The figure alone carries no grouping; always pair it with `SK_table()` or the alt text (see below). |
+
+Letters, bands and brackets all use the same groups; switching display
+never changes the partition. Trace colours and band fills use the
+colourblind-safe Okabe-Ito palette, in the same order, so a group keeps
+its colour across panels and displays.
+
+## Worked example: the same data in every display
+
+The figures below are regenerated from the simulated data used in the
+package's graphic audit, with fixed seeds, so they are reproducible
+from this vignette alone.
+
+```{r vig-data, include=FALSE}
+set.seed(101)
+d_vig <- expand.grid(trt = factor(LETTERS[1:5]), rep = 1:12)
+d_vig$y <- rpois(nrow(d_vig), c(3, 3.2, 6, 9, 9.2)[d_vig$trt])
+sk_vig <- SK(glm(y ~ trt, poisson(), data = d_vig), which = "trt",
+             engine = "mvnorm", B = 199, preflight = "none", seed = 11)
+```
+
+```{r vig-letters, fig.width=7, fig.height=5, dpi=150}
+SK_plot(sk_vig, group.display = "letters")
+```
+
+```{r vig-bands, fig.width=7, fig.height=5, dpi=150}
+SK_plot(sk_vig, group.display = "bands", group.legend = TRUE)
+```
+
+```{r vig-brackets, fig.width=7, fig.height=5, dpi=150}
+SK_plot(sk_vig, group.display = "brackets", show.data = "no")
+```
+
+Interaction traces get one bracket set per trace level, at the dodged
+positions; faceted plots get one set per panel.
+
+```{r vig-trace, include=FALSE}
+set.seed(102)
+d_vig2 <- expand.grid(A = factor(c("a1", "a2", "a3")), B = factor(c("b1", "b2")),
+                      rep = 1:12)
+d_vig2$y <- rpois(nrow(d_vig2), exp(0.3 + 0.5 * (d_vig2$A == "a2") +
+  0.9 * (d_vig2$A == "a3") + 0.4 * (d_vig2$B == "b2") +
+  0.5 * (d_vig2$A == "a3" & d_vig2$B == "b2")))
+sk_vig_trace <- SK(glm(y ~ A * B, poisson(), data = d_vig2), which = "A*B",
+                   engine = "mvnorm", B = 199, preflight = "none", seed = 11)
+set.seed(103)
+d_vig3 <- expand.grid(A = factor(c("a1", "a2", "a3")), B = factor(c("b1", "b2")),
+                      C = factor(c("c1", "c2")), rep = 1:12)
+d_vig3$y <- rpois(nrow(d_vig3), exp(0.3 + 0.5 * (d_vig3$A == "a2") +
+  0.9 * (d_vig3$A == "a3") + 0.4 * (d_vig3$B == "b2") + 0.3 * (d_vig3$C == "c2")))
+m_vig3 <- glm(y ~ A * B * C, poisson(), data = d_vig3)
+sk_vig_fac <- SK_interaction(m_vig3, ~ A * B | C, simple = "A",
+                             engine = "mvnorm", B = 199, preflight = "none", seed = 11)
+```
+
+```{r vig-trace-brackets, fig.width=7, fig.height=5, dpi=150}
+SK_plot(sk_vig_trace, group.display = "brackets", show.data = "no")
+```
+
+```{r vig-facet-brackets, fig.width=7, fig.height=5, dpi=150}
+SK_plot(sk_vig_fac, analysis = 1, group.display = "brackets", show.data = "no")
+```
+
+## Publication checklist
+
+Before submitting a figure, check each item:
+
+* **Width:** 3.5 in (89 mm) for a single column, 7 in (178 mm) for a
+  double column. The default `SK_save_plot()` size is 7 x 5 in.
+* **Resolution:** raster formats (PNG, TIFF) at 300 dpi minimum,
+  600 dpi for line art; the dpi is written into the file metadata.
+  PDF and SVG are vector and ignore `dpi`.
+* **Format:** PDF or SVG for vector submission; TIFF (with
+  `compression = "lzw"`) or PNG for raster. JPEG carries no dpi
+  metadata from the R jpeg device, so avoid it when the journal
+  checks dpi from the file.
+* **Fonts:** the default PDF device uses the standard PDF base-14
+  fonts (Helvetica, not embedded); for fully embedded fonts save
+  with `device = grDevices::cairo_pdf`.
+* **Palette:** traces and bands use the colourblind-safe Okabe-Ito
+  palette; do not recolour by hand with a hue palette.
+* **Labels:** long or numerous x labels are angled at 45 degrees
+  automatically; check that no letter or bracket is clipped at the
+  edges.
+* **Alt text:** every `SK_plot()` carries alt text; submit the
+  `.alt.txt` sidecar written by `SK_save_plot()` (see below).
+* **Text version:** the numbers in the figure are the numbers in
+  `SK_table()`; include the table (or its supplement) so the figure
+  can be checked without reading pixels.
+
+## Alt text and the text version of a figure
+
+Every figure from `SK_plot()` carries alt text generated from the
+plotted means table: the number of levels and groups, and for each
+level the estimate, the 95% interval and the group letter, spelled out
+per trace level and facet panel.
+
+```{r alt-text}
+p_vig <- SK_plot(sk_vig, group.display = "letters")
+SK_plot_alt_text(p_vig)
+```
+
+The text survives adding layers or themes with `+`, and
+`SK_save_plot()` writes it next to the figure:
+
+```{r save-alt, eval=FALSE}
+SK_save_plot(p_vig, "figure.png", dpi = 600)
+# also writes figure.alt.txt with the text above
+```
+
+The reproducible text version of any figure is the result table
+itself. `SK_table()` returns one table per analysis for an `SK.list`
+(interaction or faceted results), and the table of a faceted analysis
+carries the stratum columns, so each panel can be read off directly.
+
+```{r sk-table}
+SK_table(sk_vig)
+SK_table(sk_vig_fac$analyses[[1]])
+```
+
+One documented gap: legacy `SK` tables give means and letters but no
+standard errors or intervals (the object does not store them); the
+plotted intervals for those come from the object's internal
+information and are not in the table.
+
+## Interpreting simple effects and figures
+
+A simple effect partitions levels **within** a stratum; letters from
+different strata are not comparable with each other, and a level that
+is "A" at one salinity can be "B" at another without any contradiction.
+That is the point of unfolding the interaction. Likewise, the four
+group displays show the same partition — if switching from `letters`
+to `bands` appears to change the grouping, something is wrong with the
+figure code, not with the partition. Letters from Scott-Knott are
+exclusive groups from a recursive test, not compact-letter displays
+from all pairwise comparisons [@Piepho2004]: the same letter always
+means "same group", and a level belongs to exactly one group, so the
+overlapping-letter patterns of pairwise displays cannot occur.
+
+## Common mistakes
+
+* **Comparing letters across strata or across analyses.** Each
+  `SK.list` member has its own partition; cross-stratum comparisons
+  need a cells analysis or a different question.
+* **Using `family.scope = "node"` for a list and reporting it as if
+  the whole list were one family.** Name the scope; the global scope
+  is the conservative choice for a reporting family.
+* **Submitting a figure without its text version.** The figure alone
+  cannot be checked; `SK_table()` (or the `.alt.txt` sidecar) is part
+  of the figure, not a supplement.
+* **Recolouring traces by hand.** The Okabe-Ito order is shared
+  across displays and panels; a hue palette breaks that correspondence
+  and harms colourblind readers.
+
+## Reporting checklist
+
+The interaction formula and `simple` specification; family scope and
+multiplicity; one `SK_table()` per analysis (stratum columns
+included); the display used and why; figure size, dpi and format;
+alt text shipped. The integrated workflow is in
+`v10-foundations-to-advanced`.
+
+## References

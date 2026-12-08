@@ -10,6 +10,47 @@ SK_table(x, ...)
 \item{x}{An \code{SK}, \code{SK.generalized}, \code{SK.by}, or \code{SK.list} object.}
 \item{...}{Additional arguments (currently unused).}
 }
+\value{
+A data frame (or a named list of data frames for \code{SK.list})
+with the plotted estimates, standard errors, confidence intervals
+and Scott-Knott group letters; see Details for the legacy exception.
+}
 \description{
 Extract a tidy Scott-Knott result table
+}
+\details{
+This is the reproducible text version of an \code{SK_plot()} figure:
+the same estimates, intervals and group letters the figure draws,
+as a data frame. For an \code{SK.list} (e.g. from
+\code{SK_interaction()} with several simple effects) it returns a
+named list with one table per analysis; for \code{SK.by} the table
+carries the stratum columns, so each facet panel and trace level can
+be read off directly. Legacy \code{SK} objects return the means and
+letter columns only (no standard errors or intervals are stored in
+the object); the plotted intervals for those come from the object's
+internal information and are not in the table.
+}
+
+\examples{
+set.seed(607)
+d <- data.frame(trt = factor(rep(LETTERS[1:4], each = 10)),
+  y = c(rnorm(10, 3), rnorm(10, 3.2), rnorm(10, 6), rnorm(10, 9)))
+m <- lm(y ~ trt, data = d)
+sk <- SK(m, which = "trt", B = 99, seed = 1)
+
+## Example 1: one row per level, with estimates, SEs, intervals and letters
+SK_table(sk)
+
+## Example 2: one table per stratum
+set.seed(608)
+d2 <- expand.grid(trt = factor(LETTERS[1:3]),
+  dose = factor(c("low", "high")), rep = 1:8)
+d2$y <- rnorm(nrow(d2), c(3, 5, 7, 4, 6, 8)[interaction(d2$trt, d2$dose)])
+m2 <- lm(y ~ trt * dose, data = d2)
+sk2 <- SK(m2, which = "trt", by = "dose", engine = "mvnorm", B = 99, seed = 2)
+SK_table(sk2)
+
+## Example 3: diagnostic case, a legacy object has means and letters only
+z <- SK(m, which = "trt", engine = "legacy")
+SK_table(z)
 }

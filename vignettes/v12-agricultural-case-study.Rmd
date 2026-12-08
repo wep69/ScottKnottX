@@ -1,0 +1,258 @@
+---
+title: "Agricultural Case Study: A Maize Cultivar Trial (Simulated Data)"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Agricultural Case Study: A Maize Cultivar Trial (Simulated Data)}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(ScottKnottX)
+```
+
+## Read this first: the data are simulated
+
+Nothing in this vignette is a real field trial. The data were simulated
+in the vignette itself, with fixed seeds, from the design and parameters
+documented below, so that the true cultivar structure is known and the
+reader can judge whether the analysis recovers it. No real cultivar,
+location or yield is described; cultivar labels are letters, and the
+numbers must not be quoted as agronomic findings. The purpose is to show
+a complete workflow — design, model, pre-flight, estimand, grouping,
+uncertainty, figure and agronomic interpretation — on data whose truth
+is known.
+
+Prerequisites: `v00-generalized-models`,
+`v01-estimands-scales-reference-grids`,
+`v10-foundations-to-advanced`. Graphics follow
+`v02-interactions-publication-plots`; bootstrap intervals follow
+`v11-bootstrap-uncertainty`.
+
+## The trial (simulated)
+
+* **Design:** randomized complete block design, 6 cultivars (A–F),
+  4 blocks, one plot per cultivar per block (24 plots).
+* **Response 1 — grain yield** (t/ha): Gaussian, cultivar means
+  6.2, 6.4, 7.1, 7.3, 8.6, 8.8; block standard deviation 0.5;
+  residual standard deviation 0.6. True groups: {A, B}, {C, D},
+  {E, F}.
+* **Response 2 — fall armyworm-damaged plants per plot** (count):
+  Poisson, cultivar means 14, 13, 9, 8, 4, 3.5. True groups:
+  {A, B}, {C, D}, {E, F} — deliberately aligned with yield so the
+  two responses tell a consistent story, not a contradictory one.
+* **Practical-effect threshold:** a yield difference below
+  0.5 t/ha is agronomically negligible for this (simulated) context;
+  it is fixed before looking at the groups.
+
+```{r v12-data}
+set.seed(1201)
+cultivars <- LETTERS[1:6]
+d <- expand.grid(cultivar = factor(cultivars), block = factor(1:4))
+b_eff <- rnorm(4, 0, 0.5)
+d$yield <- c(6.2, 6.4, 7.1, 7.3, 8.6, 8.8)[d$cultivar] +
+  b_eff[d$block] + rnorm(nrow(d), 0, 0.6)
+d$damaged <- rpois(nrow(d), c(14, 13, 9, 8, 4, 3.5)[d$cultivar])
+head(d, 8)
+```
+
+## Response 1: grain yield (Gaussian mixed model)
+
+Blocks are a random sample of field variation, so block enters as a
+random intercept and the cultivar means are population-level EMMs.
+
+```{r v12-yield-fit}
+m_yield <- lme4::lmer(yield ~ cultivar + (1 | block), data = d)
+```
+
+### Pre-flight before grouping
+
+```{r v12-preflight}
+SK_preflight(m_yield)
+```
+
+**Interpretation.** The pre-flight verdict concerns the *model*:
+convergence, singularity of the random-effect fit, and cluster count.
+The verdict here is `review`, for three stated reasons: the mixed
+model is singular (the block variance estimate sits on the boundary —
+with only 4 blocks the random-intercept variance is barely identified),
+the corresponding convergence message, and fewer than 10 levels in the
+blocking factor. That is a reason to report the Kenward–Roger /
+Satterthwaite sensitivity below and to read the intervals with care,
+not a reason to ignore the model. A `fail` verdict would stop the
+analysis here.
+
+### Grouping with finite-sample degrees of freedom
+
+```{r v12-yield-sk}
+sk_yield <- SK(
+  m_yield,
+  which = "cultivar",
+  engine = "mvnorm",
+  df.method = "kenward-roger",
+  criterion = "both",
+  min.effect = 0.5,
+  effect.scale = "absolute",
+  inference.scale = "response",
+  averaging.scale = "response",
+  family.scope = "analysis",
+  multiplicity = "sidak",
+  B = 499,
+  seed = 1201
+)
+SK_table(sk_yield)
+```
+
+**Interpretation.** Read the table in three passes. First, the
+estimates and intervals: the gaps between the low pair (A, B),
+the middle pair (C, D) and the high pair (E, F) are all above
+1 t/ha, well beyond the residual noise. Second, the letters: they
+summarize the calibrated recursive test, and here they recover the
+true simulated groups {A, B}, {C, D}, {E, F}. Third, the practical
+gate: `criterion = "both"` required every split to exceed
+0.5 t/ha as well as the statistical criterion, so a statistically
+detectable but negligible split could not create a group on its
+own. The threshold was fixed before the analysis (see the design
+section); choosing it after seeing the letters would be
+post-hoc justification.
+
+### Sensitivity to the degrees-of-freedom method
+
+```{r v12-yield-sens}
+sens_yield <- SK_sensitivity(
+  m_yield,
+  which = "cultivar",
+  methods = c("kenward-roger", "satterthwaite", "asymptotic")
+)
+sens_yield
+```
+
+**Interpretation.** With 4 blocks, Kenward–Roger and Satterthwaite
+adjustments matter in principle; if they give the same partition here,
+the grouping is not an artefact of the df choice. If they disagreed,
+the report would show both partitions and the df method would be a
+reported sensitivity, not a tuning knob turned until the preferred
+letters appear.
+
+### Bootstrap intervals for the cultivar means
+
+```{r v12-yield-ci}
+ci_yield <- SK_bootstrap_ci(m_yield, which = "cultivar",
+                            B = 199, seed = 1201, bca = FALSE)
+ci_yield
+```
+
+**Interpretation.** These intervals describe how precisely each
+cultivar mean is estimated (unconditional parametric bootstrap: new
+block effects are drawn from their estimated distribution). They are
+not a grouping: two cultivars can share a letter while their intervals
+differ in width, and intervals that overlap slightly can still belong
+to different groups when the calibrated test separates them. Report
+both, for different purposes.
+
+## Response 2: damaged plants (Poisson GLM)
+
+Damage counts have no block random effect in this simulation (counts
+were generated without a block term), so a Poisson GLM with block as a
+fixed nuisance factor is the adequate model. The response is a count,
+so an ANOVA on raw counts would be the wrong tool; the grouping is
+done on model-based EMMs.
+
+```{r v12-count-fit}
+m_dmg <- glm(damaged ~ cultivar + block, family = poisson(), data = d)
+sk_dmg <- SK(
+  m_dmg,
+  which = "cultivar",
+  engine = "mvnorm",
+  averaging.scale = "model",
+  inference.scale = "model",
+  display.scale = "response",
+  family.scope = "analysis",
+  multiplicity = "sidak",
+  B = 499,
+  seed = 1201
+)
+SK_table(sk_dmg)
+```
+
+**Interpretation.** The damage partition is {A, B, C}, {D}, {E, F} —
+not the same grouping as yield. The true simulated damage means were
+14, 13, 9, 8, 4, 3.5, so the procedure merged C (true mean 9) with the
+high-damage pair A/B and separated D (true mean 8) on its own: with
+one count per plot and four blocks, the sampling noise is large
+relative to the gap between 9 and 8, and the recursive test could not
+separate C from A/B. That is under-segmentation of the middle of the
+scale, and it is the honest outcome for this sample size — the
+vignette does not hide it by re-seeding until the "right" answer
+appears. The direction is still consistent with yield: the
+highest-yielding cultivars (E, F) show the least damage, and the
+lowest-yielding (A, B) the most. That alignment was built into the
+simulation parameters and must not be read as evidence that high yield
+causes low damage, or that the association holds in real trials. In a
+real trial, a shared direction across two responses is a hypothesis to
+check (common genetic background? correlated traits? confounding by
+maturity group?), not a conclusion.
+
+## Figure: yield with groups
+
+```{r v12-plot, fig.width=7, fig.height=5, dpi=150}
+SK_plot(sk_yield, group.display = "letters")
+```
+
+The figure shows estimates and intervals with the letters; the numbers
+behind it are `SK_table(sk_yield)`. Export with `SK_save_plot()` and
+ship the `.alt.txt` sidecar (see
+`v02-interactions-publication-plots`).
+
+## Agronomic interpretation — and its limits
+
+What can be said about this (simulated) trial:
+
+* Cultivars E and F form the top yield group, about 2.3 t/ha above
+  A and B, with the practical-effect gate (0.5 t/ha) satisfied at
+  every split. In a real trial this would motivate multi-environment
+  confirmation, not a recommendation.
+* The yield grouping is stable across Kenward–Roger, Satterthwaite and
+  asymptotic df methods, and the bootstrap intervals are consistent
+  with the partition. Stability across methods is not stability
+  across environments.
+* The damage grouping is coarser than the yield grouping ({A, B, C},
+  {D}, {E, F} versus {A, B}, {C, D}, {E, F}): the middle of the
+  damage scale is under-segmented at this sample size. The direction
+  agrees with yield, which is consistent with — but does not prove —
+  a shared mechanism.
+
+What cannot be said:
+
+* Nothing about real cultivars: A–F are labels, the parameters were
+  chosen by the vignette author.
+* Nothing about other environments, years or management: one
+  simulated site, one simulated season, no genotype-by-environment
+  interaction in the generating model.
+* Nothing about FWER control beyond the stated Sidak allocation
+  across candidate nodes of each analysis; the confirmatory
+  simulation for this exact design was not run
+  (`v13-validation-simulation`).
+
+## Reporting checklist for a trial like this
+
+1. Design: RCBD, cultivars, blocks, plots, randomization (simulated
+   here — state the seed and the generating parameters).
+2. Model per response, with family, fixed and random terms, and why
+   the random term is random.
+3. Pre-flight verdict and any diagnostics (residuals, dispersion).
+4. Estimand: scales, weights, conditioning.
+5. Engine, B/`B.used`, seed, MCSE; family scope and multiplicity;
+   effective alpha.
+6. Practical-effect threshold, fixed before the analysis, with its
+   agronomic justification.
+7. `SK_table()` for every response, plus bootstrap CIs for the means.
+8. Sensitivity: df methods (LMM), or MVN vs bootstrap (GLM/GLMM).
+9. Figure + alt text + text version of the figure.
+10. The limits: simulated data, one environment, no GxE, no
+    confirmatory simulation for this design.
+
+## References

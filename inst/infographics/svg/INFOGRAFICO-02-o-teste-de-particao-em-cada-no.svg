@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 02 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#0072B2" font-weight="bold" text-anchor="end">Fundamentos da particao</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">O teste de particao em cada no</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Uma estatistica de split, calibrada sob o nulo do no</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#0072B2" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Em cada no, a estatistica de split compara a variacao entre os dois subconjuntos candidatos com a</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">variacao dentro deles.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A calibracao usa a distribuicao da estatistica sob o nulo de igualdade das medias do no — por</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">normal multivariada (mvnorm), bootstrap ou aproximacao qui-quadrado.</text>
+<rect x="48" y="390" width="1104" height="440" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="424" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">Estatistica de split no no (esquematico)</text>
+<line x1="138" y1="672" x2="1062" y2="672" stroke="#1A1A1A" stroke-width="2"/>
+<circle cx="323" cy="658" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="356" cy="658" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="389" cy="658" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="435" cy="658" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="468" cy="658" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="706" cy="658" r="9" fill="#E69F00" stroke="none" stroke-width="1"/>
+<circle cx="745" cy="658" r="9" fill="#E69F00" stroke="none" stroke-width="1"/>
+<circle cx="785" cy="658" r="9" fill="#E69F00" stroke="none" stroke-width="1"/>
+<circle cx="824" cy="658" r="9" fill="#E69F00" stroke="none" stroke-width="1"/>
+<circle cx="857" cy="658" r="9" fill="#E69F00" stroke="none" stroke-width="1"/>
+<line x1="409" y1="626" x2="409" y2="698" stroke="#0072B2" stroke-width="2.5"/>
+<line x1="785" y1="626" x2="785" y2="698" stroke="#E69F00" stroke-width="2.5"/>
+<text x="409" y="724" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#0072B2" font-weight="normal" text-anchor="middle">media 1</text>
+<text x="785" y="724" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#E69F00" font-weight="normal" text-anchor="middle">media 2</text>
+<line x1="409" y1="512" x2="785" y2="512" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="409" y1="512" x2="423" y2="505" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="409" y1="512" x2="423" y2="519" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="785" y1="512" x2="771" y2="505" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="785" y1="512" x2="771" y2="519" stroke="#1A1A1A" stroke-width="2"/>
+<text x="597" y="498" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">separacao ENTRE grupos</text>
+<text x="600" y="792" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">dispersao DENTRO de cada grupo: pontos espalhados em torno da propria media</text>
+<rect x="48" y="832" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="852" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="880" r="5" fill="#0072B2"/>
+<text x="76" y="886" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Um split so acontece quando a estatistica excede o valor critico calibrado.</text>
+<circle cx="54" cy="915" r="5" fill="#0072B2"/>
+<text x="76" y="921" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nos pequenos ou com medias proximas tendem a nao se dividir.</text>
+<circle cx="54" cy="950" r="5" fill="#0072B2"/>
+<text x="76" y="956" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O criterio do split (split.criterion = wald / between) e a regra de decisao (criterion) sao</text>
+<text x="76" y="985" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">argumentos distintos.</text>
+<rect x="48" y="1016" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="1036" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1044" width="70" height="40" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="83" y="1072" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK()</text>
+<rect x="132" y="1044" width="208" height="40" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="236" y="1072" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_diagnostics()</text>
+<text x="48" y="1112" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 07, 08, 09.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v00-generalized-models</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 19 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="end">Graficos de publicacao</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Checklist de figura para publicacao</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">O que conferir antes de enviar a figura</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#000000" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Figura publicavel nao e so figura bonita: letras legiveis no tamanho final, paleta segura para</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">daltonismo, dpi adequado, alt text e tabela textual correspondente.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O tema theme_sk_publication() fixa tamanhos e margens para 300 dpi, 600 dpi e vetor (PDF/SVG).</text>
+<rect x="48" y="361" width="1104" height="440" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="395" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">Checklist de figura para publicacao</text>
+<rect x="74" y="429" width="34" height="34" rx="6" fill="#D9EAD3" stroke="#009E73" stroke-width="1.5"/>
+<text x="91" y="457" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#009E73" font-weight="bold" text-anchor="middle">✓</text>
+<text x="126" y="457" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Letras, bandas ou colchetes legiveis no tamanho final</text>
+<rect x="74" y="487" width="34" height="34" rx="6" fill="#D9EAD3" stroke="#009E73" stroke-width="1.5"/>
+<text x="91" y="515" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#009E73" font-weight="bold" text-anchor="middle">✓</text>
+<text x="126" y="515" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Paleta Okabe-Ito (segura para daltonismo)</text>
+<rect x="74" y="545" width="34" height="34" rx="6" fill="#D9EAD3" stroke="#009E73" stroke-width="1.5"/>
+<text x="91" y="573" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#009E73" font-weight="bold" text-anchor="middle">✓</text>
+<text x="126" y="573" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Eixos e unidades com o estimando correto (escala de exibicao)</text>
+<rect x="74" y="603" width="34" height="34" rx="6" fill="#D9EAD3" stroke="#009E73" stroke-width="1.5"/>
+<text x="91" y="631" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#009E73" font-weight="bold" text-anchor="middle">✓</text>
+<text x="126" y="631" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Exportacao em 300 dpi (ou 600 dpi) ou vetor (PDF/SVG)</text>
+<rect x="74" y="661" width="34" height="34" rx="6" fill="#D9EAD3" stroke="#009E73" stroke-width="1.5"/>
+<text x="91" y="689" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#009E73" font-weight="bold" text-anchor="middle">✓</text>
+<text x="126" y="689" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Alt text com grupos e letras (SK_plot_alt_text())</text>
+<rect x="74" y="719" width="34" height="34" rx="6" fill="#D9EAD3" stroke="#009E73" stroke-width="1.5"/>
+<text x="91" y="747" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#009E73" font-weight="bold" text-anchor="middle">✓</text>
+<text x="126" y="747" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Tabela textual correspondente (SK_table())</text>
+<rect x="48" y="803" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="823" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="851" r="5" fill="#000000"/>
+<text x="76" y="857" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Confira a figura no tamanho final, nao ampliada na tela.</text>
+<circle cx="54" cy="886" r="5" fill="#000000"/>
+<text x="76" y="892" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Bandas abaixo dos dados e legenda com as letras do grupo.</text>
+<circle cx="54" cy="921" r="5" fill="#000000"/>
+<text x="76" y="927" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Mais de 8 niveis excedem a paleta Okabe-Ito: niveis extras usam matizes uniformes, com aviso.</text>
+<rect x="48" y="958" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="978" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="986" width="128" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="112" y="1014" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_plot()</text>
+<rect x="190" y="986" width="185" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="282" y="1014" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_save_plot()</text>
+<rect x="388" y="986" width="277" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="527" y="1014" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">theme_sk_publication()</text>
+<rect x="680" y="986" width="231" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="795" y="1014" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_plot_alt_text()</text>
+<text x="48" y="1054" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 20.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v02-interactions-publication-plots</text>
+</svg>

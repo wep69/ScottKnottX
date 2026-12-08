@@ -101,7 +101,8 @@ ar1_errors <- function(ncluster, ntime, rho = .5, sd = .7) {
   out
 }
 
-make_gee <- function(name, ncluster, corstr, null = FALSE, seed, vcov.method = "robust") {
+make_gee <- function(name, ncluster, corstr, null = FALSE, seed, vcov.method = "robust",
+                     std.err = "san.se") {
   lev <- LETTERS[1:4]; truth <- if (null) rep(1L, 4) else c(1L, 1L, 2L, 3L)
   mu <- if (null) rep(5, 4) else c(5, 5, 6.2, 7.8)
   list(name = name, seed = seed, levels = lev, truth = truth,
@@ -111,7 +112,15 @@ make_gee <- function(name, ncluster, corstr, null = FALSE, seed, vcov.method = "
          d$trt <- trt.id[as.integer(d$id)]
          e <- ar1_errors(ncluster, 5, rho = .55, sd = .6)
          d$y <- mu[d$trt] + .18 * d$time + as.vector(t(e))
-         geepack::geeglm(y ~ trt + time, id = id, data = d, family = gaussian(), corstr = corstr)
+         # Jackknife covariance slots are only populated by the matching
+         # std.err: vbeta.j1s needs std.err = "j1s", vbeta.fij needs
+         # std.err = "fij". std.err = "jack" makes summary()/vcov() use
+         # jackknife standard errors but leaves the named slots zero, so
+         # emmeans(vcov.method = "vbeta.j1s"/"vbeta.fij") would return SE = 0
+         # (see working/logs/24-gee-jackknife-std-err.R,
+         # 24b-gee-jackknife-geepack.R, 24c-gee-jackknife-confirm.R/.log).
+         geepack::geeglm(y ~ trt + time, id = id, data = d, family = gaussian(),
+                         corstr = corstr, std.err = std.err)
        },
        analyse = function(m, analysis_seed) SK(m, which = "trt", vcov.method = vcov.method, engine = "mvnorm",
                                 B = B, preflight = "none", seed = analysis_seed))
@@ -253,10 +262,10 @@ scenarios <- list(
   make_gee("GEE_alt_12clusters_exchangeable", 12, "exchangeable", FALSE, 31002),
   make_gee("GEE_null_12clusters_exchangeable_naive", 12, "exchangeable", TRUE, 31007, "naive"),
   make_gee("GEE_alt_12clusters_exchangeable_naive", 12, "exchangeable", FALSE, 31008, "naive"),
-  make_gee("GEE_null_12clusters_exchangeable_j1s", 12, "exchangeable", TRUE, 31009, "vbeta.j1s"),
-  make_gee("GEE_alt_12clusters_exchangeable_j1s", 12, "exchangeable", FALSE, 31010, "vbeta.j1s"),
-  make_gee("GEE_null_12clusters_exchangeable_fij", 12, "exchangeable", TRUE, 31011, "vbeta.fij"),
-  make_gee("GEE_alt_12clusters_exchangeable_fij", 12, "exchangeable", FALSE, 31012, "vbeta.fij"),
+  make_gee("GEE_null_12clusters_exchangeable_j1s", 12, "exchangeable", TRUE, 31009, "vbeta.j1s", "j1s"),
+  make_gee("GEE_alt_12clusters_exchangeable_j1s", 12, "exchangeable", FALSE, 31010, "vbeta.j1s", "j1s"),
+  make_gee("GEE_null_12clusters_exchangeable_fij", 12, "exchangeable", TRUE, 31011, "vbeta.fij", "fij"),
+  make_gee("GEE_alt_12clusters_exchangeable_fij", 12, "exchangeable", FALSE, 31012, "vbeta.fij", "fij"),
   make_gee("GEE_null_24clusters_ar1", 24, "ar1", TRUE, 31003),
   make_gee("GEE_alt_24clusters_ar1", 24, "ar1", FALSE, 31004),
   make_gee("GEE_null_48clusters_independence", 48, "independence", TRUE, 31005),

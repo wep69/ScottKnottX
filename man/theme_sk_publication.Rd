@@ -17,5 +17,28 @@ theme_sk_publication(base_size = 11, base_family = "", legend.position = "top")
 A ggplot2 theme object.
 }
 \description{
-Publication theme for Scott-Knott figures
+A \code{theme_bw()} base with grid lines kept only on the y axis, bold
+axis titles and strip text, and a slightly enlarged plot margin so
+letters and brackets are not clipped at export. Font sizes are in
+points at \code{base_size} (default 11 pt, the size used for the
+7 x 5 in default figure); line widths are fixed in the theme so the
+figure looks the same at 300 dpi, 600 dpi and in vector PDF/SVG
+output. Colours for traces and group bands come from the
+colourblind-safe Okabe-Ito palette, see \code{\link{SK_plot}}.
+}
+
+\examples{
+## Example 1: the default publication theme on any ggplot
+p <- ggplot2::ggplot(mtcars, ggplot2::aes(mpg, wt)) +
+  ggplot2::geom_point() +
+  theme_sk_publication()
+p
+
+## Example 2: larger base size and legend at the bottom
+p + theme_sk_publication(base_size = 14, legend.position = "bottom")
+
+## Example 3: a theme object can be reused across figures
+th <- theme_sk_publication(base_size = 11)
+ggplot2::ggplot(mtcars, ggplot2::aes(factor(cyl), mpg)) +
+  ggplot2::geom_boxplot() + th
 }

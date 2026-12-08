@@ -101,4 +101,28 @@ if omitted, one partition is returned for each threshold.}
 }
 \description{
 Scott-KnottX for cumulative link mixed models
+
+Constrained bootstrap is not available for `clmm`: the `ordinal` package
+provides no `simulate()` method, so responses cannot be simulated from the
+restricted (null) model.
+}
+\value{
+An object of class \code{SK.generalized} with the partition, the
+means table, node statistics and estimand metadata; see
+\code{\link{SK_table}} and \code{\link{SK_diagnostics}}.
+}
+\examples{
+\dontrun{
+# Full worked examples are in vignette v04-ordinal-models.
+library(ordinal)
+set.seed(604)
+d <- data.frame(trt = factor(rep(LETTERS[1:3], each = 30)),
+  block = factor(rep(1:10, each = 9)),
+  y = ordered(sample(1:5, 90, replace = TRUE,
+    prob = c(.1, .2, .4, .2, .1))))
+m <- clmm(y ~ trt + (1 | block), data = d)
+sk <- SK(m, which = "trt", target = "probability",
+  category = "5", B = 99, seed = 1)
+SK_table(sk)
+}
 }

@@ -1,7 +1,9 @@
 ##
-## S3 method to design matrix and response variable or data.frame objects
+## Historical MSE-based engine for formula objects. Internal helper, not an
+## S3 method: it is called directly by the dispatch layer and its name must
+## not look like `SK.<class>` or R CMD check flags it as unregistered.
 ##
-SK.formula_legacy <- function(formula,
+.sk_legacy_formula <- function(formula,
                        data      = NULL,
                        which     = NULL,
                        fl1       = NULL,

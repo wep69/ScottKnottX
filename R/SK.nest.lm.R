@@ -1,3 +1,26 @@
+## Resolve a nested-comparison level selector ('fl1'/'fl2'): accept a
+## level name or a 1-based index into 'lvls', and fail with a clear
+## message otherwise (E-02, Fase 6D). Returns the index.
+.sk_nest_level <- function(fl, lvls, arg, factor) {
+  if (is.null(fl)) return(NULL)
+  if (is.character(fl)) {
+    if (length(fl) != 1L)
+      stop(sprintf("'%s' must be a single level name or index.", arg),
+           call. = FALSE)
+    idx <- match(fl, lvls)
+    if (is.na(idx))
+      stop(sprintf("'%s' = \"%s\" is not a level of factor '%s'; levels are: %s.",
+                   arg, fl, factor, paste(lvls, collapse = ", ")),
+           call. = FALSE)
+    return(idx)
+  }
+  if (!is.numeric(fl) || length(fl) != 1L || is.na(fl) ||
+      fl < 1 || fl > length(lvls) || fl != as.integer(fl))
+    stop(sprintf("'%s' must be a level name or an index between 1 and %d.",
+                 arg, length(lvls)), call. = FALSE)
+  as.integer(fl)
+}
+
 SK.nest.lm <- function(x,
                        which,
                        fl1,
@@ -43,6 +66,11 @@ SK.nest.lm <- function(x,
 
   nf3 <- unlist(strsplit(which,
                          split = ':'))[3] # nome do terceiro fator do which
+
+  ## 'fl1'/'fl2' index the levels of 'nf1'/'nf2'; accept level names too
+  ## and validate them (E-02, Fase 6D).
+  fl1 <- .sk_nest_level(fl1, levels(x$model[, nf1]), "fl1", nf1)
+  fl2 <- .sk_nest_level(fl2, levels(x$model[, nf2]), "fl2", nf2)
 
   if(is.null(fl2)) {
     # Interesse apenas na interacao dupla

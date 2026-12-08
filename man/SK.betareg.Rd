@@ -12,7 +12,7 @@
   by = NULL,
   target = c("mean", "precision", "variance", "quantile", "link"),
   target.prob = 0.5,
-  engine = c("mvnorm", "chisq"),
+  engine = c("mvnorm", "bootstrap", "chisq"),
   B = NULL,
   mc.control = list(),
   averaging.scale = c("model", "response"),
@@ -47,11 +47,14 @@
 \item{by}{Conditioning factors.}
 
 \item{target}{One of `"mean"`, `"precision"`, `"variance"`, `"quantile"`,
-or `"link"`.}
+or `"link"`. `"quantile"` is refused: `emmeans` returns no standard errors
+for betareg quantile EMMs, so no covariance matrix exists to calibrate
+the partition.}
 
 \item{target.prob}{Quantile probability when `target = "quantile"`.}
 
-\item{engine}{Inference engine; MVN calibration is the default.}
+\item{engine}{Inference engine; MVN calibration is the default. Constrained
+bootstrap is available only for `target = "link"`.}
 
 \item{B}{Optional fixed Monte Carlo size.}
 
@@ -96,4 +99,21 @@ or `"link"`.}
 \description{
 Partitions treatment levels using marginal means or other functionals exposed
 by the `emmeans` adapter for `betareg` objects.
+}
+\value{
+An object of class \code{SK.generalized} with the partition, the
+means table, node statistics and estimand metadata; see
+\code{\link{SK_table}} and \code{\link{SK_diagnostics}}.
+}
+\examples{
+\dontrun{
+# Full worked examples are in vignette v03-beta-regression.
+library(betareg)
+set.seed(602)
+d <- data.frame(trt = factor(rep(LETTERS[1:3], each = 20)),
+  y = rbeta(60, c(5, 5, 12)[rep(1:3, each = 20)], 5))
+m <- betareg(y ~ trt, data = d)
+sk <- SK(m, which = "trt", target = "mean", B = 99, seed = 1)
+SK_table(sk)
+}
 }

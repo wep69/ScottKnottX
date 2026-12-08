@@ -40,3 +40,23 @@ test_that("Scott-Knott interaction strata use the same EMM grid as direct emmean
   ref <- ref[do.call(order, ref[c("A", "B", "C")]), ]
   expect_equal(got$estimate, ref$estimate, tolerance = 1e-10)
 })
+
+test_that("SK_interaction with one ordinal category returns that category only", {
+  skip_if_not_installed("ordinal")
+  set.seed(2004)
+  d <- expand.grid(trt = factor(LETTERS[1:3]), dose = factor(c("low", "high")), rep = 1:40)
+  eta <- c(-1, 0, 1)[d$trt] + .5 * (d$dose == "high") + rlogis(nrow(d), 0, 1)
+  d$score <- ordered(cut(eta, breaks = c(-Inf, -.8, 0, .8, Inf), labels = 1:4))
+  m <- ordinal::clm(score ~ trt * dose, data = d, link = "logit")
+  z <- SK_interaction(m, ~ trt * dose, simple = "trt", target = "probability",
+                      category = "4", B = 99, preflight = "none", seed = 300)
+  expect_s3_class(z, "SK.list")
+  a <- z$analyses[[1L]]
+  # Two strata remain (one per dose level), both for category 4 only.
+  expect_s3_class(a, "SK.by")
+  expect_length(a$strata, 2)
+  tab <- SK_table(a)
+  expect_true(all(tab$score == "4"))
+  expect_true(all(is.finite(tab$SE)))
+  expect_true(all(tab$prob > 0 & tab$prob < 1))
+})

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 01 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#0072B2" font-weight="bold" text-anchor="end">Fundamentos da particao</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">A particao de Scott-Knott</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Dividir para agrupar: testes recursivos ate grupos homogeneos</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#0072B2" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O metodo divide os niveis de um fator em grupos homogeneos por testes recursivos de particao. Em</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">cada no, procura a divisao em dois subconjuntos que maximiza a separacao entre os grupos.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Se o teste nao rejeita a igualdade dentro do no, o no vira um grupo final. O numero de grupos e</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">decidido pelos dados, nao fixado antes.</text>
+<rect x="48" y="390" width="1104" height="440" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="424" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">Particao recursiva (esquematico)</text>
+<rect x="450" y="446" width="300" height="52" rx="8" fill="#EAF3FA" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="600" y="473" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">A  B  C  D</text>
+<text x="600" y="518" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">no raiz: todos os niveis</text>
+<line x1="470" y1="498" x2="380" y2="586" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="380" y1="586" x2="383" y2="574" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="380" y1="586" x2="392" y2="583" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="730" y1="498" x2="820" y2="586" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="820" y1="586" x2="808" y2="583" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="820" y1="586" x2="817" y2="574" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="285" y="586" width="190" height="52" rx="8" fill="#D9EAD3" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="380" y="613" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">A  B</text>
+<text x="380" y="658" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">nao divide</text>
+<rect x="725" y="586" width="190" height="52" rx="8" fill="#FCE8D5" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="820" y="613" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">C  D</text>
+<text x="820" y="658" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">divide</text>
+<line x1="760" y1="638" x2="720" y2="706" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="720" y1="706" x2="720" y2="694" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="720" y1="706" x2="731" y2="700" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="880" y1="638" x2="920" y2="706" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="920" y1="706" x2="909" y2="700" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="920" y1="706" x2="920" y2="694" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="660" y="706" width="120" height="52" rx="8" fill="#FCE8D5" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="720" y="733" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">C</text>
+<rect x="860" y="706" width="120" height="52" rx="8" fill="#FCE8D5" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="920" y="733" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">D</text>
+<text x="380" y="806" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="middle">grupo a</text>
+<text x="720" y="806" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#E69F00" font-weight="bold" text-anchor="middle">grupo b</text>
+<text x="920" y="806" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="middle">grupo c</text>
+<rect x="48" y="832" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="852" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="880" r="5" fill="#0072B2"/>
+<text x="76" y="886" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Niveis com a mesma letra pertencem ao mesmo grupo.</text>
+<circle cx="54" cy="915" r="5" fill="#0072B2"/>
+<text x="76" y="921" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">As letras seguem a ordem das medias estimadas.</text>
+<circle cx="54" cy="950" r="5" fill="#0072B2"/>
+<text x="76" y="956" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Um no que nao se divide nao significa medias identicas — significa que o teste nao as separou.</text>
+<rect x="48" y="987" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="1007" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1015" width="70" height="40" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="83" y="1043" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK()</text>
+<rect x="132" y="1015" width="139" height="40" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="202" y="1043" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_table()</text>
+<text x="48" y="1083" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 03, 18.</text>
+<rect x="48" y="1109" width="1104" height="92" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1143" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1143" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Grupos nao sao “iguais” no sentido de medias identicas: sao niveis que o teste nao</text>
+<text x="218" y="1169" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">separou.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v00-generalized-models</text>
+</svg>

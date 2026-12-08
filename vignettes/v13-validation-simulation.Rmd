@@ -1,0 +1,247 @@
+---
+title: "Validation and Simulation: Protocol, Evidence and What Is Still Pending"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Validation and Simulation: Protocol, Evidence and What Is Still Pending}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(ScottKnottX)
+```
+
+## Purpose
+
+`v08-validation-simulation` states the principles: three levels of
+validity, node calibration versus family multiplicity, adaptive Monte
+Carlo precision, and the list of required simulation scenarios. This
+vignette states the **protocol that was actually executed** (Phase C),
+the **numbers it produced**, with Monte Carlo standard errors, and
+what is still **pending**. Every number below comes from a recorded
+run; nothing is extrapolated. Where a run has not been executed, this
+vignette says so.
+
+Prerequisites: `v08-validation-simulation` and
+`v10-foundations-to-advanced`.
+
+## The Phase C protocol
+
+The executable driver is `inst/simulation/phaseC_validation.R`. It
+separates adapter/software checks from operating-characteristic
+simulation and covers GEE, beta regression, CLM/CLMM, and factor EMMs
+from GAMs. Seeds and scenario definitions are frozen in the driver so
+reruns are comparable across package revisions.
+
+```r
+Sys.setenv(SKX_NREP = 1000, SKX_B = 1999, SKX_CORES = 6)
+source(system.file("simulation", "phaseC_validation.R", package = "ScottKnottX"))
+```
+
+A development run uses `NREP = 100` and `B = 499`. The driver records,
+per scenario: complete-null FWER, partial-null false-split rate, power
+(any true split), exact partition recovery, K recovery, mean K, mean
+ARI, over- and under-segmentation, pairwise sensitivity and
+specificity, mean elapsed time, and refit failure rates — each with
+its Monte Carlo standard error (MCSE).
+
+## Metrics, defined once
+
+| Metric | Definition | What it diagnoses |
+|---|---|---|
+| Complete-null FWER | P(at least one split \| all treatments equal) | Type-I error of the whole procedure |
+| Partial-null false split | P(a split inside a truly homogeneous subset) | Error where it is hardest to see |
+| Power (any true split) | P(at least one split \| a real difference exists) | Sensitivity, coarse |
+| Exact recovery | P(recovered partition = true partition) | The strictest success criterion |
+| Mean ARI | Adjusted Rand index vs the true partition, averaged | Partial credit for near-misses |
+| Over-segmentation | P(too many groups) | Splitting noise |
+| Under-segmentation | P(too few groups) | Missing real structure |
+| Pairwise sensitivity / specificity | P(correctly separated / correctly joined pairs) | Where the errors sit |
+| MCSE | $\sqrt{\hat p(1-\hat p)/N}$ for a rate $\hat p$ over N replicates | Whether a difference from nominal is real |
+
+A rate without its MCSE is not a result. At NREP = 100, a rate of
+0.05 has MCSE 0.022: observing 0.02 or 0.10 is compatible with the
+nominal 0.05 within about 2 MCSE. That is why the development run can
+detect gross failure but cannot certify nominal control — and why the
+confirmatory run needs NREP = 1000.
+
+## A small live demonstration
+
+The code below runs a miniature version of the protocol inline: a
+complete null, Gaussian `lm`, 4 treatments, n = 10 per level,
+12 replicates, B = 99. It is a demonstration of the *method*, not
+evidence about the procedure — 12 replicates cannot estimate a 5%
+rate (MCSE ≈ 0.06 at p = 0.05, and the estimate can only take values
+in steps of 1/12).
+
+```{r v13-demo}
+set.seed(1301)
+nrep_demo <- 12
+false_split <- logical(nrep_demo)
+for (i in seq_len(nrep_demo)) {
+  d <- expand.grid(trt = factor(LETTERS[1:4]), rep = 1:10)
+  d$y <- rnorm(nrow(d), mean = 5, sd = 1)  # complete null: all means equal
+  m <- lm(y ~ trt, data = d)
+  sk <- SK(m, which = "trt", engine = "mvnorm", B = 99,
+           preflight = "none", seed = 1000 + i)
+  tab <- SK_table(sk)
+  false_split[i] <- length(unique(tab$SK.numeric.group)) > 1
+}
+p_hat <- mean(false_split)
+mcse <- sqrt(p_hat * (1 - p_hat) / nrep_demo)
+# Wald MCSE is 0 when p_hat is 0, so also report the rule-of-three
+# 95% upper bound for zero observed events: 3 / NREP.
+c(false_splits = sum(false_split), NREP = nrep_demo,
+  FWER_hat = p_hat, MCSE = mcse, rule_of_three_upper = 3 / nrep_demo)
+```
+
+**Interpretation.** The realized result is 0 false splits in 12
+replicates. The Wald MCSE is 0 — degenerate, because the formula
+vanishes at $\hat p = 0$ — and the rule-of-three 95% upper bound is
+0.25. In other words, 12 replicates cannot distinguish a true FWER
+of 0 from one of 0.25: the correct conclusion from this demonstration
+is "not enough information", not a number. Scale this loop up
+(NREP = 1000, B = 1999, parallel cores) and it becomes the
+confirmatory run. The frozen driver does exactly this, with the
+scenario grid of the next section.
+
+## Development run (NREP = 100, B = 499): what was found
+
+Executed 2026-12-08 on 4 cores in about 24 minutes. All scenarios
+100/100 requested replicates successful, except CLMM with 12 clusters
+(94–96/100; refit failures recorded, not hidden). Mean elapsed time
+per replicate was about 1–1.5 s. Selected results:
+
+### GEE: genuinely anti-conservative with few clusters
+
+| Scenario | Complete-null FWER (MCSE) |
+|---|---|
+| 12 clusters, exchangeable, robust | **0.27 (0.044)** |
+| 12 clusters, exchangeable, jackknife `fij` | **0.33 (0.047)** |
+| 12 clusters, exchangeable, jackknife `j1s` | **0.33 (0.047)** |
+| 12 clusters, exchangeable, naive | **0.24 (0.043)** |
+| 24 clusters, AR(1) | 0.16 (0.037) |
+| 48 clusters, independence | 0.10 (0.030) |
+| 40 clusters, binomial | 0.05 (0.022) |
+
+**Interpretation.** With 12 clusters the FWER is 0.24–0.33 — five to
+six times the nominal 0.05, and the excess is far beyond MCSE. The
+FWER falls as clusters increase (0.16 at 24, 0.10 at 48), which is the
+signature of an asymptotic sandwich estimator that has not yet
+converged, not of a coding error. **Consequence: do not claim FWER
+control for GEE with few clusters.** The jackknife estimators did not
+rescue the 12-cluster case (0.33, the worst values in the table).
+Under the alternative with 12 clusters, exact recovery was only
+0.65–0.66 (ARI 0.67–0.69) with over-segmentation 0.22–0.23: the
+procedure both splits noise and misses structure. The pilot run
+(NREP = 20, B = 199) had shown FWER = 1.0 for the jackknife variants;
+that was traced to a driver/covariance handling fault and corrected
+before this development run — the pilot numbers are superseded and
+must not be quoted.
+
+### Beta regression: nominal FWER, high power for means
+
+| Scenario | FWER (MCSE) | Exact recovery (MCSE) | Mean ARI |
+|---|---|---|---|
+| Null, n = 25 | 0.05 (0.022) | 0.95 | 0.95 |
+| Null, heterogeneous phi, n = 50 | 0.02 (0.014) | 0.98 | 0.98 |
+| Null, boundary, n = 60 | 0.07 (0.026) | 0.93 | 0.93 |
+| Alternative, n = 25 | — | 0.97 (0.017) | 0.97 |
+| Alternative, n = 50 | — | 0.93 (0.026) | 0.93 |
+
+FWER 0.02–0.07 is compatible with 0.05 within ~2 MCSE, and mean
+recovery is 0.93–0.97. **Exception — precision target:** grouping by
+precision under the alternative recovered the exact partition in only
+0.38 of replicates (MCSE 0.049, ARI 0.47, under-segmentation 0.25).
+That is low power, not excess false positives (null FWER for the
+precision target was 0.05). Report precision groupings as
+low-powered, not as evidence of equal precision.
+
+### Ordinal models and CLMM: low power where information is thin
+
+| Scenario | FWER (MCSE) | Exact recovery (MCSE) | Mean ARI |
+|---|---|---|---|
+| Ordinal null, n = 100 | 0.06 (0.024) | 0.94 | 0.94 |
+| Ordinal alt, n = 100 | — | 0.84 (0.037) | 0.91 |
+| Ordinal alt, n = 40 | — | 0.18 (0.038) | 0.53 |
+| Ordinal 3-category alt, n = 70 | — | 0.57 (0.050) | 0.75 |
+| Ordinal 7-category alt, n = 70 | — | 0.67 (0.047) | 0.82 |
+| CLMM null, 12 clusters | 0.117 (0.033) | 0.88 | 0.88 |
+| CLMM null, 36 clusters | 0.041 (0.020) | 0.96 | 0.96 |
+| CLMM alt, 12 clusters | — | 0.06 (0.025) | 0.43 |
+| CLMM alt, 36 clusters | — | 0.63 (0.049) | 0.78 |
+
+**Interpretation.** Null behaviour is acceptable (FWER 0.04–0.12,
+compatible with nominal given MCSE and the CLMM refit failures). The
+story is power: with n = 40 or 12 clusters, exact recovery collapses
+(0.18 and 0.06) and under-segmentation dominates (0.74 and 0.86) — the
+procedure usually finds too few groups, because an ordinal response
+with few observations carries little information about the partition.
+A null grouping from a small ordinal trial is weak evidence of
+equality; the simulation, not the p-value, says how weak.
+
+### GAM factor EMMs: nominal FWER, high recovery
+
+| Scenario | FWER (MCSE) | Exact recovery (MCSE) | Mean ARI |
+|---|---|---|---|
+| Null, n = 35 | 0.03 (0.017) | 0.97 | 0.97 |
+| Null, n = 80 | 0.03 (0.017) | 0.97 | 0.97 |
+| Alternative, n = 35 | — | 0.96 (0.020) | 0.96 |
+| Alternative, n = 80 | — | 0.95 (0.022) | 0.95 |
+
+GAM factor EMMs adjusted for smooth terms behaved well in this
+battery — but note the scope: these scenarios partition a factor with
+smooth adjustment, not smooth curves, and the nulls tested are the
+ones in the driver.
+
+## Pilot (NREP = 100) versus confirmatory (NREP = 1000)
+
+| | Pilot / development | Confirmatory |
+|---|---|---|
+| NREP | 20 (pilot), 100 (development) | **1000 — not executed** |
+| B | 199 / 499 | 1999 |
+| MCSE at p = 0.05 | 0.049 / 0.022 | 0.0069 |
+| What it can do | Detect gross failure (FWER 0.3); rank scenarios | Certify nominal control within ±0.014; separate 0.05 from 0.08 |
+| Cost | ~3 min / ~24 min (4 cores) | Several hours on this hardware |
+
+The development run is a **pilot**: it found the GEE failure and the
+low-power pockets, which is what a pilot is for. It cannot certify
+anything at the 0.05 level, because its MCSE (0.022) is nearly half
+the nominal rate. Any claim of the form "the procedure controls FWER
+at 0.05 for model class X" requires the confirmatory run, and the
+confirmatory run has not been executed. Do not upgrade pilot numbers
+into certification by omitting the MCSE.
+
+## What the development run does not cover
+
+* `lm`/`glm`/`glmerMod` operating characteristics under the Phase C
+  driver (covered for the bootstrap CI separately: coverage
+  0.931–0.935 at NREP = 400 — see `v11-bootstrap-uncertainty`).
+* GAMLSS functionals and `glmmTMB` components: no operating
+  characteristics measured; the end-to-end GAMLSS case is still
+  pending.
+* Interaction lists and `family.scope = "global"`: the driver covers
+  single analyses, not multi-analysis families.
+* Dependence-aware maxT/step-down control: not implemented, not
+  simulated.
+* Multiplatform execution: Linux + R 4.6.2 only.
+
+## How to read a simulation claim about this package
+
+1. Which run: pilot (NREP = 20), development (NREP = 100) or
+   confirmatory (NREP = 1000)? Only the last can certify a rate.
+2. Which scenarios: complete null, partial null, alternative — and
+   which model class, cluster count and sample size?
+3. Which metrics: FWER alone is not enough; exact recovery, ARI and
+   over/under-segmentation say what kind of error occurs.
+4. MCSE attached to every rate? Without it, a difference from
+   nominal is uninterpretable.
+5. Failure rates: how many replicates failed to fit, and were they
+   excluded or counted? (In the development run they were counted
+   in the `successful` column and excluded from rates only for the
+   affected scenario — see the driver's output files.)
+
+## References

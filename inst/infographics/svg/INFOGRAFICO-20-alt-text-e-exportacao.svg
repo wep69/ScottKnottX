@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 20 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="end">Graficos de publicacao</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Alt text e exportacao</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">A figura precisa ser legivel tambem em texto</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#000000" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">SK_plot_alt_text() gera a descricao textual da figura (grupos e letras) e SK_save_plot(alt.text =</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">TRUE) a grava num arquivo .alt.txt junto com a figura.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">SK_table() e a versao textual da particao: a mesma informacao das letras, em tabela.</text>
+<rect x="48" y="361" width="1104" height="430" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="395" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">Da figura ao texto alternativo (esquematico)</text>
+<rect x="74" y="473" width="300" height="110" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="224" y="519" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">Figura</text>
+<text x="224" y="551" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">SK_plot()</text>
+<line x1="378" y1="528" x2="434" y2="528" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="434" y1="528" x2="424" y2="534" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="434" y1="528" x2="424" y2="522" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="438" y="473" width="300" height="110" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="588" y="519" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">Alt text</text>
+<text x="588" y="551" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">SK_plot_alt_text()</text>
+<line x1="742" y1="528" x2="798" y2="528" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="798" y1="528" x2="788" y2="534" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="798" y1="528" x2="788" y2="522" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="802" y="473" width="300" height="110" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="952" y="519" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">Arquivo .alt.txt</text>
+<text x="952" y="551" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">SK_save_plot(alt.text = TRUE)</text>
+<rect x="74" y="663" width="1052" height="110" rx="8" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="98" y="705" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start" font-style="italic">“Grafico de pontos com intervalos: grupo a: A, B; grupo b: C; grupo c: D.”</text>
+<text x="98" y="739" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Exemplo de frase de alt text (esquematico).</text>
+<rect x="48" y="793" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="813" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="841" r="5" fill="#000000"/>
+<text x="76" y="847" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Alt text descreve os grupos, nao so o tipo de grafico.</text>
+<circle cx="54" cy="876" r="5" fill="#000000"/>
+<text x="76" y="882" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Guarde o .alt.txt com a figura: ele viaja junto na submissao.</text>
+<circle cx="54" cy="911" r="5" fill="#000000"/>
+<text x="76" y="917" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A tabela textual e o fallback acessivel quando a figura nao pode ser vista.</text>
+<rect x="48" y="948" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="968" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="976" width="231" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="164" y="1004" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_plot_alt_text()</text>
+<rect x="293" y="976" width="358" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="472" y="1004" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_save_plot(alt.text = TRUE)</text>
+<rect x="664" y="976" width="139" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="734" y="1004" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_table()</text>
+<text x="48" y="1044" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 19.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v02-interactions-publication-plots</text>
+</svg>

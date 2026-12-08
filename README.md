@@ -1,6 +1,6 @@
 # ScottKnottX
 
-**ScottKnottX 0.2.0** is an independent, GitHub-oriented extension of the
+**ScottKnottX 0.4.0** is an independent, GitHub-oriented extension of the
 Scott-Knott grouping workflow to model-based estimated marginal means and
 other distributional targets. It was derived from the public **ScottKnott
 1.4-0** CRAN code base and preserves the historical ANOVA/MSE engine through
@@ -15,29 +15,54 @@ implying that version 1.5 would be an upstream continuation.
 
 ### From GitHub (recommended)
 
-**Quick install** — fast, no vignettes reconstructed:
+Install `remotes` first if you do not have it yet:
 
 ```r
-# pak (recommended: fast binary installs)
-pak::pak("wep69/ScottKnottX")
+install.packages("remotes")
+```
 
-# remotes
+**Quick install** — fast, no vignettes rebuilt:
+
+```r
 remotes::install_github("wep69/ScottKnottX")
 ```
 
-**Full install** — rebuilds all 10 vignettes (slower, requires pandoc):
+**Full install** — rebuilds all 15 vignettes (slower, and requires
+[pandoc](https://pandoc.org/installing.html)):
 
 ```r
-# pak
-pak::pak("wep69/ScottKnottX", dependencies = TRUE)
-# Then rebuild vignettes manually:
-vignettes <- list.files(system.file("vignettes", package = "ScottKnottX"),
-                        pattern = "\\.Rmd$", full.names = TRUE)
-for (v in vignettes) rmarkdown::render(v, output_dir = tempdir())
-
-# remotes
 remotes::install_github("wep69/ScottKnottX", build_vignettes = TRUE)
 ```
+
+**Install all dependencies** — including every package listed in
+`Suggests` (used by the vignettes, the 3D views, the report bundle and
+the validation tools), and update packages you already have installed:
+
+```r
+remotes::install_github(
+  "wep69/ScottKnottX",
+  dependencies = TRUE,
+  build_vignettes = TRUE,
+  upgrade = "always"
+)
+```
+
+`upgrade = "always"` updates already-installed dependencies without
+asking. If you prefer to be asked before anything is updated, use the
+conservative alternative `upgrade = "ask"`. The quick and full installs
+above leave already-installed packages untouched unless a newer version
+is required by the package.
+
+### Alternative: pak
+
+```r
+pak::pak("wep69/ScottKnottX")
+```
+
+`pak` installs fast prebuilt binaries where available. It has no
+vignette switch: it installs the package without rebuilding the
+vignettes. To get the vignettes, use the `remotes` full install above
+with `build_vignettes = TRUE`.
 
 ### From CRAN (when available)
 
@@ -49,14 +74,83 @@ install.packages("ScottKnottX")
 
 ```r
 # pak
-pak::local_install("path/to/ScottKnottX_0.2.0.tar.gz")
+pak::local_install("path/to/ScottKnottX_0.4.0.tar.gz")
 
 # remotes
-remotes::install_local("path/to/ScottKnottX_0.2.0.tar.gz")
+remotes::install_local("path/to/ScottKnottX_0.4.0.tar.gz")
 
 # base R
-install.packages("path/to/ScottKnottX_0.2.0.tar.gz", repos = NULL, type = "source")
+install.packages("path/to/ScottKnottX_0.4.0.tar.gz", repos = NULL, type = "source")
 ```
+
+## Infographics
+
+The 24 infographics that accompany the vignettes are available as a
+single PDF atlas and as editable SVG files:
+
+* atlas — one PDF with all 24 infographics:
+  [inst/infographics/atlas-infograficos.pdf](inst/infographics/atlas-infograficos.pdf)
+* editable SVGs: [inst/infographics/svg/](inst/infographics/svg/)
+* index and catalogue:
+  [inst/infographics/indice.html](inst/infographics/indice.html) and
+  [inst/infographics/catalogo-infograficos.csv](inst/infographics/catalogo-infograficos.csv)
+
+Quantitative infographics use only frozen, sourced results from the
+validation runs; the remaining ones are schematic diagrams, marked as
+such in the atlas.
+
+## What is new in 0.4.0
+
+Version 0.4.0 adds eleven exported functions on top of 0.3.0,
+with no signature or default change to existing functions:
+
+* new consolidated outputs — `SK_consolidated_table()` (mvnorm
+  and bootstrap intervals side by side), `SK_forest_plot()`,
+  `SK_partition_stability()` with `SK_stability_plot()`,
+  `SK_emm_cov_heatmap()`, `SK_split_tree()`,
+  `SK_group_contrasts()` with `SK_contrast_plot()`;
+* new 3D views — `SK_interaction_surface_3d()` and
+  `SK_bootstrap_3d()`, interactive with `plotly` when installed,
+  static base-graphics fallback otherwise;
+* new `SK_report_bundle()` — a self-contained HTML report for
+  one or more analyses (partition, consolidated table, figures,
+  node tests, diagnostics, `sessionInfo()`); raw data only on
+  explicit opt-in;
+* five new vignettes (v10–v14), 24 SVG infographics with an atlas,
+  eight thematic cheatsheets, a Reference Companion, and an
+  Example Cookbook; see `NEWS.md` for the full list;
+* two legacy defect repairs: `boxplot()` now works on `lm` and
+  formula results, and `fl1`/`fl2` in `SK.nest.lm()` (and the
+  `aovlist`/`lmerMod` siblings) now accept level names as well
+  as indices;
+* `plotly`, `htmlwidgets`, and `base64enc` declared in `Suggests`.
+
+## What is new in 0.3.0
+
+Version 0.3.0 consolidates the `0.2.0.9000` development line. It is
+a minor release, not a patch release, because the API changed:
+
+* new `SK_bootstrap_ci()` — parametric bootstrap intervals
+  (percentile, normal, BCa) for estimated marginal means of `lm`,
+  `glm`, `negbin`, `lmerMod`, and `glmerMod` fits;
+* new `SK_plot_alt_text()` — the figure's alternative text,
+  generated from the plotted means table; `SK_save_plot()` writes
+  it to a `.alt.txt` sidecar by default;
+* `group.display = "brackets"` now works for interaction and
+  faceted plots (one bracket set per trace level / per panel);
+  bands are drawn below the data and labelled with group letters;
+  figures use the colourblind-safe Okabe-Ito palette by default;
+* constrained bootstrap extended to `gam` fits and to `betareg`
+  with `target = "link"`; it remains unavailable for `glmmTMB`,
+  GAMLSS derived functionals, `geeglm`, and ordinal models;
+* `SK.betareg()` now refuses `target = "quantile"` (`emmeans`
+  returns no standard errors for betareg quantile EMMs);
+* a degenerate-covariance guard: `SK()` stops instead of
+  partitioning when the EMM covariance is zero or non-finite;
+* known limits: GEE with few clusters is anti-conservative
+  (FWER 0.24–0.33 with 12 clusters in the Phase C development
+  run), so FWER control must not be claimed there; see `NEWS.md`
+  for the full list.
 
 ## What is new
 
@@ -84,7 +178,7 @@ The generalized layer adds:
 
 ## Phase A model extensions
 
-The `0.2.0.9000` development line adds adapters that use the same estimand +
+The `0.3.0` release includes adapters that use the same estimand +
 full-covariance partition engine as the earlier generalized methods:
 
 ```r
@@ -94,7 +188,10 @@ SK(gee_fit, which = "treatment", vcov.method = "robust")
 # Beta regression: different scientific targets
 SK(beta_fit, which = "treatment", target = "mean")
 SK(beta_fit, which = "treatment", target = "precision")
-SK(beta_fit, which = "treatment", target = "quantile", target.prob = 0.90)
+SK(beta_fit, which = "treatment", target = "link")
+# NOTE: target = "quantile" is refused for betareg since 0.3.0
+# (emmeans returns no standard errors for betareg quantile EMMs).
+# Quantile targets remain available for GAMLSS fits (see below).
 
 # Ordinal models
 SK(clm_fit, which = "treatment", target = "mean_class")
@@ -143,6 +240,16 @@ SK_diagnostics(sk)
 SK_plot(sk, group.display = "letters")
 SK_plot(sk, group.display = "bands")
 SK_plot(sk, group.display = "brackets")
+
+# Bootstrap intervals for the EMMs (new in 0.3.0; lm/glm/negbin/
+# lmerMod/glmerMod only)
+ci <- SK_bootstrap_ci(m, which = "trt", B = 199, seed = 1)
+print(ci)
+
+# Alt text for a figure (new in 0.3.0; SK_save_plot() also writes
+# it to a .alt.txt sidecar next to the figure)
+p <- SK_plot(sk, group.display = "letters")
+SK_plot_alt_text(p)
 ```
 
 ## Estimand matters
@@ -230,6 +337,21 @@ validation protocol in `inst/VALIDATION_LOCAL.md`.
 ## Validation
 
 Run the complete local protocol in `inst/VALIDATION_LOCAL.md` before scientific
-or public release. This source bundle was statically audited in an environment
-without R; dynamic `R CMD check`, vignettes, optional-model tests, and Monte
-Carlo validation must be executed on a local R installation.
+or public release. The code in this release was validated in the
+Phase 6 consolidation run (2026-12-08, R 4.6.2): `R CMD build`
+passed (tarball `ScottKnottX_0.4.0.tar.gz`; the SHA-256 is in
+`release/ScottKnottX_0.4.0.tar.gz.sha256` and in
+`working/FASE6-consolidacao.md`);
+`R CMD check --as-cran` 0 ERROR, 0 WARNING, 2 NOTEs (slow example
+`SK_stability_plot`, about 6.7 s; HTML manual validation skipped, no
+`tidy`/`V8` in this environment); testthat `[ FAIL 0 | WARN 2 |
+SKIP 0 | PASS 614 ]` (one expected warning, `SK_preflight()`
+status `review` for `glmerMod`; one environmental `timedatectl`
+warning); all 15 vignettes built and rebuilt in the check;
+manual PDF OK. Re-run the protocol against the
+`0.4.0` tarball before tagging the release, and record the results
+in the template at the end of `inst/VALIDATION_LOCAL.md`. The
+previous release (0.3.0) was validated in the Phase 5 final run:
+`R CMD check --as-cran` 0 ERROR, 0 WARNING, 1 NOTE; testthat 405
+passed, 0 failed, 1 expected warning; all 10 vignettes built and
+rebuilt in the check.

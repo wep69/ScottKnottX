@@ -1,0 +1,11 @@
+"level1","level2","same.group.observed","stability","B.used"
+"E","D",TRUE,0.939698492462312,199
+"E","C",TRUE,0.618090452261307,199
+"E","A",FALSE,0,199
+"E","B",FALSE,0,199
+"D","C",TRUE,0.603015075376884,199
+"D","A",FALSE,0,199
+"D","B",FALSE,0,199
+"C","A",FALSE,0,199
+"C","B",FALSE,0,199
+"A","B",TRUE,0.944723618090452,199

@@ -1,4 +1,6 @@
-SK.lmerMod_legacy <- function(x,
+# Historical MSE-based engine for `lmerMod` objects. Internal helper, not an
+# S3 method: called directly by the dispatch layer; see SK.formula.R.
+.sk_legacy_lmerMod <- function(x,
                        which     = NULL,
                        fl1       = NULL,
                        fl2       = NULL,

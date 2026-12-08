@@ -12,7 +12,10 @@ plot.SK.generalized <- function(x, ...) {
 
 print.SK.by <- function(x, digits = 4L, ...) {
   cat("Generalized Scott-Knott clustering by:", paste(x$by, collapse = ", "), "\n")
-  cat("Engine:", x$engine, " | significance level:", x$sig.level, "\n\n")
+  cat("Engine:", x$engine, " | significance level:", x$sig.level, "\n")
+  approx <- unique(unlist(lapply(x$strata, function(s) s$estimand$covariance.approximation)))
+  if (length(approx)) cat("Covariance approximation:", paste(approx, collapse = "; "), "\n")
+  cat("\n")
   for (nm in names(x$strata)) {
     cat("===== ", nm, " =====\n", sep = "")
     print(x$strata[[nm]]$table, digits = digits, ...)

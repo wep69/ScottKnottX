@@ -33,7 +33,7 @@ test_that("GEE interaction decomposition works within time", {
   expect_s3_class(z$analyses[[1]], "SK.by")
 })
 
-test_that("betareg adapter supports mean, precision, variance, and quantile targets", {
+test_that("betareg adapter supports mean, precision, and variance targets and refuses quantile", {
   skip_if_not_installed("betareg")
   set.seed(2003)
   d <- expand.grid(trt = factor(LETTERS[1:4]), rep = 1:35)
@@ -44,11 +44,15 @@ test_that("betareg adapter supports mean, precision, variance, and quantile targ
   a <- SK(m, which = "trt", target = "mean", B = 99, preflight = "none", seed = 204)
   p <- SK(m, which = "trt", target = "precision", B = 99, preflight = "none", seed = 205)
   v <- SK(m, which = "trt", target = "variance", B = 99, preflight = "none", seed = 206)
-  q <- SK(m, which = "trt", target = "quantile", target.prob = .90,
-          B = 99, preflight = "none", seed = 207)
-  expect_true(all(vapply(list(a, p, v, q), inherits, logical(1), "SK.generalized")))
-  expect_equal(q$target, "quantile")
-  expect_equal(q$estimand$reference.grid$emm.args$quantile, .90)
+  # emmeans returns SE = NA for betareg quantile EMMs, so there is no
+  # covariance matrix to calibrate the partition; the target is refused
+  # explicitly instead of partitioning noise (see working/logs/
+  # 24i-betareg-quantile-vcov.R/.log).
+  expect_error(
+    SK(m, which = "trt", target = "quantile", target.prob = .90,
+       B = 99, preflight = "none", seed = 207),
+    "no standard errors")
+  expect_true(all(vapply(list(a, p, v), inherits, logical(1), "SK.generalized")))
 })
 
 test_that("clm adapter can partition class probabilities and mean class", {
@@ -68,6 +72,33 @@ test_that("clm adapter can partition class probabilities and mean class", {
   expect_s3_class(pr, "SK.generalized")
   expect_s3_class(allpr, "SK.by")
   expect_true(nrow(SK_table(pr)) == 4)
+})
+
+test_that("clm probability for one category matches the per-category analysis", {
+  skip_if_not_installed("ordinal")
+  set.seed(2004)
+  d <- expand.grid(trt = factor(LETTERS[1:4]), rep = 1:60)
+  eta <- c(-1.1, -.4, .5, 1.2)[d$trt] + rlogis(nrow(d), 0, 1)
+  d$score <- ordered(cut(eta, breaks = c(-Inf, -.8, -.1, .6, 1.3, Inf), labels = 1:5))
+  m <- ordinal::clm(score ~ trt, data = d, link = "logit")
+  # Regression test: `category` used to be passed via `at`, which emmeans
+  # silently ignores for the response pseudo-factor, so every treatment
+  # returned the marginal probability 1/5 with near-zero/NaN standard
+  # errors and the partition split noise. The single-category analysis
+  # must now agree with the corresponding stratum of the all-categories
+  # analysis, with finite standard errors and no warnings.
+  pr <- expect_no_warning(
+    SK(m, which = "trt", target = "probability", category = "5", B = 99,
+       preflight = "none", seed = 209))
+  allpr <- SK(m, which = "trt", target = "probability", B = 99,
+              preflight = "none", seed = 210)
+  expect_s3_class(pr, "SK.generalized")
+  tab <- SK_table(pr)
+  expect_true(all(is.finite(tab$SE)))
+  expect_true(all(tab$prob > 0 & tab$prob < 1))
+  stratum5 <- allpr$strata[["5"]]
+  expect_equal(tab$prob, stratum5$table$prob[match(tab$trt, stratum5$table$trt)])
+  expect_equal(tab$SE, stratum5$table$SE[match(tab$trt, stratum5$table$trt)])
 })
 
 test_that("clmm adapter supports ordinal mixed models", {

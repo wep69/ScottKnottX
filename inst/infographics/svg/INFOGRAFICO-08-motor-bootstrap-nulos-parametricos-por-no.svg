@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 08 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="end">Motores: mvnorm / bootstrap / chisq</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Motor bootstrap: nulos parametricos por no</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Reamostrar sob o nulo restrito, em vez de aproximar por MVN</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#009E73" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O motor bootstrap reamostra respostas sob o modelo ajustado com as medias do no igualadas (nulo</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">restrito), reajusta o modelo e recalcula a estatistica em cada replica.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">E mais custoso que o mvnorm, mas nao depende da aproximacao pela normal multivariada.</text>
+<rect x="48" y="361" width="1104" height="420" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="395" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">Motor bootstrap: nulo parametrico por no (esquematico)</text>
+<rect x="74" y="473" width="320" height="100" rx="8" fill="#EAF3FA" stroke="#009E73" stroke-width="1.5"/>
+<text x="234" y="515" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="middle">1  Ajuste restrito</text>
+<text x="234" y="545" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="middle">medias do no igualadas</text>
+<line x1="398" y1="523" x2="434" y2="523" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="434" y1="523" x2="424" y2="529" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="434" y1="523" x2="424" y2="517" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="438" y="473" width="320" height="100" rx="8" fill="#EAF3FA" stroke="#009E73" stroke-width="1.5"/>
+<text x="598" y="515" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="middle">2  simulate()</text>
+<text x="598" y="545" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="middle">novas respostas sob o nulo</text>
+<line x1="762" y1="523" x2="798" y2="523" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="798" y1="523" x2="788" y2="529" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="798" y1="523" x2="788" y2="517" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="802" y="473" width="320" height="100" rx="8" fill="#EAF3FA" stroke="#009E73" stroke-width="1.5"/>
+<text x="962" y="515" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="middle">3  update() + EMMs</text>
+<text x="962" y="545" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="middle">reajuste por replica</text>
+<line x1="600" y1="573" x2="600" y2="643" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="600" y1="643" x2="594" y2="633" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="600" y1="643" x2="606" y2="633" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="74" y="643" width="1052" height="96" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="600" y="685" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="bold" text-anchor="middle">Distribuicao nula da estatistica de split  →  p-valor do no</text>
+<text x="600" y="717" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="middle">B replicas (padrao B = 999 em SK_bootstrap_ci(); o motor usa B proprio)</text>
+<rect x="48" y="783" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="803" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="831" r="5" fill="#009E73"/>
+<text x="76" y="837" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nem toda classe aceita o bootstrap de particao: glmmTMB, GEE e ordinal sao recusados com erro</text>
+<text x="76" y="866" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">explicito.</text>
+<circle cx="54" cy="895" r="5" fill="#009E73"/>
+<text x="76" y="901" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">betareg aceita so com target = “link”; gam aceita.</text>
+<circle cx="54" cy="930" r="5" fill="#009E73"/>
+<text x="76" y="936" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nao confundir com SK_bootstrap_ci(): ali o bootstrap gera intervalos de estimativa, nao o</text>
+<text x="76" y="965" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">p-valor do no.</text>
+<rect x="48" y="996" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="1016" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1024" width="300" height="40" rx="8" fill="#EAF3FA" stroke="#009E73" stroke-width="1.5"/>
+<text x="198" y="1052" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK(engine = &quot;bootstrap&quot;)</text>
+<rect x="362" y="1024" width="220" height="40" rx="8" fill="#EAF3FA" stroke="#009E73" stroke-width="1.5"/>
+<text x="472" y="1052" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK_bootstrap_ci()</text>
+<text x="48" y="1092" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 07, 21.</text>
+<rect x="48" y="1118" width="1104" height="92" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1152" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1152" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">O bootstrap de particao reamostra sob o nulo do no; o de SK_bootstrap_ci()</text>
+<text x="218" y="1178" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">reamostra sob o modelo ajustado. Sao usos diferentes.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v00-generalized-models, v08-validation-simulation</text>
+</svg>

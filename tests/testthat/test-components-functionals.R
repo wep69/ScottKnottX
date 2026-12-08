@@ -33,3 +33,31 @@ test_that("GAMLSS derived functionals are available with approximation metadata"
   expect_true(all(is.finite(SK_table(med)$emmean)))
   expect_true(all(SK_table(exc)$emmean >= 0 & SK_table(exc)$emmean <= 1))
 })
+
+test_that("GAMLSS models fitted inside a function do not leak data into the global environment", {
+  skip_if_not_installed("gamlss")
+  skip_if_not_installed("gamlss.dist")
+  before <- ls(envir = .GlobalEnv)
+  search_before <- search()
+  fit_inside <- function() {
+    d <- expand.grid(trt = factor(LETTERS[1:3]), rep = 1:12)
+    set.seed(1401)
+    d$y <- rnorm(nrow(d), c(5, 5, 8)[d$trt], 1)
+    m <- gamlss::gamlss(y ~ trt, sigma.formula = ~ trt,
+                         family = gamlss.dist::NO, data = d, trace = FALSE)
+    z <- SK(m, which = "trt", target = "parameter", B = 99,
+            preflight = "none", seed = 134)
+    # The user's model object must be untouched: its call still names
+    # the local data frame, which only exists in this function's frame.
+    stopifnot(identical(m$call$data, quote(d)))
+    z
+  }
+  z <- fit_inside()
+  expect_s3_class(z, "SK.generalized")
+  expect_true(all(is.finite(SK_table(z)$emmean)))
+  # The local data frame must not have been copied to the global environment,
+  # and the temporary search-path entry must have been detached.
+  expect_false("d" %in% ls(envir = .GlobalEnv))
+  expect_equal(setdiff(ls(envir = .GlobalEnv), before), character(0))
+  expect_equal(search(), search_before)
+})

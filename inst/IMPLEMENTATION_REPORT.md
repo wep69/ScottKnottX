@@ -233,10 +233,10 @@ supply the resulting EMM vector and covariance matrix to the common engine.
 Four focused vignettes were added to the six existing generalized-method
 vignettes:
 
-1. `gee-and-correlated-data`;
-2. `beta-regression`;
-3. `ordinal-models`;
-4. `gam-and-nonlinear-adjustment`.
+1. `v05-gee-and-correlated-data`;
+2. `v03-beta-regression`;
+3. `v04-ordinal-models`;
+4. `v06-gam-and-nonlinear-adjustment`.
 
 The 10-vignette set uses one shared `references.bib`. The new documents explain
 estimand semantics, covariance choices, interaction decomposition, plotting and

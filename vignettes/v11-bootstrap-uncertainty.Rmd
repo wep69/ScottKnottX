@@ -1,0 +1,241 @@
+---
+title: "Bootstrap Uncertainty: Intervals, Engines and Limits"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Bootstrap Uncertainty: Intervals, Engines and Limits}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(ScottKnottX)
+```
+
+## Two different bootstraps — do not confuse them
+
+`ScottKnottX` contains two parametric bootstraps with different jobs
+[@DavisonHinkley1997]:
+
+| Bootstrap | Resamples under | Answers | Entry point |
+|---|---|---|---|
+| Constrained bootstrap engine | The **node null** ($A\boldsymbol\beta = 0$ for the tested node) | Should this node split? | `SK(engine = "bootstrap")` |
+| Bootstrap confidence intervals | The **fitted model** (simulate, refit, recompute EMMs) | How precisely is each mean estimated? | `SK_bootstrap_ci()` |
+
+The first calibrates a test; the second intervals an estimate. A
+confidence interval from `SK_bootstrap_ci()` must never be used as the
+split criterion, and a split p-value must never be quoted as a measure of
+the precision of a mean.
+
+Prerequisites: `v00-generalized-models` (engines) and
+`v01-estimands-scales-reference-grids` (scales). All examples below use
+small `B` so the vignette renders quickly; production analyses should use
+larger `B` (see "Choosing B").
+
+## Bootstrap confidence intervals for the EMMs
+
+```{r v11-data}
+set.seed(1101)
+d <- expand.grid(trt = factor(LETTERS[1:4]), rep = 1:10)
+d$y <- rnorm(nrow(d), c(2, 2, 5, 8)[d$trt], 1)
+m <- lm(y ~ trt, data = d)
+```
+
+`SK_bootstrap_ci()` simulates new responses from the fitted model,
+refits, and recomputes the EMMs in each replicate. It returns one row per
+level with a bootstrap standard error and percentile, normal and BCa
+intervals.
+
+```{r v11-ci}
+ci <- SK_bootstrap_ci(m, which = "trt", B = 199, seed = 1101)
+ci
+```
+
+**Interpretation.** Three interval types are reported because they
+disagree in small samples, and the disagreement is informative:
+
+* **Percentile** — the empirical quantiles of the bootstrap distribution.
+  Simple and robust, but first-order accurate only.
+* **Normal** — estimate $\pm z \times$ bootstrap SE. Behaves well when
+  the bootstrap distribution is roughly symmetric.
+* **BCa** — bias-corrected and accelerated; adjusts for median bias and
+  skewness. It needs a jackknife acceleration constant (one refit per
+  observation), so it is attempted only when $n \le 150$ and
+  `B.used >= 99`; when it cannot be computed it stays `NA` with the
+  reason recorded in `bca.note`, never invented.
+
+If the three intervals agree closely, the choice hardly matters. If the
+BCa interval is shifted relative to the percentile interval, say so and
+prefer the BCa interval — that shift is the bootstrap telling you the
+sampling distribution is skewed. Failed refits are discarded and counted
+in the `B.failed` attribute; fewer than two valid replicates is an error,
+not a silent result. The user's random-number state is restored
+afterwards, and the seed is recorded in the result attributes.
+
+## Coverage: what the package's own simulation found
+
+Intervals were validated by simulation, not by assertion. Gaussian `lm`,
+true means 2/2/5/8, $\sigma = 1$, n = 10 per level, B = 199,
+`bca = FALSE`, 95% level:
+
+| Run | NREP | Percentile coverage (MCSE) | Normal coverage (MCSE) |
+|---|---|---|---|
+| Main | 100 | 0.945 (0.023) | 0.953 (0.021) |
+| Confirmation, other seed | 400 | **0.931 (0.013)** | **0.935 (0.012)** |
+
+The confirmation run puts every level inside [0.90, 0.98] (0.927–0.938).
+Coverage of 0.931–0.935 sits about 1.5 MCSE below 0.95, consistent with
+the mild first-order under-coverage of the percentile bootstrap at n = 10
+per group. **Practical consequence:** with about 10 observations per
+group, treat a nominal 95% bootstrap interval as approximately 93%
+coverage, and do not over-interpret a borderline exclusion of a value.
+BCa coverage, and coverage for `glm` and `glmerMod`, were not measured in
+that simulation and are not claimed here.
+
+## MVN calibration versus constrained bootstrap
+
+For a fitted analysis, compare the two split engines directly:
+
+```{r v11-sens}
+sens <- SK_sensitivity(
+  m,
+  which = "trt",
+  methods = c("mvnorm", "bootstrap"),
+  B = 199,
+  seed = 1101
+)
+sens
+```
+
+**Interpretation.** `SK_sensitivity()` reports exact-partition agreement
+and pairwise co-membership agreement, plus `divergent.nodes`: the nodes
+where the accept/reject decision differs between engines, with p-values
+and `B.used`. No divergent nodes and identical partitions mean the
+grouping is insensitive to the calibration engine for this data set.
+Divergent nodes mean the data are in a finite-sample grey zone: report
+both partitions, the `B.used`/MCSE of each, and the fact of the
+disagreement. The same comparison exists for `glmerMod` fits and, with
+`df.method` variants, for `lmerMod` fits.
+
+A Poisson `glm` example, where the bootstrap engine is also available:
+
+```{r v11-glm}
+set.seed(1102)
+dg <- expand.grid(trt = factor(LETTERS[1:4]), rep = 1:15)
+dg$y <- rpois(nrow(dg), c(3, 3.2, 6.5, 9)[dg$trt])
+mg <- glm(y ~ trt, family = poisson(), data = dg)
+ci_g <- SK_bootstrap_ci(mg, which = "trt", B = 199, seed = 1102, bca = FALSE)
+ci_g
+sk_g_boot <- SK(mg, which = "trt", engine = "bootstrap", B = 199, seed = 1102)
+SK_table(sk_g_boot)
+```
+
+## Beta regression: bootstrap only on the link target
+
+For `betareg`, the constrained bootstrap is available **only** for
+`target = "link"`, because only there does the EMM linear-function matrix
+align with the mean-model coefficients. `SK_bootstrap_ci()` itself does
+not support `betareg` at all (see the limits table below).
+
+```{r v11-beta, eval=requireNamespace("betareg", quietly = TRUE)}
+set.seed(1103)
+db <- expand.grid(trt = factor(LETTERS[1:4]), rep = 1:45)
+mu <- c(.22, .27, .54, .78)[db$trt]
+phi <- c(18, 35, 14, 45)[db$trt]
+db$prop <- rbeta(nrow(db), mu * phi, (1 - mu) * phi)
+mb <- betareg::betareg(prop ~ trt | trt, data = db)
+sk_b_boot <- SK(mb, which = "trt", target = "link",
+                engine = "bootstrap", B = 199, seed = 1103)
+SK_table(sk_b_boot)
+```
+
+Requesting the bootstrap engine with any other betareg target fails
+early, naming the supported target and the engine to use instead — it
+does not silently fall back to MVN calibration.
+
+## Limits by model class
+
+The bootstrap is refused where it cannot be done safely, with an explicit
+error instead of a silent substitution. This table is the contract; if a
+cell changes in a later version, the error message is the authority, not
+this vignette.
+
+| Class | `SK(engine = "bootstrap")` | `SK_bootstrap_ci()` | Reason when unavailable |
+|---|---|---|---|
+| `lm`, `glm`, `glm.nb` | Yes | Yes | — |
+| `lmerMod`, `glmerMod` | Yes | Yes | — |
+| `gam` | Yes | No | `SK_bootstrap_ci()` supports only lm/glm/negbin/lmerMod/glmerMod |
+| `betareg` | Only `target = "link"` | No | EMM linear functions align with mean-model coefficients only on the link target; `simulate.betareg()` reads the mean from fitted values, not from coefficients |
+| `glmmTMB` | No | No | No stable coefficient map: `linfct` of cond/zi/disp share the same bare names and cannot be told apart; `response`/`cmean` are nonlinear functions; `simulate.glmmTMB()` has no `newparams`, so it ignores constrained values |
+| GAMLSS | No | No | Multi-parameter functionals with no stable constrained-coefficient injection; MVN grouping with the block-diagonal covariance approximation is the supported route |
+| `geeglm` | No | No | A cluster bootstrap does not impose the node null; no null-centred version has been validated |
+| `clm`, `clmm` | No | No | `ordinal` provides no `simulate()` method, and probability targets are nonlinear in the coefficients |
+
+For the refused classes, use `engine = "mvnorm"` and, where available,
+`SK_sensitivity()` across covariance choices (for GEE: robust, naive and
+jackknife estimators) as the finite-sample check instead of a bootstrap.
+
+```{r v11-refusal, eval=FALSE}
+# Both fail with an explicit error; neither falls back silently.
+SK(geeglm_fit, which = "trt", engine = "bootstrap")
+SK(clm_fit, which = "trt", engine = "bootstrap")
+```
+
+## Mixed models: the bootstrap is unconditional
+
+For `lmerMod`/`glmerMod`, `stats::simulate()` draws new random effects
+from their estimated distribution. That is an **unconditional**
+parametric bootstrap, and it matches the population-level EMM estimand:
+the intervals describe the marginal means over the random-effects
+distribution, not the means conditional on the observed clusters. If the
+scientific question is conditional on the observed blocks, the bootstrap
+interval answers a different question — state which one is reported.
+
+## Choosing B, and what B.used / B.failed / MCSE mean
+
+* `B` is the number of replicates requested; `B.used` is how many were
+  valid. Replicates whose refit fails are discarded and counted in
+  `B.failed`. A large `B.failed` relative to `B` is a model-stability
+  warning: investigate the fit before trusting the intervals.
+* For `SK(engine = "bootstrap")`, Monte Carlo sampling is adaptive
+  (`mc.control`: `min.B`, `max.B`, `batch`, `target.mcse`); it stops when
+  the MCSE target and decision-stability criteria are met, and reports
+  `B.used` and MCSE per node. A fixed size is available with `B`
+  (`B = 4999` equals `min.B = max.B = 4999`).
+* For `SK_bootstrap_ci()`, `B` is fixed. As a rule of thumb, B = 199 is
+  enough to see the shape of the bootstrap distribution in a vignette;
+  B = 999 is the default and a reasonable production minimum for
+  percentile intervals; BCa needs `B.used >= 99` and is more stable with
+  B in the thousands. Interval endpoints move with B — report B, the
+  seed and `B.used` alongside the intervals, or the numbers are not
+  reproducible.
+* With `averaging.scale = "model"` the EMMs are linear functions of the
+  coefficients, so each replicate is evaluated by matrix multiplication
+  (about 15x faster than rebuilding the grid; verified against grid
+  rebuilding to 1e-6). With `averaging.scale = "response"` the grid is
+  rebuilt in every replicate and the computation is slower.
+
+## Common mistakes
+
+* **Reading a bootstrap CI as a grouping.** Overlapping 95% intervals
+  do not imply "same group" and non-overlapping intervals do not imply
+  "different group". Grouping is a calibrated recursive test; intervals
+  describe estimation precision.
+* **Reporting B = 199 intervals as if B did not matter.** Endpoints are
+  Monte Carlo quantities. Report B, seed, `B.used` and `B.failed`.
+* **Asking for BCa with n > 150.** It is skipped with a note, not
+  computed approximately. Set `bca = FALSE` explicitly for large n.
+* **Expecting the bootstrap where it is refused.** `glmmTMB`, GAMLSS,
+  GEE and ordinal fits refuse `engine = "bootstrap"` by design; the
+  error message names the alternative. Do not work around it by
+  hand-rolling a resampling scheme unless that scheme is itself
+  validated.
+* **Treating MVN/bootstrap agreement as validation.** Agreement between
+  two calibrations of the same fitted model says nothing about whether
+  the model is right. Model validity is checked by `SK_preflight()` and
+  domain diagnostics; procedure validity by simulation
+  (`v13-validation-simulation`).
+
+## References

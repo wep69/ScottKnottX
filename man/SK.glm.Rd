@@ -94,3 +94,16 @@
 \description{
 Scott-KnottX for generalized linear models
 }
+\value{
+An object of class \code{SK.generalized} with the partition, the
+means table, node statistics and estimand metadata; see
+\code{\link{SK_table}} and \code{\link{SK_diagnostics}}.
+}
+\examples{
+set.seed(601)
+d <- expand.grid(trt = factor(LETTERS[1:4]), rep = 1:12)
+d$y <- rpois(nrow(d), c(3, 3.2, 6, 9)[d$trt])
+m <- glm(y ~ trt, poisson(), data = d)
+sk <- SK(m, which = "trt", B = 99, seed = 1)
+SK_table(sk)
+}

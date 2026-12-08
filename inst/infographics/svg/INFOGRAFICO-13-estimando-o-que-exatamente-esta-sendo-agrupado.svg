@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 13 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#9C4A78" font-weight="bold" text-anchor="end">Estimandos e escalas</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Estimando: o que exatamente esta sendo agrupado</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Mudar o alvo muda a pergunta — e pode mudar a particao</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#CC79A7" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O estimando e definido pelo alvo (target) e pelo componente (component): media, precisao,</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">variancia, quantil, probabilidade, latente e outros, conforme a familia.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cada alvo e uma pergunta diferente sobre o mesmo ajuste. A particao de um alvo nao vale para</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">outro.</text>
+<rect x="48" y="390" width="1104" height="460" rx="10" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="74" y="424" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#555555" font-weight="bold" text-anchor="start">Alvos por familia de modelo (esquematico)</text>
+<text x="74" y="492" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">betareg</text>
+<rect x="298" y="466" width="78" height="44" rx="8" fill="#F7F7F7" stroke="#0072B2" stroke-width="1.5"/>
+<text x="337" y="496" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">mean</text>
+<rect x="388" y="466" width="133" height="44" rx="8" fill="#F7F7F7" stroke="#0072B2" stroke-width="1.5"/>
+<text x="454" y="496" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">precision</text>
+<rect x="533" y="466" width="122" height="44" rx="8" fill="#F7F7F7" stroke="#0072B2" stroke-width="1.5"/>
+<text x="594" y="496" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">variance</text>
+<text x="74" y="564" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#E69F00" font-weight="bold" text-anchor="start">clm / clmm</text>
+<rect x="298" y="538" width="100" height="44" rx="8" fill="#F7F7F7" stroke="#E69F00" stroke-width="1.5"/>
+<text x="348" y="568" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">latent</text>
+<rect x="410" y="538" width="155" height="44" rx="8" fill="#F7F7F7" stroke="#E69F00" stroke-width="1.5"/>
+<text x="488" y="568" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">probability</text>
+<rect x="577" y="538" width="276" height="44" rx="8" fill="#F7F7F7" stroke="#E69F00" stroke-width="1.5"/>
+<text x="715" y="568" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">cumulative_probability</text>
+<rect x="865" y="538" width="144" height="44" rx="8" fill="#F7F7F7" stroke="#E69F00" stroke-width="1.5"/>
+<text x="937" y="568" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">mean_class</text>
+<text x="74" y="636" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">glmmTMB</text>
+<rect x="298" y="610" width="78" height="44" rx="8" fill="#F7F7F7" stroke="#009E73" stroke-width="1.5"/>
+<text x="337" y="640" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">cond</text>
+<rect x="388" y="610" width="56" height="44" rx="8" fill="#F7F7F7" stroke="#009E73" stroke-width="1.5"/>
+<text x="416" y="640" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">zi</text>
+<rect x="456" y="610" width="78" height="44" rx="8" fill="#F7F7F7" stroke="#009E73" stroke-width="1.5"/>
+<text x="495" y="640" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">disp</text>
+<rect x="546" y="610" width="122" height="44" rx="8" fill="#F7F7F7" stroke="#009E73" stroke-width="1.5"/>
+<text x="607" y="640" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">response</text>
+<rect x="680" y="610" width="89" height="44" rx="8" fill="#F7F7F7" stroke="#009E73" stroke-width="1.5"/>
+<text x="724" y="640" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">cmean</text>
+<text x="74" y="708" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">GAMLSS</text>
+<rect x="298" y="682" width="56" height="44" rx="8" fill="#F7F7F7" stroke="#D55E00" stroke-width="1.5"/>
+<text x="326" y="712" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">mu</text>
+<rect x="366" y="682" width="89" height="44" rx="8" fill="#F7F7F7" stroke="#D55E00" stroke-width="1.5"/>
+<text x="410" y="712" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">sigma</text>
+<rect x="467" y="682" width="56" height="44" rx="8" fill="#F7F7F7" stroke="#D55E00" stroke-width="1.5"/>
+<text x="495" y="712" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">nu</text>
+<rect x="535" y="682" width="67" height="44" rx="8" fill="#F7F7F7" stroke="#D55E00" stroke-width="1.5"/>
+<text x="568" y="712" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">tau</text>
+<rect x="614" y="682" width="166" height="44" rx="8" fill="#F7F7F7" stroke="#D55E00" stroke-width="1.5"/>
+<text x="697" y="712" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="middle">+ funcionais</text>
+<text x="74" y="780" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start" font-style="italic">target = o que agrupar; component = de qual parte do modelo. Mudar o alvo muda a pergunta.</text>
+<rect x="48" y="852" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="872" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="900" r="5" fill="#CC79A7"/>
+<text x="76" y="906" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Declare o alvo antes de interpretar as letras.</text>
+<circle cx="54" cy="935" r="5" fill="#CC79A7"/>
+<text x="76" y="941" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">betareg: agrupe por media, precisao ou variancia — o alvo quantil e recusado (ver infografico</text>
+<text x="76" y="970" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">06).</text>
+<circle cx="54" cy="999" r="5" fill="#CC79A7"/>
+<text x="76" y="1005" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">GAMLSS: alem dos parametros, ha funcionais derivados (media, mediana, quantil, variancia,</text>
+<text x="76" y="1034" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">excedencia).</text>
+<rect x="48" y="1065" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="1085" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1093" width="208" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="152" y="1121" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK(target = ...)</text>
+<rect x="270" y="1093" width="242" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="391" y="1121" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">SK(component = ...)</text>
+<text x="48" y="1161" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 14, 15.</text>
+<rect x="48" y="1187" width="1104" height="92" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1221" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1221" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nao compare particoes de alvos diferentes como se fossem a mesma analise.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">ScottKnottX 0.3.0  ·  inst/infographics  ·  Vinheta(s): v01-estimands-scales-reference-grids</text>
+</svg>
