@@ -290,7 +290,31 @@ z <- SK_interaction(
   engine = "mvnorm",
   seed = 2026
 )
+
+# Group letters: SK_table() on an SK.list returns one table per
+# analysis; here the treatment simple effect (analysis 1)
+SK_table(z)[["treatment | environment:dose"]]
+
+# Figure: treatment means with 95% intervals and group letters,
+# faceted by environment and dose (analysis 1 is the default)
+p <- SK_plot(z, group.display = "letters")
+p
 ```
+
+```text
+# treatment | environment:dose (estimated marginal means, group)
+# E1, high: C 19.06 a, B 13.26 b, A 11.28 b
+# E1, low:  C 14.64 a, B 12.09 b, A 10.41 b
+# E2, high: C 19.06 a, B 13.79 b, A 12.71 b
+# E2, low:  C 15.06 a, B 12.78 b, A  9.43 c
+```
+
+The figure plots the 12 treatment means with their 95% intervals,
+faceted by environment and dose, with the group letters above the
+intervals. Treatment C is alone in group a in every stratum; A and B
+share group b, except in E2 at low dose, where A alone is group c.
+`SK_plot(z, analysis = 2L)` plots the dose simple effect and
+`analysis = 3L` the treatment-by-dose cells.
 
 For global scope, `ScottKnottX` computes a conservative candidate-node family
 size across the analyses requested in the list and uses a common adjusted alpha.
@@ -316,7 +340,26 @@ sk_q <- SK(gamlss_fit, which = "treatment",
 
 sk_exc <- SK(gamlss_fit, which = "treatment",
              target = "exceedance", threshold = 100)
+
+# Group letters for both targets
+SK_table(sk_q)
+SK_table(sk_exc)
+
+# Figures: estimates with 95% intervals and group letters
+p_q <- SK_plot(sk_q, group.display = "letters")
+p_q
+p_exc <- SK_plot(sk_exc, group.display = "letters")
+p_exc
 ```
+
+```text
+# 0.90 quantile: C 197.23 a, B 108.83 b, A 76.71 c
+# P(Y > 100):   C 0.526 a, B 0.144 b, A 0.018 c
+```
+
+Both figures plot the three treatment estimates with their 95%
+intervals and the group letters above them; the three treatments fall
+in three separate groups for both targets.
 
 Derived GAMLSS targets are computed as functionals of natural-scale parameter
 EMMs. Their covariance currently combines parameter-specific EMM covariance
