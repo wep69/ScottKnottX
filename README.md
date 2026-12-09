@@ -263,6 +263,22 @@ links. `ScottKnottX` stores these choices in every generalized result.
 ## Interaction decomposition and global family scope
 
 ```r
+# Self-contained simulated data: treatment (3 levels) x dose (2 levels)
+# in two environments, 12 replicates per cell. The response has a
+# treatment effect, a dose effect and a treatment-by-dose interaction.
+set.seed(2026)
+d <- expand.grid(treatment = factor(c("A", "B", "C")),
+                 dose = factor(c("low", "high")),
+                 environment = factor(c("E1", "E2")),
+                 rep = 1:12)
+d$y <- 10 +
+  c(A = 0, B = 2, C = 5)[d$treatment] +
+  1.5 * (d$dose == "high") +
+  2 * (d$treatment == "C" & d$dose == "high") +
+  0.5 * (d$environment == "E2") +
+  rnorm(nrow(d), sd = 1.5)
+fitted_model <- lm(y ~ treatment * dose * environment, data = d)
+
 z <- SK_interaction(
   fitted_model,
   ~ treatment * dose | environment,
@@ -285,6 +301,16 @@ than as a proven step-down maxT procedure.
 
 ```r
 # Requires gamlss and gamlss.dist
+# Self-contained simulated data: positive continuous response (gamma,
+# GA family) for 3 treatments, 25 replicates each. Group means are
+# 50, 70 and 100, so the 0.90 quantile and the exceedance of 100
+# differ across treatments.
+set.seed(2026)
+d <- expand.grid(treatment = factor(c("A", "B", "C")), rep = 1:25)
+d$y <- rgamma(nrow(d), shape = 5, scale = c(10, 14, 20)[d$treatment])
+gamlss_fit <- gamlss::gamlss(y ~ treatment, sigma.formula = ~ treatment,
+                             family = gamlss.dist::GA, data = d, trace = FALSE)
+
 sk_q <- SK(gamlss_fit, which = "treatment",
            target = "quantile", target.prob = 0.90)
 
