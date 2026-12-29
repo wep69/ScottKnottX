@@ -85,20 +85,6 @@ install.packages("path/to/ScottKnottX_0.4.0.tar.gz", repos = NULL, type = "sourc
 
 ## Infographics
 
-The 24 infographics that accompany the vignettes are available as a
-single PDF atlas and as editable SVG files:
-
-* atlas — one PDF with all 24 infographics:
-  [inst/infographics/atlas-infograficos.pdf](inst/infographics/atlas-infograficos.pdf)
-* editable SVGs: [inst/infographics/svg/](inst/infographics/svg/)
-* index and catalogue:
-  [inst/infographics/indice.html](inst/infographics/indice.html) and
-  [inst/infographics/catalogo-infograficos.csv](inst/infographics/catalogo-infograficos.csv)
-
-Quantitative infographics use only frozen, sourced results from the
-validation runs; the remaining ones are schematic diagrams, marked as
-such in the atlas.
-
 * dense English series (0.4.0.9001) — 20 panels covering all 29
   exported names, as PNGs and a single PDF atlas:
   [inst/infographics/image-en/](inst/infographics/image-en/) and
