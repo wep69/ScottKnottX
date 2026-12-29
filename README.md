@@ -99,6 +99,13 @@ Quantitative infographics use only frozen, sourced results from the
 validation runs; the remaining ones are schematic diagrams, marked as
 such in the atlas.
 
+* dense English series (0.4.0.9001) — 20 panels covering all 29
+  exported names, as PNGs and a single PDF atlas:
+  [inst/infographics/image-en/](inst/infographics/image-en/) and
+  [ScottKnottX-infographics-en-0.4.0.9001-atlas.pdf](inst/infographics/image-en/ScottKnottX-infographics-en-0.4.0.9001-atlas.pdf)
+* cheatsheet (0.4.0.9001), same colour scheme:
+  [inst/cheatsheets/ScottKnottX-cheatsheet-0.4.0.9001.pdf](inst/cheatsheets/ScottKnottX-cheatsheet-0.4.0.9001.pdf)
+
 ## What is new in 0.4.0
 
 Version 0.4.0 adds eleven exported functions on top of 0.3.0,
