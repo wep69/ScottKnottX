@@ -109,8 +109,7 @@ with no signature or default change to existing functions:
   one or more analyses (partition, consolidated table, figures,
   node tests, diagnostics, `sessionInfo()`); raw data only on
   explicit opt-in;
-* five new vignettes (v10–v14), 24 SVG infographics with an atlas,
-  eight thematic cheatsheets, a Reference Companion, and an
+* five new vignettes (v10–v14), eight thematic cheatsheets, a Reference Companion, and an
   Example Cookbook; see `NEWS.md` for the full list;
 * two legacy defect repairs: `boxplot()` now works on `lm` and
   formula results, and `fl1`/`fl2` in `SK.nest.lm()` (and the
