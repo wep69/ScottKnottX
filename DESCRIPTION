@@ -1,6 +1,6 @@
 Package: ScottKnottX
 Type: Package
-Version: 0.4.0
+Version: 0.4.0.9001
 Date: 2026-12-08
 Title: Covariance-Aware Scott-Knott Partitioning for Statistical Models
 Authors@R: c(
@@ -99,6 +99,7 @@ Collate:
     'model-extensions.R'
     'estimand-sensitivity.R'
     'generalized-engine.R'
+    'SK_estimands.R'
     'bootstrap-extensions.R'
     'bootstrap-ci.R'
     'generalized-dispatch.R'

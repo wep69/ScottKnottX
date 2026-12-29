@@ -24,7 +24,8 @@ test_that("SK_report_bundle() writes a self-contained HTML with all sections", {
   expect_true(file.exists(f))
   expect_gt(file.info(f)$size, 10000)
   expect_s3_class(out, "SK.report.bundle")
-  expect_equal(attr(out, "package.version"), "0.4.0")
+  expect_equal(attr(out, "package.version"),
+               as.character(utils::packageVersion("ScottKnottX")))
   expect_equal(attr(out, "seed"), 6201)
   expect_equal(unname(attr(out, "B.used")), 49L)
   expect_equal(attr(out, "n.analyses"), 1L)
@@ -35,7 +36,9 @@ test_that("SK_report_bundle() writes a self-contained HTML with all sections", {
               "Diagnostics and pre-flight", "Computational failures",
               "Reproducibility", "sessionInfo", "Raw data",
               "lower.boot", "upper.boot", "lower.mvnorm", "upper.mvnorm",
-              "ScottKnottX version: 0.4.0", "Seed: 6201")) {
+              paste0("ScottKnottX version: ",
+                     as.character(utils::packageVersion("ScottKnottX"))),
+              "Seed: 6201")) {
     expect_true(grepl(s, html, fixed = TRUE), info = s)
   }
   # partition {E, D, C} / {A, B} from the example data

@@ -1,3 +1,17 @@
+# ScottKnottX 0.4.0.9001 (development)
+
+* Added `SK_estimands(theta, vcov, labels, scale, sig.level, engine,
+  seed, direction, B)`: a public estimands-plus-covariance entry point
+  wrapping the internal generalized partition engine, for estimands that
+  do not come from a fitted model object (for example bootstrap
+  estimands from another package, as requested by germinaFlow's
+  `GF_compare()` grouping letters). `theta` must already be on the
+  inference scale named by `scale`; the covariance matrix is symmetrised
+  and, when not positive semidefinite beyond numerical tolerance,
+  negative eigenvalues are clipped with a warning and recorded.
+  `direction = "increasing"` gives letter "a" to the smallest estimand
+  (for example median germination time). No existing function changed.
+
 # ScottKnottX 0.4.0
 
 Release 2026-12-08. This release consolidates Phase 6: eleven new
