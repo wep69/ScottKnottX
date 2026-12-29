@@ -1,0 +1,1 @@
+Scott-KnottX figure: Estimated quantile by treatment. 3 plotted levels in 3 Scott-Knott groups. Groups are shown as letters above the intervals. C: 197 (95% CI 150 to 244), group a; B: 109 (95% CI 86.9 to 131), group b; A: 76.7 (95% CI 62.8 to 90.6), group c. Levels sharing a letter belong to the same Scott-Knott group.

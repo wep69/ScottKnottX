@@ -1,0 +1,1 @@
+Scott-KnottX figure: Estimated marginal mean by treatment. 3 plotted levels in 2 Scott-Knott groups. Groups are shown as letters above the intervals. C: 13 (95% CI 12.3 to 13.6), group a; A: 10.1 (95% CI 9.45 to 10.8), group b; B: 10.1 (95% CI 9.39 to 10.7), group b. Levels sharing a letter belong to the same Scott-Knott group.
